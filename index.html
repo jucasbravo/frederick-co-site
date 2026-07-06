@@ -567,12 +567,11 @@ img { max-width: 100%; }
 .cta-scene .scene__sticky { background: var(--neutral-950); color: var(--text-on-dark); justify-content: center; }
 .cta-word {
   position: absolute; top: 50%; left: 50%; white-space: nowrap; z-index: 0;
-  font-family: var(--font-display); font-weight: 300; letter-spacing: 0.06em;
-  font-size: clamp(7rem, 17vw, 17rem); line-height: 1; color: rgba(242,241,240,0.045);
-  text-transform: uppercase; pointer-events: none; user-select: none;
+  pointer-events: none; user-select: none;
   transform: translate(-50%, -50%) translateX(calc((var(--p, 0) - 0.5) * -14vw));
   will-change: transform;
 }
+.cta-word img { display: block; width: 120vw; max-width: none; opacity: 0.05; }
 .cta-inner { position: relative; z-index: 1; text-align: center; }
 .cta-inner h2 {
   font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.02em;
@@ -648,6 +647,12 @@ img { max-width: 100%; }
 .field input:focus, .field textarea:focus {
   outline: none; border-color: var(--olive-800); box-shadow: 0 0 0 3px rgba(71,64,38,0.14);
 }
+.dlg__error {
+  display: none; margin: 0; font-size: var(--text-xs); line-height: 1.5;
+  color: #9B463A; background: rgba(155,70,58,0.07); border: 1px solid rgba(155,70,58,0.25);
+  border-radius: var(--radius-md); padding: 10px 12px;
+}
+.dlg__error.is-visible { display: block; }
 .dlg__done { text-align: center; padding: 12px 0; display: none; }
 .dlg__done svg { width: 40px; height: 40px; color: var(--olive-800); stroke-width: 1.5; }
 .dlg__done h3 { margin-top: 16px; }
@@ -734,7 +739,6 @@ img { max-width: 100%; }
     <div class="scene__sticky">
       <div class="hero-amp" aria-hidden="true">&amp;</div>
       <div class="hero-content wrap">
-        <div class="fc-overline fade-up" style="margin-bottom:22px;">The Growth Partner for Premium Practices</div>
         <h1 aria-label="Not another agency. A growth partner — who builds the entire thing.">
           <span class="line"><span>Not another agency.</span></span>
           <span class="line"><span>A growth partner — <em>who builds</em></span></span>
@@ -1081,7 +1085,7 @@ img { max-width: 100%; }
   <!-- ================= Scene 3: CTA ================= -->
   <section class="scene cta-scene on-dark" data-scene>
     <div class="scene__sticky">
-      <div class="cta-word" aria-hidden="true">Frederick &amp; Co.</div>
+      <div class="cta-word" aria-hidden="true"><img src="assets/brand/FrederickCo-lockup-light-2x.png" alt=""></div>
       <div class="cta-inner wrap wrap--narrow">
         <h2>Your in-person experience is premium. Your digital presence should match.</h2>
         <p>Tell us about your practice. We'll come back with what's working, what's broken, and exactly how we'd fix it.</p>
@@ -1138,19 +1142,21 @@ img { max-width: 100%; }
     <div class="dlg__form-wrap">
       <h3 id="dlgTitle">Book a discovery call</h3>
       <p class="dlg__sub">A sentence or two about your practice is plenty to get started.</p>
-      <form class="dlg__form" id="contactForm">
+      <form class="dlg__form" id="contactForm" action="https://formspree.io/f/mbdvbggz" method="POST">
         <div class="field">
           <label for="fName">Name</label>
-          <input id="fName" type="text" placeholder="Your name" required>
+          <input id="fName" name="name" type="text" placeholder="Your name" required>
         </div>
         <div class="field">
           <label for="fEmail">Email</label>
-          <input id="fEmail" type="email" placeholder="you@practice.com" required>
+          <input id="fEmail" name="email" type="email" placeholder="you@practice.com" required>
         </div>
         <div class="field">
           <label for="fAbout">About your practice</label>
-          <textarea id="fAbout" rows="3" placeholder="Med spa in Austin — gorgeous space, dated site."></textarea>
+          <textarea id="fAbout" name="message" rows="3" placeholder="Med spa in Austin — gorgeous space, dated site."></textarea>
         </div>
+        <input type="hidden" name="_subject" value="Discovery call inquiry — frederickand.co">
+        <p class="dlg__error" id="formError">Something went wrong sending your message. Email us directly at <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>.</p>
         <button type="submit" class="btn btn--primary btn--md btn--full">Send</button>
       </form>
     </div>
@@ -1374,9 +1380,29 @@ img { max-width: 100%; }
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeDlg));
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeDlg(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDlg(); closeMobile(); } });
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    dlg.classList.add('is-sent');
+    const btn = form.querySelector('button[type="submit"]');
+    const err = document.getElementById('formError');
+    err.classList.remove('is-visible');
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' },
+      });
+      if (!res.ok) throw new Error('send failed');
+      dlg.classList.add('is-sent');
+      form.reset();
+    } catch (_) {
+      err.classList.add('is-visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
   });
 })();
 </script>
