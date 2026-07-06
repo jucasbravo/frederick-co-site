@@ -251,8 +251,8 @@ img { max-width: 100%; }
 }
 @media (max-height: 760px) { .scroll-cue { display: none; } }
 .hero-content h1 {
-  font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 400;
-  line-height: 1.0; letter-spacing: -0.025em; max-width: 16ch; margin: 0 0 28px;
+  font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400;
+  line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 36px;
 }
 .hero-content h1 em { font-style: italic; color: var(--text-muted); }
 .hero-content h1 .line { display: block; overflow: hidden; }
@@ -264,12 +264,13 @@ img { max-width: 100%; }
 .is-in .hero-content h1 .line:nth-child(2) > span { transition-delay: 220ms; }
 .is-in .hero-content h1 .line:nth-child(3) > span { transition-delay: 320ms; }
 .is-in .hero-content h1 .line > span { transform: translateY(0); }
-.hero__lead { font-size: var(--text-md); line-height: 1.6; max-width: 52ch; color: var(--text-body); margin: 0 0 36px; }
+.hero__lead { font-size: var(--text-md); line-height: 1.65; max-width: 46ch; color: var(--text-body); margin: 0 0 40px; }
 .hero__cta { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero__meta {
-  margin-top: 52px; display: flex; gap: 48px; flex-wrap: wrap;
-  padding-top: 28px; border-top: 1px solid var(--border-default);
+  margin-top: 64px; display: flex; gap: 56px; flex-wrap: wrap;
+  padding-top: 30px; border-top: 1px solid var(--border-default);
 }
+.hero__meta .stat__value { font-size: var(--text-xl); }
 .fade-up {
   opacity: 0; transform: translateY(14px);
   transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
@@ -675,7 +676,14 @@ img { max-width: 100%; }
   .cmp__col--them { border-right: 0; border-bottom: 1px solid var(--border-default); }
   .hero__meta { gap: 28px; }
   .proof { gap: 36px; }
-  .hero-scene { height: 150vh; }
+  /* unpin the hero on small screens — content is taller than the viewport */
+  .hero-scene { height: auto; }
+  .hero-scene .scene__sticky {
+    position: relative; height: auto; min-height: 100svh;
+    align-items: flex-start; padding-bottom: 40px;
+  }
+  .hero-content { transform: none; opacity: 1; padding-top: 110px; }
+  .scroll-cue { display: none; }
   .manifesto-scene { height: 180vh; }
   .cta-scene { height: 130vh; }
   .hero-amp { right: -30vw; }
@@ -741,8 +749,8 @@ img { max-width: 100%; }
       <div class="hero-content wrap">
         <h1 aria-label="Not another agency. A growth partner — who builds the entire thing.">
           <span class="line"><span>Not another agency.</span></span>
-          <span class="line"><span>A growth partner — <em>who builds</em></span></span>
-          <span class="line"><span><em>the entire thing.</em></span></span>
+          <span class="line"><span>A growth partner —</span></span>
+          <span class="line"><span><em>who builds the entire thing.</em></span></span>
         </h1>
         <p class="hero__lead fade-up">
           Agencies sell you creative direction, product strategy, or execution. We do all three as one
@@ -1141,7 +1149,7 @@ img { max-width: 100%; }
   <div class="dlg" id="dlg">
     <div class="dlg__form-wrap">
       <h3 id="dlgTitle">Book a discovery call</h3>
-      <p class="dlg__sub">A sentence or two about your practice is plenty to get started.</p>
+      <p class="dlg__sub">A sentence or two about your business is plenty to get started.</p>
       <form class="dlg__form" id="contactForm" action="https://formspree.io/f/mbdvbggz" method="POST">
         <div class="field">
           <label for="fName">Name</label>
@@ -1149,11 +1157,11 @@ img { max-width: 100%; }
         </div>
         <div class="field">
           <label for="fEmail">Email</label>
-          <input id="fEmail" name="email" type="email" placeholder="you@practice.com" required>
+          <input id="fEmail" name="email" type="email" placeholder="you@yourcompany.com" required>
         </div>
         <div class="field">
-          <label for="fAbout">About your practice</label>
-          <textarea id="fAbout" name="message" rows="3" placeholder="Med spa in Austin — gorgeous space, dated site."></textarea>
+          <label for="fAbout">About your company</label>
+          <textarea id="fAbout" name="message" rows="3" placeholder="I want my company to look as thoughtful as the work behind it."></textarea>
         </div>
         <input type="hidden" name="_subject" value="Discovery call inquiry — frederickand.co">
         <p class="dlg__error" id="formError">Something went wrong sending your message. Email us directly at <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>.</p>
