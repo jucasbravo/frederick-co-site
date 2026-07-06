@@ -1,0 +1,4 @@
+.DS_Store
+# raw source files — too heavy for the repo; web-ready crops live in assets/work-web/
+assets/work/
+assets/studio.png
