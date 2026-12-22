@@ -979,7 +979,7 @@ img { max-width: 100%; }
           <div class="tile__stage tile__stage--dark">
             <div class="case__frame ba">
               <img src="assets/work-web/kismet-after.jpg" alt="It Must Be Kismet: redesigned site with new identity and architecture" loading="lazy">
-              <img class="ba__before" src="assets/work-web/kismet-before.jpg" alt="It Must Be Kismet: original self-built website" loading="lazy">
+              <img class="ba__before" src="assets/work-web/kismet-before.jpg" alt="It Must Be Kismet: the previous website" loading="lazy">
               <span class="ba__label ba__label--b">Before</span>
               <span class="ba__label ba__label--a">After</span>
               <div class="ba__divider" aria-hidden="true"></div>
@@ -989,11 +989,13 @@ img { max-width: 100%; }
           <div class="tile__cap">
             <div>
               <div class="tile__head"><h3>It Must Be Kismet</h3><span class="tile__no">02</span></div>
-              <span class="fc-overline">Medical aesthetics · Identity and site architecture</span>
+              <span class="fc-overline">Medical aesthetics · Identity, website and campaigns</span>
             </div>
             <div>
-              <p class="tile__story">Her first website worked, but it was hard to navigate and the structure held back her SEO. We created a new visual identity, rebuilt the site around how patients search, browse and book, and ran her Black Friday campaign across email and social.</p>
+              <p class="tile__story">Dr. Kismet spent years building a beautiful practice and wanted a website that matched it. We created a new visual identity, rebuilt the site so every treatment has its own page, and ran her Black Friday campaign across email and social.</p>
               <div class="tile__meta">
+                <a class="case__link" href="work/kismet.html">Read the case study
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
                 <a class="case__link" href="https://drkismet.com" target="_blank" rel="noopener">View live
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
               </div>
@@ -1453,6 +1455,7 @@ img { max-width: 100%; }
     document.body.style.overflow = '';
   };
   document.querySelectorAll('[data-contact]').forEach((b) => b.addEventListener('click', openDlg));
+  if (location.hash === '#contact') { openDlg(); history.replaceState(null, '', location.pathname); }
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeDlg));
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeDlg(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDlg(); closeMobile(); } });
