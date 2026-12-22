@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frederick &amp; Co.</title>
+<meta name="description" content="Frederick & Co. I help companies grow using technology and design. Redding to Sacramento.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/FrederickCo-mark-filled-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/FrederickCo-mark-filled-180.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HN14W59X4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HN14W59X4V');
+</script>
+<style>
+:root {
+  --paper:#F2F1F0; --raised:#FBFAF9; --beige:#D9D5D0; --ink:#3F3726; --body:#4A4334;
+  --muted:#756E5C; --faint:#BFB6AE; --olive:#474026; --olive-dark:#322D1B; --deep:#2A2519;
+  --on-dark:#F2F1F0; --on-dark-mut:#B7AF9D;
+  --border:rgba(63,55,38,0.18); --border-subtle:rgba(63,55,38,0.10); --border-dark:rgba(242,241,240,0.18);
+  --serif:'Newsreader',Georgia,serif; --sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --gutter:clamp(1.25rem,5vw,5rem);
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--body); font-family:var(--sans); line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+h1,h2,h3 { font-family:var(--serif); font-weight:400; color:var(--ink); letter-spacing:-0.02em; line-height:1.1; margin:0; text-wrap:balance; }
+p { margin:0; text-wrap:pretty; }
+a { color:inherit; }
+img { max-width:100%; display:block; }
+::selection { background:var(--beige); color:var(--ink); }
+:focus-visible { outline:2px solid rgba(71,64,38,0.5); outline-offset:3px; }
+.wrap { max-width:1200px; margin:0 auto; padding-inline:var(--gutter); }
+.overline { font-size:0.75rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:0.9375rem;
+  font-weight:600; padding:13px 24px; border-radius:8px; border:1px solid transparent; cursor:pointer; text-decoration:none;
+  transition:background 220ms var(--ease), transform 140ms var(--ease); }
+.btn:active { transform:scale(0.99); }
+.btn--light { background:var(--paper); color:var(--ink); }
+.btn--light:hover { background:#fff; }
+.btn--olive { background:var(--olive); color:var(--paper); }
+.btn--olive:hover { background:var(--olive-dark); }
+
+/* header */
+.top { position:absolute; top:0; left:0; right:0; z-index:5; }
+.top__in { display:flex; align-items:center; justify-content:space-between; height:84px; }
+.top img { height:38px; width:auto; }
+.top a.link { font-size:0.875rem; font-weight:500; color:var(--on-dark); text-decoration:none; opacity:0.9; }
+.top a.link:hover { opacity:1; text-decoration:underline; text-underline-offset:0.2em; }
+
+/* scenes */
+.scene { position:relative; overflow:hidden; background:var(--deep); color:var(--on-dark); }
+.scene__img { position:absolute; inset:-12% 0; z-index:0; }
+.scene__img img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05);
+  transform:translate3d(0,calc(var(--sp,0.5) * -9%),0) scale(1.08); will-change:transform; }
+.scene::after { content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to top, rgba(42,37,25,0.82), rgba(42,37,25,0.25) 55%, rgba(42,37,25,0.45)); }
+.scene__in { position:relative; z-index:2; }
+.scene h1, .scene h2 { color:var(--on-dark); }
+.scene .overline { color:var(--on-dark-mut); }
+
+.hero { min-height:100svh; display:flex; align-items:flex-end; }
+.hero .scene__in { width:100%; padding-block:clamp(7rem,16vh,10rem) clamp(3rem,9vh,6rem); }
+.hero h1 { font-size:clamp(2.4rem,6.2vw,5rem); line-height:1.04; max-width:15ch; margin-bottom:32px; }
+.hero__row { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.stars { font-size:0.875rem; color:var(--on-dark-mut); }
+.stars b { color:var(--on-dark); font-weight:600; }
+
+.band { min-height:62vh; display:flex; align-items:flex-end; }
+.band .scene__in { width:100%; padding-block:clamp(5rem,14vh,9rem) clamp(2.5rem,7vh,4.5rem); }
+.band h2 { font-size:clamp(2rem,4.6vw,3.4rem); margin-top:14px; }
+.place { font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--on-dark-mut); margin-top:18px; }
+
+/* reveal */
+.rise { opacity:0; transform:translateY(16px); transition:opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.rise.in { opacity:1; transform:none; }
+
+/* work list */
+.section { padding-block:clamp(4rem,9vw,8rem); }
+.work { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
+.work li { border-bottom:1px solid var(--border); }
+.work a { display:grid; grid-template-columns:1fr auto auto; align-items:baseline; gap:24px; padding:26px 4px;
+  text-decoration:none; transition:padding 300ms var(--ease), background 300ms var(--ease); }
+.work a:hover { padding-inline:16px 12px; background:rgba(63,55,38,0.04); }
+.work__name { font-family:var(--serif); font-size:clamp(1.5rem,3.4vw,2.4rem); color:var(--ink); letter-spacing:-0.015em; line-height:1.15; }
+.work__kind { font-size:0.8125rem; color:var(--muted); letter-spacing:0.04em; white-space:nowrap; }
+.work__go { font-size:1.1rem; color:var(--muted); transition:transform 300ms var(--ease), color 300ms var(--ease); }
+.work a:hover .work__go { transform:translate(3px,-3px); color:var(--ink); }
+
+/* reviews */
+.reviews { background:var(--beige); }
+.rv { max-width:880px; }
+.rv__quote { font-family:var(--serif); font-size:clamp(1.3rem,2.5vw,1.85rem); line-height:1.42; color:var(--ink);
+  letter-spacing:-0.01em; min-height:8em; }
+.rv__quote p + p { margin-top:0.9em; }
+.rv__by { margin-top:28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  padding-top:22px; border-top:1px solid var(--border); }
+.rv__name { font-weight:600; color:var(--ink); font-size:0.9375rem; }
+.rv__src { font-size:0.8125rem; color:var(--muted); }
+.rv__nav { display:flex; align-items:center; gap:14px; }
+.rv__nav button { width:42px; height:42px; border-radius:999px; border:1px solid var(--border); background:transparent;
+  color:var(--ink); font-size:1rem; cursor:pointer; transition:background 200ms var(--ease); }
+.rv__nav button:hover { background:rgba(63,55,38,0.07); }
+.rv__count { font-size:0.8125rem; color:var(--muted); min-width:3.2em; text-align:center; }
+.rv__item { display:none; }
+.rv__item.on { display:block; animation:fade 0.6s var(--ease); }
+@keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* about */
+.about { display:grid; grid-template-columns:0.7fr 1.3fr; gap:clamp(28px,5vw,72px); align-items:center; }
+.about__img { aspect-ratio:4/5; overflow:hidden; border-radius:12px; background:var(--faint); }
+.about__img img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05); }
+.about h2 { font-size:clamp(1.8rem,3.6vw,2.6rem); margin:14px 0 18px; }
+.about p { font-size:1.0625rem; line-height:1.65; max-width:46ch; }
+
+/* contact */
+.contact { background:var(--deep); color:var(--on-dark); }
+.contact h2 { color:var(--on-dark); font-size:clamp(2rem,4.4vw,3.2rem); margin:14px 0 12px; }
+.contact .overline { color:var(--on-dark-mut); }
+.contact__lead { color:var(--on-dark-mut); margin-bottom:34px; max-width:42ch; }
+.contact__grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,6vw,80px); align-items:start; }
+.form { display:flex; flex-direction:column; gap:14px; }
+.form .row { display:flex; gap:14px; }
+.form .row > * { flex:1; }
+.field { display:flex; flex-direction:column; }
+.field label { font-size:0.72rem; font-weight:600; letter-spacing:0.04em; color:var(--on-dark); margin-bottom:6px; }
+.form input, .form textarea { width:100%; font-family:var(--sans); font-size:0.9375rem; color:var(--on-dark);
+  background:rgba(242,241,240,0.06); border:1px solid var(--border-dark); border-radius:8px; padding:11px 13px; resize:vertical; }
+.form input::placeholder, .form textarea::placeholder { color:rgba(183,175,157,0.6); }
+.form input:focus, .form textarea:focus { outline:none; border-color:var(--on-dark-mut); }
+.form .btn { align-self:flex-start; }
+.err { display:none; font-size:0.8125rem; color:#E5B3A8; }
+.err.show { display:block; }
+.done { display:none; }
+.done.show { display:block; }
+.done h3 { color:var(--on-dark); font-size:1.75rem; margin-bottom:8px; }
+.done p { color:var(--on-dark-mut); }
+.is-sent .form { display:none; }
+
+footer { background:var(--deep); color:var(--on-dark-mut); border-top:1px solid var(--border-dark); font-size:0.75rem; }
+footer .wrap { display:flex; justify-content:space-between; gap:14px 24px; flex-wrap:wrap; padding-block:26px; }
+footer a { color:var(--on-dark-mut); text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+
+/* river line */
+.river { position:fixed; top:0; right:clamp(10px,2.2vw,34px); height:100vh; width:26px; z-index:4; pointer-events:none; mix-blend-mode:difference; }
+.river path { fill:none; stroke:#F2F1F0; stroke-width:1.5; stroke-linecap:round; opacity:0.75; }
+
+@media (max-width:820px) {
+  .about, .contact__grid { grid-template-columns:1fr; }
+  .about__img { max-width:320px; }
+  .work a { grid-template-columns:1fr auto; }
+  .work__kind { grid-column:1; grid-row:2; margin-top:-14px; }
+  .form .row { flex-direction:column; }
+  .river { display:none; }
+  .top img { height:32px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rise { opacity:1; transform:none; transition:none; }
+  .scene__img img { transform:scale(1.02); }
+  .river { display:none; }
+}
+</style>
+</head>
+<body>
+
+<svg class="river" viewBox="0 0 26 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path id="riverPath" d="M13 0 C 2 60, 24 120, 13 180 S 2 300, 13 360 S 24 480, 13 540 S 2 660, 13 720 S 24 840, 13 900 S 6 960, 13 1000"/>
+</svg>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a href="#top" aria-label="Frederick &amp; Co. home"><img src="assets/brand/FrederickCo-lockup-light-2x.png" alt="Frederick &amp; Co." width="2320" height="480"></a>
+    <a class="link" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Scene 1: Mount Shasta -->
+  <section class="scene hero" data-scene>
+    <div class="scene__img"><img src="assets/scenes/shasta.png" alt="" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_3ErUh83UZ4zJFMuFaWAvDBC5Cdl/hf_20261222_170236_ea92fa85-08ae-459a-bf2e-1bea6f89f4de.b53d8ae15720d81c3a002a274e1bae92ef11ec268b3c356ab673e630f9bf47df.png';"></div>
+    <div class="scene__in wrap">
+      <h1 class="rise">I help companies grow using technology and design.</h1>
+      <div class="hero__row rise">
+        <a class="btn btn--light" href="#contact">Start a conversation</a>
+        <span class="stars"><b>5.0</b> on Google</span>
+      </div>
+      <div class="place rise">Mount Shasta</div>
+    </div>
+  </section>
+
+  <!-- The work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="overline rise" style="margin-bottom:22px;">Recent work</div>
+      <ul class="work">
+        <li class="rise"><a href="https://refineredding.com" target="_blank" rel="noopener"><span class="work__name">Refine</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://drkismet.com" target="_blank" rel="noopener"><span class="work__name">It Must Be Kismet</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://andrewshirklmt.com" target="_blank" rel="noopener"><span class="work__name">Andrew Shirk, LMT</span><span class="work__kind">Massage therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://www.applejackstshirts.com/" target="_blank" rel="noopener"><span class="work__name">Apple Jacks</span><span class="work__kind">Custom apparel</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://www.affinitymindset.org" target="_blank" rel="noopener"><span class="work__name">Affinity Mindset</span><span class="work__kind">Therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://www.northstategives.org/organization/Healthy-Shasta-Community-Fund" target="_blank" rel="noopener"><span class="work__name">Healthy Shasta</span><span class="work__kind">Community nonprofit</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise"><a href="https://pampered-porch.com" target="_blank" rel="noopener"><span class="work__name">The Pampered Porch</span><span class="work__kind">Porch styling</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Scene 2: Sundial Bridge -->
+  <section class="scene band" data-scene>
+    <div class="scene__img"><img src="assets/scenes/sundial.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_3ErUh83UZ4zJFMuFaWAvDBC5Cdl/hf_20261222_174744_31fe131c-c56b-4216-a130-188a47f4c989.5583213c38edde82df1c78d4666c59012a6363fea83a4228b57d3987a7f35aae.png';"></div>
+    <div class="scene__in wrap">
+      <div class="overline rise">In their words</div>
+      <div class="place rise">Sundial Bridge, Redding</div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews">
+    <div class="wrap">
+      <div class="rv" id="rv">
+        <div class="rv__item on" data-name="Drew Shirk">
+          <div class="rv__quote">
+            <p>Absolutely incredible! Lucas has taken my business to new levels that I didn’t even think were possible. I’m not very tech savvy nor do I have a lot of extra time to generate social media content. Lucas has taken control of this aspect of my business and is continuing to blow my mind every week. He created a beautiful website for me that is professional &amp; extremely well thought out in order to optimize results from online searches. He curated an AI assistant to book clients for me while I’m unavailable or with another client. The social media posts that he is creating for me look beyond professional and he knows how to word things so much better than I could. He’s prompt &amp; and excellent communicator &amp; also a really nice guy: genuine and very chill. If you’re having trouble getting your business off the ground, or you simply want to be more busy than you currently are, look no further. This is your solution. You will not be disappointed.</p>
+          </div>
+        </div>
+        <div class="rv__item" data-name="Nicole">
+          <div class="rv__quote">
+            <p>I truly cannot say enough good things about Lucas. He is incredibly kind, communicative, talented and genuinely invested in the people and businesses he works with. As a small business owner, my business is such a personal extension of who I am, and finding someone who really understands me, my vision and how I want my business to be represented has been so valuable.</p>
+            <p>I appreciate how much time he takes to listen, collaborate and understand what is important to me. He makes the entire process feel comfortable and never makes me feel like I am just another client. Beyond being incredibly good at what he does, he is just a genuinely good human who cares. I am so grateful to have connected with him and would recommend him without hesitation!</p>
+          </div>
+        </div>
+        <div class="rv__item" data-name="David Duarte">
+          <div class="rv__quote">
+            <p>Very good work and very knowledgeable about today’s web world needs. Lucas is very professional and takes time to hear your needs. The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls. Good job!</p>
+          </div>
+        </div>
+        <div class="rv__item" data-name="Jodi Anderson">
+          <div class="rv__quote">
+            <p>I had a great experience working with Fredrick &amp; Co. on my new website. What impressed me most was the initiative and creativity from the very beginning. Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.</p>
+            <p>From there, he was incredibly responsive and easy to work with, listened to my feedback, and made adjustments quickly. Lucas has a great eye for design, but also understands that a website needs to clearly communicate the business and make sense for the customer.</p>
+            <p>I’m so happy with how the finished site came together and would absolutely recommend Fredrick &amp; Co. to a business looking for someone creative, responsive, and genuinely invested in helping their business grow.</p>
+          </div>
+        </div>
+        <div class="rv__item" data-name="Rachel">
+          <div class="rv__quote">
+            <p>Amazing service from Lucas. So creative and considerate. Easy to work with because he just gets what’s needed without a ton of explanation. He has an eye for design and a talent for the web. Highly recommended.</p>
+          </div>
+        </div>
+        <div class="rv__by">
+          <div><div class="rv__name" id="rvName">Drew Shirk</div><div class="rv__src">Google review</div></div>
+          <div class="rv__nav">
+            <button type="button" id="rvPrev" aria-label="Previous review">&#8592;</button>
+            <span class="rv__count" id="rvCount">1 / 5</span>
+            <button type="button" id="rvNext" aria-label="Next review">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section">
+    <div class="wrap about">
+      <div class="about__img rise"><img src="assets/founder.jpg" alt="Lucas Williams" loading="lazy"></div>
+      <div class="rise">
+        <div class="overline">Who you'd be working with</div>
+        <h2>Lucas Williams</h2>
+        <p>Twenty years leading product and creative work at Zappos, Riot Games and Indeed. Now working with companies between Redding and Sacramento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 3: Sacramento -->
+  <section class="scene band" data-scene>
+    <div class="scene__img"><img src="assets/scenes/sacramento.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_3ErUh83UZ4zJFMuFaWAvDBC5Cdl/hf_20261222_174746_0bf60e9d-f8ab-4653-a026-c106d8e236e8.5c2df91692c30900860fe5f70c1c01b3f7dd4eb474608ee5482d436bf04c7b44.png';"></div>
+    <div class="scene__in wrap">
+      <div class="overline rise">Get in touch</div>
+      <div class="place rise">Tower Bridge, Sacramento</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__grid" id="contactWrap">
+      <div>
+        <h2 style="margin-top:0;">Start a conversation.</h2>
+        <p class="contact__lead">Tell me what's going on in your business. I'll get back to you the same day.</p>
+        <p style="color:var(--on-dark-mut); font-size:0.9375rem;"><a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a><br><a href="tel:+13233036491">(323) 303-6491</a></p>
+      </div>
+      <div>
+        <form class="form" id="form" action="https://formspree.io/f/mbdvbggz" method="POST">
+          <div class="row">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@yourcompany.com" required></div>
+          </div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" rows="4" placeholder="A sentence or two is plenty."></textarea></div>
+          <input type="hidden" name="_subject" value="New inquiry from frederickand.co">
+          <p class="err" id="err">Something went wrong. Email me directly at <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>.</p>
+          <button type="submit" class="btn btn--light" id="submit">Send</button>
+        </form>
+        <div class="done" id="done"><h3>Thank you.</h3><p>Your note came through. I'll be in touch soon.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Frederick &amp; Co. Redding to Sacramento.</span>
+    <span><a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:0.15 });
+  document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
+
+  /* scene parallax + river line */
+  var scenes = [].slice.call(document.querySelectorAll('[data-scene]'));
+  var river = document.getElementById('riverPath');
+  var len = river.getTotalLength();
+  river.style.strokeDasharray = len;
+  river.style.strokeDashoffset = len;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight;
+    scenes.forEach(function(s){
+      var r = s.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+      s.style.setProperty('--sp', p.toFixed(4));
+    });
+    var max = document.documentElement.scrollHeight - vh;
+    var sp = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    river.style.strokeDashoffset = (len * (1 - sp)).toFixed(1);
+  }
+  if (!reduced) {
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* reviews, one at a time */
+  var items = [].slice.call(document.querySelectorAll('.rv__item'));
+  var idx = 0, nameEl = document.getElementById('rvName'), countEl = document.getElementById('rvCount');
+  function show(i){
+    idx = (i + items.length) % items.length;
+    items.forEach(function(el, n){ el.classList.toggle('on', n === idx); });
+    nameEl.textContent = items[idx].dataset.name;
+    countEl.textContent = (idx + 1) + ' / ' + items.length;
+  }
+  document.getElementById('rvPrev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('rvNext').addEventListener('click', function(){ show(idx + 1); });
+
+  /* contact form */
+  var form = document.getElementById('form'), err = document.getElementById('err'), btn = document.getElementById('submit');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    err.classList.remove('show');
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
+    try {
+      var res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } });
+      if (!res.ok) throw new Error('fail');
+      document.getElementById('contactWrap').classList.add('is-sent');
+      document.getElementById('done').classList.add('show');
+    } catch(_) { err.classList.add('show'); btn.disabled = false; btn.textContent = label; }
+  });
+})();
+</script>
+</body>
+</html>
