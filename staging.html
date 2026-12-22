@@ -59,12 +59,12 @@ img { max-width:100%; display:block; }
 
 /* scenes */
 .scene { position:relative; overflow:hidden; background:var(--deep); color:var(--on-dark); }
-.scene__img { position:absolute; inset:-12% 0; z-index:0; }
+.scene__img { position:absolute; inset:-22% 0; z-index:0; }
 .scene__img img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05);
-  transform:translate3d(0,calc(var(--sp,0.5) * -9%),0) scale(1.08); will-change:transform; }
+  transform:translate3d(0,calc((var(--sp,0.5) - 0.5) * -26%),0) scale(1.06); will-change:transform; }
 .scene::after { content:""; position:absolute; inset:0; z-index:1;
   background:linear-gradient(to top, rgba(42,37,25,0.82), rgba(42,37,25,0.25) 55%, rgba(42,37,25,0.45)); }
-.scene__in { position:relative; z-index:2; }
+.scene__in { position:relative; z-index:2; transform:translate3d(0,calc((var(--sp,0.5) - 0.5) * 70px),0); will-change:transform; }
 .scene h1, .scene h2 { color:var(--on-dark); }
 .scene .overline { color:var(--on-dark-mut); }
 
@@ -86,34 +86,48 @@ img { max-width:100%; display:block; }
 
 /* work list */
 .section { padding-block:clamp(4rem,9vw,8rem); }
-.work { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
-.work li { border-bottom:1px solid var(--border); }
-.work a { display:grid; grid-template-columns:1fr auto auto; align-items:baseline; gap:24px; padding:26px 4px;
-  text-decoration:none; transition:padding 300ms var(--ease), background 300ms var(--ease); }
-.work a:hover { padding-inline:16px 12px; background:rgba(63,55,38,0.04); }
-.work__name { font-family:var(--serif); font-size:clamp(1.5rem,3.4vw,2.4rem); color:var(--ink); letter-spacing:-0.015em; line-height:1.15; }
-.work__kind { font-size:0.8125rem; color:var(--muted); letter-spacing:0.04em; white-space:nowrap; }
-.work__go { font-size:1.1rem; color:var(--muted); transition:transform 300ms var(--ease), color 300ms var(--ease); }
-.work a:hover .work__go { transform:translate(3px,-3px); color:var(--ink); }
+.work { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); counter-reset:w; }
+.work li { border-bottom:1px solid var(--border); counter-increment:w; }
+.work a { position:relative; display:grid; grid-template-columns:3.2rem 1fr auto auto; align-items:baseline; gap:20px;
+  padding:28px 14px; text-decoration:none; overflow:hidden; isolation:isolate; }
+.work a::before { content:""; position:absolute; inset:0; background:var(--deep); z-index:-1;
+  transform:scaleY(0); transform-origin:bottom; transition:transform 520ms var(--ease); }
+.work a:hover::before, .work a:focus-visible::before { transform:scaleY(1); }
+.work a::after { content:counter(w, decimal-leading-zero); grid-column:1; grid-row:1; font-size:0.75rem; letter-spacing:0.1em;
+  color:var(--muted); transition:color 400ms var(--ease); }
+.work__name { grid-column:2; font-family:var(--serif); font-size:clamp(1.6rem,4vw,3rem); color:var(--ink); letter-spacing:-0.02em; line-height:1.1;
+  transition:color 400ms var(--ease), transform 520ms var(--ease); }
+.work__kind { font-size:0.8125rem; color:var(--muted); letter-spacing:0.04em; white-space:nowrap; transition:color 400ms var(--ease); }
+.work__go { font-size:1.2rem; color:var(--muted); transition:transform 520ms var(--ease), color 400ms var(--ease); }
+.work a:hover .work__name, .work a:focus-visible .work__name { color:var(--on-dark); font-style:italic; transform:translateX(14px); }
+.work a:hover .work__kind, .work a:hover::after, .work a:focus-visible .work__kind { color:var(--on-dark-mut); }
+.work a:hover .work__go { transform:translate(4px,-4px); color:var(--on-dark); }
+.work li.rise { transition-delay:calc(var(--i,0) * 70ms); }
+.peek { position:fixed; left:0; top:0; width:min(30vw,420px); aspect-ratio:4/3; z-index:6; pointer-events:none; border-radius:10px; overflow:hidden;
+  box-shadow:0 32px 80px rgba(42,37,25,0.28); opacity:0; transform:translate3d(-50%,-50%,0) scale(0.92);
+  transition:opacity 300ms var(--ease), scale 300ms var(--ease); will-change:transform; background:var(--beige); }
+.peek.on { opacity:1; }
+.peek img { width:100%; height:100%; object-fit:cover; object-position:top; }
 
 /* reviews */
 .reviews { background:var(--beige); }
-.rv { max-width:880px; }
-.rv__quote { font-family:var(--serif); font-size:clamp(1.3rem,2.5vw,1.85rem); line-height:1.42; color:var(--ink);
-  letter-spacing:-0.01em; min-height:8em; }
-.rv__quote p + p { margin-top:0.9em; }
-.rv__by { margin-top:28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+.rv { max-width:1000px; }
+.rv__mark { font-family:var(--serif); font-style:italic; font-size:5rem; line-height:0.6; color:var(--faint); height:2.2rem; }
+.rv__quote { font-family:var(--serif); font-size:clamp(1.9rem,4.6vw,3.6rem); line-height:1.14; color:var(--ink);
+  letter-spacing:-0.02em; min-height:4.6em; text-wrap:balance; }
+.rv__by { margin-top:36px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
   padding-top:22px; border-top:1px solid var(--border); }
 .rv__name { font-weight:600; color:var(--ink); font-size:0.9375rem; }
 .rv__src { font-size:0.8125rem; color:var(--muted); }
+.rv__src a { color:var(--muted); }
 .rv__nav { display:flex; align-items:center; gap:14px; }
-.rv__nav button { width:42px; height:42px; border-radius:999px; border:1px solid var(--border); background:transparent;
-  color:var(--ink); font-size:1rem; cursor:pointer; transition:background 200ms var(--ease); }
-.rv__nav button:hover { background:rgba(63,55,38,0.07); }
+.rv__nav button { width:46px; height:46px; border-radius:999px; border:1px solid var(--border); background:transparent;
+  color:var(--ink); font-size:1rem; cursor:pointer; transition:background 200ms var(--ease), color 200ms var(--ease); }
+.rv__nav button:hover { background:var(--deep); color:var(--on-dark); }
 .rv__count { font-size:0.8125rem; color:var(--muted); min-width:3.2em; text-align:center; }
 .rv__item { display:none; }
-.rv__item.on { display:block; animation:fade 0.6s var(--ease); }
-@keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.rv__item.on { display:block; animation:fade 0.7s var(--ease); }
+@keyframes fade { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
 
 /* about */
 .about { display:grid; grid-template-columns:0.7fr 1.3fr; gap:clamp(28px,5vw,72px); align-items:center; }
@@ -204,13 +218,13 @@ footer a:hover { text-decoration:underline; }
     <div class="wrap">
       <div class="overline rise" style="margin-bottom:22px;">Recent work</div>
       <ul class="work">
-        <li class="rise"><a href="https://refineredding.com" target="_blank" rel="noopener"><span class="work__name">Refine</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://drkismet.com" target="_blank" rel="noopener"><span class="work__name">It Must Be Kismet</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://andrewshirklmt.com" target="_blank" rel="noopener"><span class="work__name">Andrew Shirk, LMT</span><span class="work__kind">Massage therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://www.applejackstshirts.com/" target="_blank" rel="noopener"><span class="work__name">Apple Jacks</span><span class="work__kind">Custom apparel</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://www.affinitymindset.org" target="_blank" rel="noopener"><span class="work__name">Affinity Mindset</span><span class="work__kind">Therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://www.northstategives.org/organization/Healthy-Shasta-Community-Fund" target="_blank" rel="noopener"><span class="work__name">Healthy Shasta</span><span class="work__kind">Community nonprofit</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
-        <li class="rise"><a href="https://pampered-porch.com" target="_blank" rel="noopener"><span class="work__name">The Pampered Porch</span><span class="work__kind">Porch styling</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:0"><a href="https://refineredding.com" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/refine.jpg">Refine</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:1"><a href="https://drkismet.com" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/kismet-after.jpg">It Must Be Kismet</span><span class="work__kind">Medical aesthetics</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:2"><a href="https://andrewshirklmt.com" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/andrew.jpg">Andrew Shirk, LMT</span><span class="work__kind">Massage therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:3"><a href="https://www.applejackstshirts.com/" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/aj-after.jpg">Apple Jacks</span><span class="work__kind">Custom apparel</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:4"><a href="https://www.affinitymindset.org" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/affinity.jpg">Affinity Mindset</span><span class="work__kind">Therapy</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:5"><a href="https://www.northstategives.org/organization/Healthy-Shasta-Community-Fund" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/healthy-shasta.jpg">Healthy Shasta</span><span class="work__kind">Community nonprofit</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="rise" style="--i:6"><a href="https://pampered-porch.com" target="_blank" rel="noopener"><span class="work__name" data-img="assets/work-web/pampered-porch.jpg">The Pampered Porch</span><span class="work__kind">Porch styling</span><span class="work__go" aria-hidden="true">&#8599;</span></a></li>
       </ul>
     </div>
   </section>
@@ -228,36 +242,14 @@ footer a:hover { text-decoration:underline; }
   <section class="section reviews">
     <div class="wrap">
       <div class="rv" id="rv">
-        <div class="rv__item on" data-name="Drew Shirk">
-          <div class="rv__quote">
-            <p>Absolutely incredible! Lucas has taken my business to new levels that I didn’t even think were possible. I’m not very tech savvy nor do I have a lot of extra time to generate social media content. Lucas has taken control of this aspect of my business and is continuing to blow my mind every week. He created a beautiful website for me that is professional &amp; extremely well thought out in order to optimize results from online searches. He curated an AI assistant to book clients for me while I’m unavailable or with another client. The social media posts that he is creating for me look beyond professional and he knows how to word things so much better than I could. He’s prompt &amp; and excellent communicator &amp; also a really nice guy: genuine and very chill. If you’re having trouble getting your business off the ground, or you simply want to be more busy than you currently are, look no further. This is your solution. You will not be disappointed.</p>
-          </div>
-        </div>
-        <div class="rv__item" data-name="Nicole">
-          <div class="rv__quote">
-            <p>I truly cannot say enough good things about Lucas. He is incredibly kind, communicative, talented and genuinely invested in the people and businesses he works with. As a small business owner, my business is such a personal extension of who I am, and finding someone who really understands me, my vision and how I want my business to be represented has been so valuable.</p>
-            <p>I appreciate how much time he takes to listen, collaborate and understand what is important to me. He makes the entire process feel comfortable and never makes me feel like I am just another client. Beyond being incredibly good at what he does, he is just a genuinely good human who cares. I am so grateful to have connected with him and would recommend him without hesitation!</p>
-          </div>
-        </div>
-        <div class="rv__item" data-name="David Duarte">
-          <div class="rv__quote">
-            <p>Very good work and very knowledgeable about today’s web world needs. Lucas is very professional and takes time to hear your needs. The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls. Good job!</p>
-          </div>
-        </div>
-        <div class="rv__item" data-name="Jodi Anderson">
-          <div class="rv__quote">
-            <p>I had a great experience working with Fredrick &amp; Co. on my new website. What impressed me most was the initiative and creativity from the very beginning. Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.</p>
-            <p>From there, he was incredibly responsive and easy to work with, listened to my feedback, and made adjustments quickly. Lucas has a great eye for design, but also understands that a website needs to clearly communicate the business and make sense for the customer.</p>
-            <p>I’m so happy with how the finished site came together and would absolutely recommend Fredrick &amp; Co. to a business looking for someone creative, responsive, and genuinely invested in helping their business grow.</p>
-          </div>
-        </div>
-        <div class="rv__item" data-name="Rachel">
-          <div class="rv__quote">
-            <p>Amazing service from Lucas. So creative and considerate. Easy to work with because he just gets what’s needed without a ton of explanation. He has an eye for design and a talent for the web. Highly recommended.</p>
-          </div>
-        </div>
+        <div class="rv__mark" aria-hidden="true">&ldquo;</div>
+        <div class="rv__item on" data-name="Drew Shirk"><p class="rv__quote">Lucas has taken my business to new levels that I didn’t even think were possible.</p></div>
+        <div class="rv__item" data-name="Nicole"><p class="rv__quote">He makes the entire process feel comfortable and never makes me feel like I am just another client.</p></div>
+        <div class="rv__item" data-name="David Duarte"><p class="rv__quote">The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.</p></div>
+        <div class="rv__item" data-name="Jodi Anderson"><p class="rv__quote">Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.</p></div>
+        <div class="rv__item" data-name="Rachel"><p class="rv__quote">Easy to work with because he just gets what’s needed without a ton of explanation.</p></div>
         <div class="rv__by">
-          <div><div class="rv__name" id="rvName">Drew Shirk</div><div class="rv__src">Google review</div></div>
+          <div><div class="rv__name" id="rvName">Drew Shirk</div><div class="rv__src">From a Google review</div></div>
           <div class="rv__nav">
             <button type="button" id="rvPrev" aria-label="Previous review">&#8592;</button>
             <span class="rv__count" id="rvCount">1 / 5</span>
@@ -313,6 +305,7 @@ footer a:hover { text-decoration:underline; }
     </div>
   </section>
 </main>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <footer>
   <div class="wrap">
@@ -355,6 +348,20 @@ footer a:hover { text-decoration:underline; }
     window.addEventListener('resize', update);
     update();
   }
+
+  /* work preview that follows the cursor (shows only for rows whose image exists) */
+  var peek = document.getElementById('peek'), peekImg = peek.querySelector('img'), ok = {};
+  document.querySelectorAll('.work__name[data-img]').forEach(function(n){
+    var src = n.dataset.img, im = new Image();
+    im.onload = function(){ ok[src] = true; }; im.src = src;
+    var a = n.closest('a');
+    a.addEventListener('mouseenter', function(){ if (ok[src]) { peekImg.src = src; peek.classList.add('on'); } });
+    a.addEventListener('mouseleave', function(){ peek.classList.remove('on'); });
+    a.addEventListener('mousemove', function(e){
+      var x = Math.min(e.clientX + 260, window.innerWidth - 230);
+      peek.style.transform = 'translate3d(' + x + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)';
+    });
+  });
 
   /* reviews, one at a time */
   var items = [].slice.call(document.querySelectorAll('.rv__item'));
