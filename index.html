@@ -536,6 +536,27 @@ img { max-width: 100%; }
 .price-note { margin-top: 26px; font-size: var(--text-sm); color: var(--text-muted); max-width: 64ch; }
 
 /* ============================================================
+   Reviews — one pull quote at a time
+   ============================================================ */
+.rv { max-width: 1000px; }
+.rv__mark { font-family: var(--font-display); font-style: italic; font-size: 5rem; line-height: 0.6; color: var(--neutral-400); height: 2.2rem; }
+.rv__quote { font-family: var(--font-display); font-size: clamp(1.8rem, 4.2vw, 3.3rem); line-height: 1.15; letter-spacing: -0.02em;
+  color: var(--text-strong); min-height: 4.7em; margin: 0; text-wrap: balance; }
+.rv__item { display: none; }
+.rv__item.on { display: block; animation: rvIn 700ms var(--ease-out); }
+@keyframes rvIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rv__by { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border-default);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.rv__name { font-weight: 600; color: var(--text-strong); font-size: var(--text-sm); }
+.rv__src { font-size: var(--text-xs); color: var(--neutral-600); margin-top: 2px; }
+.rv__nav { display: flex; align-items: center; gap: 14px; }
+.rv__nav button { width: 46px; height: 46px; border-radius: var(--radius-full); border: 1px solid var(--border-default);
+  background: transparent; color: var(--text-strong); font-size: 1rem; cursor: pointer;
+  transition: background var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+.rv__nav button:hover { background: var(--neutral-950); color: var(--neutral-50); }
+.rv__count { font-size: var(--text-xs); color: var(--neutral-600); min-width: 3.2em; text-align: center; }
+
+/* ============================================================
    Proof / founder (masked image parallax)
    ============================================================ */
 .proof { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center; }
@@ -969,6 +990,29 @@ img { max-width: 100%; }
     </div>
   </section>
 
+  <!-- ================= Reviews ================= -->
+  <section class="section section--beige" id="reviews">
+    <div class="wrap">
+      <div class="eyebrow-rule"><span class="fc-overline">In their words</span></div>
+      <div class="rv reveal">
+        <div class="rv__mark" aria-hidden="true">&ldquo;</div>
+        <div class="rv__item on" data-name="Drew Shirk"><p class="rv__quote">Lucas has taken my business to new levels that I didn’t even think were possible.</p></div>
+        <div class="rv__item" data-name="Nicole"><p class="rv__quote">He makes the entire process feel comfortable and never makes me feel like I am just another client.</p></div>
+        <div class="rv__item" data-name="David Duarte"><p class="rv__quote">The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.</p></div>
+        <div class="rv__item" data-name="Jodi Anderson"><p class="rv__quote">Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.</p></div>
+        <div class="rv__item" data-name="Rachel"><p class="rv__quote">Easy to work with because he just gets what’s needed without a ton of explanation.</p></div>
+        <div class="rv__by">
+          <div><div class="rv__name" id="rvName">Drew Shirk</div><div class="rv__src">From a Google review &middot; 5.0 across 5 reviews</div></div>
+          <div class="rv__nav">
+            <button type="button" id="rvPrev" aria-label="Previous review">&#8592;</button>
+            <span class="rv__count" id="rvCount">1 / 5</span>
+            <button type="button" id="rvNext" aria-label="Next review">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= Proof / founder ================= -->
   <section class="section" id="about">
     <div class="wrap">
@@ -1265,6 +1309,21 @@ img { max-width: 100%; }
     const open = mobileNav.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', String(open));
   });
+
+  /* Reviews, one at a time */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('.rv__item'));
+    if (!items.length) return;
+    var idx = 0, nameEl = document.getElementById('rvName'), countEl = document.getElementById('rvCount');
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      items.forEach(function (el, n) { el.classList.toggle('on', n === idx); });
+      nameEl.textContent = items[idx].dataset.name;
+      countEl.textContent = (idx + 1) + ' / ' + items.length;
+    }
+    document.getElementById('rvPrev').addEventListener('click', function () { show(idx - 1); });
+    document.getElementById('rvNext').addEventListener('click', function () { show(idx + 1); });
+  })();
 
   /* Before / after sliders */
   document.querySelectorAll('.ba').forEach((ba) => {
