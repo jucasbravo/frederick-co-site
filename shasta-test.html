@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Scene test: Shasta to Redding | Frederick &amp; Co.</title>
+<title>Scene test: Shasta to Sacramento | Frederick &amp; Co.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,6 +57,24 @@ body { overflow-x: hidden; }
 }
 .title span { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #756E5C; margin-bottom: 12px; }
 .title h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
+/* ---------- Tower Bridge scene (the ending) ---------- */
+#tower { height: 300vh; z-index: 2; }
+.art--tower { --drop: clamp(0, calc(var(--p) / 0.6), 1); transform: translateX(-50%) translateY(calc(var(--drop) * 18vh)); }
+.sun--dusk { left: 21.2%; top: 31.5%; width: 8.7%;
+  transform: translate(-50%, -50%) translateY(calc(clamp(0, calc((var(--p) - 0.08) / 0.6), 1) * 0.22 * var(--ah))); }
+.t-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.02)); }
+.t-mid   { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.05)); will-change: transform; }
+.t-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.03 * var(--ah))) scale(calc(1 + var(--p) * 0.2)); }
+.cta {
+  position: absolute; z-index: 5; left: 50%; top: clamp(96px, 13vh, 140px); width: min(90vw, 34rem); text-align: center;
+  --in: clamp(0, calc((var(--p) - 0.42) / 0.25), 1);
+  opacity: var(--in); transform: translateX(-50%) translateY(calc((1 - var(--in)) * 3vh));
+}
+.cta h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+.cta p { margin: 0 auto 26px; max-width: 40ch; line-height: 1.6; }
+.foot { position: relative; z-index: 3; height: 84px; margin-top: -84px; background: #2A2519; color: #B7AF9D; font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--gutter); }
+.foot a { color: #B7AF9D; }
 .between { position: relative; z-index: 2; background: var(--paper); }
 .after.between { min-height: 0; padding-bottom: 12vh; }
 #sundial { z-index: 2; }
@@ -89,6 +107,8 @@ body { overflow-x: hidden; }
   .after::before { display: none; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .title { opacity: 1; transform: translateX(-50%); }
+  .cta { opacity: 1; transform: translateX(-50%); position: relative; padding: 14vh 0 6vh; }
+  .foot { margin-top: 0; }
 }
 </style>
 </head>
@@ -135,10 +155,34 @@ body { overflow-x: hidden; }
   </div>
 </section>
 
-<section class="after">
-  <h2>The work tiles pick up here.</h2>
-  <p>This is a test of the two scenes only. Scroll back up and down to feel them.</p>
+<section class="after between">
+  <h2>The work tiles, reviews and about section sit here.</h2>
+  <p>Keep scrolling to reach Sacramento.</p>
 </section>
+
+<section class="scene" id="tower">
+  <div class="scene__sticky">
+    <div class="cta">
+      <h2>Tell us what's going on in your business.</h2>
+      <p>We'll come back with what's working, what's broken, and how we'd fix it.</p>
+      <a class="btn" href="index.html#contact">Book a discovery call</a>
+    </div>
+    <div class="art art--tower" aria-hidden="true">
+      <div class="sun sun--dusk"></div>
+      <img class="t-far" src="assets/scenes/tower/far.webp" alt="" loading="lazy">
+      <div class="t-mid">
+        <img src="assets/scenes/tower/river.webp" alt="" loading="lazy">
+        <img src="assets/scenes/tower/bridge.webp" alt="" loading="lazy">
+      </div>
+      <img class="t-trees" src="assets/scenes/tower/trees.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>&copy; Frederick &amp; Co. All rights reserved.</span>
+  <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>
+</footer>
 
 <script>
 (function () {
