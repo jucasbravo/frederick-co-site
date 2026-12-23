@@ -540,10 +540,11 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
     if (!arts.length) return;
     var queued = false;
+    /* Hold the screen height steady. Phone browsers change it as the address bar hides, which made the first plate jump. */
+    var vw = window.innerWidth, vh = window.innerHeight;
     function update() {
       queued = false;
       if (!small.matches || calm.matches) return;
-      var vh = window.innerHeight;
       arts.forEach(function (a) {
         var r = a.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
@@ -552,7 +553,10 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
+    window.addEventListener('resize', function () {
+      if (window.innerWidth !== vw) { vw = window.innerWidth; vh = window.innerHeight; }
+      ask();
+    });
     update();
   })();
 
