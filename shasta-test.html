@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shasta scene test | Frederick &amp; Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #F2F1F0; --ink: #3F3726; --body: #4A4334; --olive: #474026; --ochre: #B8863B; --gutter: clamp(1.25rem, 5vw, 5rem); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--body); font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; }
+
+.scene { position: relative; height: 320vh; --p: 0; }
+.scene__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
+
+/* the printed plate: as wide as the window, never taller than ~92% of it */
+.art {
+  --aw: min(max(100vw, 95vh), 163vh);
+  --ah: calc(var(--aw) * 0.5625);
+  --rise: clamp(0, calc(var(--p) / 0.45), 1);
+  position: absolute; left: 50%; bottom: 0; width: var(--aw); height: var(--ah);
+  transform: translateX(-50%) translateY(calc((1 - var(--rise)) * 14vh));
+  will-change: transform;
+}
+.art img, .art .sun { position: absolute; will-change: transform; }
+.art img { inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.sun {
+  left: 65.5%; top: 21.5%; width: 12.5%; aspect-ratio: 1; border-radius: 50%; background: var(--ochre);
+  transform: translate(-50%, -50%) translateY(calc(var(--p) * -0.09 * var(--ah)));
+}
+.l-peak  { transform-origin: 52% 45%;  transform: scale(calc(1 + var(--p) * 0.05)); }
+.l-ridge { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.04)); }
+.l-hills { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.11)); }
+.l-pines { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.05 * var(--ah))) scale(calc(1 + var(--p) * 0.38)); }
+
+.copy {
+  position: absolute; z-index: 5; left: var(--gutter); top: clamp(92px, 13vh, 140px); max-width: min(92vw, 46rem);
+  opacity: clamp(0, calc(1 - (var(--p) - 0.1) / 0.22), 1);
+  transform: translateY(calc(var(--p) * -10vh));
+}
+.copy h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 22px; }
+.copy h1 span { display: block; }
+.copy h1 em { font-style: italic; color: #978F7A; }
+.copy p { font-size: 1.0625rem; line-height: 1.6; max-width: 40ch; margin: 0 0 26px; }
+.btn { display: inline-block; background: var(--olive); color: var(--paper); font-weight: 600; font-size: 1rem; padding: 14px 28px; border-radius: 8px; text-decoration: none; }
+.mark { position: absolute; z-index: 6; left: var(--gutter); top: 22px; }
+.mark img { height: 40px; width: auto; display: block; }
+
+.after { padding: 18vh var(--gutter); max-width: 60rem; }
+.after h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin: 0 0 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .scene__sticky { position: relative; }
+}
+</style>
+</head>
+<body>
+
+<section class="scene" id="scene">
+  <div class="scene__sticky">
+    <a class="mark" href="index.html"><img src="assets/brand/FrederickCo-lockup-dark-2x.png" alt="Frederick &amp; Co."></a>
+    <div class="copy">
+      <h1><span>We help companies grow</span><span>using technology</span><span><em>and design.</em></span></h1>
+      <p>We get to know your business, then design and build what it needs to grow. You work with one partner the whole way.</p>
+      <a class="btn" href="index.html#contact">Book a discovery call</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="sun"></div>
+      <img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt="">
+      <img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt="">
+      <img class="l-hills" src="assets/scenes/shasta/hills.webp" alt="">
+      <img class="l-pines" src="assets/scenes/shasta/pines.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <h2>The rest of the page picks up here.</h2>
+  <p>This is a test of the Mount Shasta scene only. Scroll back up and down to feel the layers move.</p>
+</section>
+
+<script>
+(function () {
+  var scene = document.getElementById('scene');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var target = 0, current = 0, raf = null;
+  function measure() {
+    var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - window.innerHeight;
+    target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
+  }
+  function tick() {
+    current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.0005) current = target;
+    scene.style.setProperty('--p', current.toFixed(4));
+    raf = current === target ? null : requestAnimationFrame(tick);
+  }
+  function onScroll() { measure(); if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
