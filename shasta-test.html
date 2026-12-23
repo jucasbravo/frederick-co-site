@@ -14,7 +14,7 @@
 html, body { margin: 0; background: var(--paper); color: var(--body); font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 body { overflow-x: hidden; }
 
-.scene { position: relative; height: 320vh; --p: 0; }
+.scene { position: relative; height: 380vh; --p: 0; }
 .scene__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
 
 /* the printed plate: as wide as the window, never taller than ~92% of it */
@@ -51,12 +51,18 @@ body { overflow-x: hidden; }
 .mark { position: absolute; z-index: 6; left: var(--gutter); top: 22px; }
 .mark img { height: 40px; width: auto; display: block; }
 
-.after { padding: 18vh var(--gutter); max-width: 60rem; }
+/* the next section slides up over the pinned scene, so the plate never unpins or shows its bottom edge */
+.after { position: relative; z-index: 2; margin-top: -100vh; background: var(--paper); padding: 14vh var(--gutter) 40vh; min-height: 140vh; }
+.after::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242,241,240,0), rgba(242,241,240,0.85) 60%, var(--paper)); }
+.after > * { max-width: 60rem; }
 .after h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin: 0 0 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   .scene { height: auto; }
   .scene__sticky { position: relative; }
+  .after { margin-top: 0; }
+  .after::before { display: none; }
 }
 </style>
 </head>
@@ -95,7 +101,7 @@ body { overflow-x: hidden; }
     target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
   }
   function tick() {
-    current += (target - current) * 0.12;
+    current += (target - current) * 0.2;
     if (Math.abs(target - current) < 0.0005) current = target;
     scene.style.setProperty('--p', current.toFixed(4));
     raf = current === target ? null : requestAnimationFrame(tick);
