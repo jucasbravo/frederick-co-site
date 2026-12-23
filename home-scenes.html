@@ -845,8 +845,8 @@ img { max-width: 100%; }
 .t-mid   { transform: scale(calc(1 + var(--z) * 0.05)); }
 .t-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--z) * 0.03 * var(--ah))) scale(calc(1 + var(--z) * 0.2)); }
 /* closing block: rises over the lower half of the plate, towers stay visible above it */
-.endcap { margin-top: -56vh; min-height: 56vh; display: flex; flex-direction: column; }
-.endcap::before { height: 14vh; }
+.cover.endcap { margin-top: -56vh; min-height: 56vh; display: flex; flex-direction: column; }
+.cover.endcap::before { height: 14vh; }
 .endcap__cta { flex: 1; display: flex; align-items: center; text-align: center; padding: clamp(40px, 7vh, 80px) 0 clamp(48px, 9vh, 96px); }
 .endcap__cta .wrap { width: 100%; }
 .endcap__cta h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; max-width: 18ch; margin: 0 auto 16px; }
@@ -872,8 +872,8 @@ img { max-width: 100%; }
   .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
-  .cover { margin-top: 0; }
-  .cover::before { display: none; }
+  .cover, .cover.endcap { margin-top: 0; }
+  .cover::before, .cover.endcap::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .manifesto-scene.cover { margin-top: 0; } }
 </style>
