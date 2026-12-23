@@ -790,7 +790,7 @@ img { max-width: 100%; }
 .pscene .scene__sticky { background: var(--surface-page); display: block; }
 .shasta  { height: 360vh; }
 .sundial { height: 340vh; }
-.tower   { height: 300vh; }
+.tower   { height: 280vh; }
 
 .art {
   --aw: min(max(100vw, 95vh), 163vh);
@@ -831,24 +831,26 @@ img { max-width: 100%; }
   -webkit-mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
           mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
 }
-.ptitle, .pcta { position: absolute; z-index: 5; left: 50%; width: min(90vw, 34rem); text-align: center; }
+.ptitle { position: absolute; z-index: 5; left: 50%; width: min(90vw, 34rem); text-align: center; }
 .ptitle { top: clamp(96px, 13vh, 140px); --in: clamp(0, calc((var(--p) - 0.5) / 0.25), 1);
   opacity: var(--in); transform: translateX(-50%) translateY(calc((1 - var(--in)) * 3vh)); }
 .ptitle .fc-overline { display: block; margin-bottom: 12px; }
-.ptitle h2, .pcta h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; margin: 0; }
+.ptitle h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; margin: 0; }
 
 /* Tower Bridge */
-.art--tower { --drop: clamp(0, calc(var(--p) / 0.6), 1); transform: translateX(-50%) translateY(calc(var(--drop) * 18vh)); }
-.sun--dusk { left: 21.2%; top: 31.5%; width: 8.7%; --set: clamp(0, calc((var(--p) - 0.08) / 0.6), 1);
+.sun--dusk { left: 21.2%; top: 31.5%; width: 8.7%; --set: clamp(0, calc((var(--p) - 0.06) / 0.56), 1);
   transform: translate(-50%, -50%) translate(calc((0.06 - var(--set) * 0.11) * var(--aw)), calc(var(--set) * 0.22 * var(--ah))); }
 .tower { --z: clamp(0, calc(var(--p) / 0.8), 1); }
 .t-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--z) * 0.02)); }
 .t-mid   { transform: scale(calc(1 + var(--z) * 0.05)); }
 .t-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--z) * 0.03 * var(--ah))) scale(calc(1 + var(--z) * 0.2)); }
-.pcta { top: clamp(100px, 13vh, 140px); --in: clamp(0, calc((var(--p) - 0.42) / 0.25), 1);
-  opacity: var(--in); transform: translateX(-50%) translateY(calc((1 - var(--in)) * 3vh)); }
-.pcta h2 { margin: 0 0 16px; }
-.pcta p { margin: 0 auto 26px; max-width: 40ch; color: var(--text-body); }
+/* closing block: rises over the lower half of the plate, towers stay visible above it */
+.endcap { margin-top: -56vh; min-height: 56vh; display: flex; flex-direction: column; }
+.endcap::before { height: 14vh; }
+.endcap__cta { flex: 1; display: flex; align-items: center; text-align: center; padding: clamp(40px, 7vh, 80px) 0 clamp(48px, 9vh, 96px); }
+.endcap__cta .wrap { width: 100%; }
+.endcap__cta h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; max-width: 18ch; margin: 0 auto 16px; }
+.endcap__cta p { margin: 0 auto 26px; max-width: 40ch; color: var(--text-body); }
 
 /* a section that slides up over the pinned plate before it, with a soft misty edge */
 .cover { position: relative; z-index: 2; margin-top: -100vh; background: var(--surface-page); }
@@ -867,7 +869,7 @@ img { max-width: 100%; }
   .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
   .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
   .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
-  .ptitle, .pcta { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
+  .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
   .cover { margin-top: 0; }
@@ -1236,11 +1238,6 @@ img { max-width: 100%; }
   <!-- ================= Scene 3: CTA ================= -->
   <section class="scene pscene tower" data-scene>
     <div class="scene__sticky">
-      <div class="pcta">
-        <h2>Tell us what's going on in your business.</h2>
-        <p>We'll come back with what's working, what's broken, and how we'd fix it.</p>
-        <button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button>
-      </div>
       <div class="art art--tower" aria-hidden="true">
         <div class="sun sun--dusk"></div>
         <img class="t-far" src="assets/scenes/tower/far.webp" alt="" loading="lazy">
@@ -1255,8 +1252,16 @@ img { max-width: 100%; }
 
 </main>
 
-<!-- ================= Footer ================= -->
-<footer class="site-footer">
+<!-- ================= Closing: CTA and footer slide up over the Tower Bridge ================= -->
+<div class="cover endcap">
+  <section class="endcap__cta">
+    <div class="wrap">
+      <h2 class="reveal">Tell us what's going on in your business.</h2>
+      <p class="reveal" data-delay="1">We'll come back with what's working, what's broken, and how we'd fix it.</p>
+      <div class="reveal" data-delay="2"><button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button></div>
+    </div>
+  </section>
+  <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
       <div class="site-footer__brand">
@@ -1286,6 +1291,7 @@ img { max-width: 100%; }
     </div>
   </div>
 </footer>
+</div>
 
 <!-- ================= Contact dialog ================= -->
 <div class="dlg-overlay" id="dlgOverlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
