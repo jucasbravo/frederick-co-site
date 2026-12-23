@@ -61,7 +61,9 @@ body { overflow-x: hidden; }
 #tower { height: 300vh; z-index: 2; }
 .art--tower { --drop: clamp(0, calc(var(--p) / 0.6), 1); transform: translateX(-50%) translateY(calc(var(--drop) * 18vh)); }
 .sun--dusk { left: 21.2%; top: 31.5%; width: 8.7%;
-  transform: translate(-50%, -50%) translateY(calc(clamp(0, calc((var(--p) - 0.08) / 0.6), 1) * 0.22 * var(--ah))); }
+  --set: clamp(0, calc((var(--p) - 0.08) / 0.6), 1);
+  /* sets down and to the left, continuing the east-to-west arc of the other two scenes */
+  transform: translate(-50%, -50%) translate(calc((0.06 - var(--set) * 0.11) * var(--aw)), calc(var(--set) * 0.22 * var(--ah))); }
 .t-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.02)); }
 .t-mid   { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.05)); will-change: transform; }
 .t-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.03 * var(--ah))) scale(calc(1 + var(--p) * 0.2)); }
