@@ -69,6 +69,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cs-solo { max-width: 460px; margin: 0 auto; }
 .cs-solo--wide { max-width: 760px; }
 .cs-solo .cs-frame { border-radius: 14px; }
+.cs-yt { max-width: 340px; margin: 0 auto; }
+.cs-yt .cs-frame { aspect-ratio: 9 / 16; border-radius: 16px; background: #000; }
+.cs-yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+.cs-stage--dark .cs-caption, .cs-stage--dark .cs-caption a { color: #B7AF9D; }
+.cs-frame--dark { background: #2A2519; padding: clamp(12px, 2.5vw, 32px); }
 .cs-stage--video { justify-content: center; }
 .cs-stage--video .cs-frame { max-width: 320px; border-radius: 16px; }
 .cs-frame video { width: 100%; height: auto; }
