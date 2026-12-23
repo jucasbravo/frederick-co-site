@@ -18,7 +18,7 @@
 <meta property="og:description" content="We help companies grow using technology and design.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frederickand.co/">
-<meta property="og:image" content="https://frederickand.co/assets/founder.jpg">
+<meta property="og:image" content="https://frederickand.co/assets/scenes/shasta/full.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/FrederickCo-mark-filled-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/FrederickCo-mark-filled-512.png">
@@ -780,6 +780,101 @@ img { max-width: 100%; }
   .rv__item { transition: none; transform: none; }
   .tile:hover .tile__stage .case__frame { transform: none; }
 }
+/* ============================================================
+   Print scenes: Shasta (dawn), Sundial Bridge (noon), Tower Bridge (dusk)
+   Each plate is a stack of transparent layers moved by --p.
+   ============================================================ */
+:root { --ochre: #B8863B; }
+.pscene { --p: 0; background: var(--surface-page); }
+.pscene .scene__sticky { background: var(--surface-page); display: block; }
+.shasta  { height: 360vh; }
+.sundial { height: 340vh; }
+.tower   { height: 280vh; }
+
+.art {
+  --aw: min(max(100vw, 95vh), 163vh);
+  --ah: calc(var(--aw) * 0.5625);
+  position: absolute; left: 50%; bottom: 0; width: var(--aw); height: var(--ah);
+  transform: translateX(-50%); will-change: transform;
+}
+.art img, .art .sun, .art .mid { position: absolute; will-change: transform; }
+.art img { inset: 0; width: 100%; height: 100%; max-width: none; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.art .mid { inset: 0; transform-origin: 50% 100%; }
+.sun { aspect-ratio: 1; border-radius: 50%; background: var(--ochre); }
+
+/* Shasta */
+.shasta .art { --rise: clamp(0, calc(var(--p) / 0.45), 1); transform: translateX(-50%) translateY(calc((1 - var(--rise)) * 20vh)); }
+.shasta .sun { left: 65.5%; top: 21.5%; width: 12.5%;
+  transform: translate(-50%, -50%) translate(calc(var(--p) * var(--p) * -0.3 * var(--aw)), calc(var(--p) * -0.15 * var(--ah))); }
+.l-peak  { transform-origin: 52% 45%;  transform: scale(calc(1 + var(--p) * 0.05)); }
+.l-ridge { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.04)); }
+.l-hills { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.11)); }
+.l-pines { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.05 * var(--ah))) scale(calc(1 + var(--p) * 0.38)); }
+.shasta .hero-content {
+  position: absolute; z-index: 5; left: 0; right: 0; top: clamp(100px, 13vh, 140px); padding-top: 0;
+  opacity: clamp(0, calc(1 - (var(--p) - 0.1) / 0.22), 1);
+  transform: translateY(calc(var(--p) * -10vh));
+}
+.shasta .hero-content h1 { font-size: clamp(2.2rem, min(4.2vw, 7.4vh), 4.4rem); margin: 0 0 18px; }
+.shasta .hero__lead { margin: 0 0 22px; max-width: 40ch; font-size: var(--text-base); }
+.shasta .hero__meta { margin-top: 18px; padding-top: 0; border-top: 0; }
+
+/* Sundial Bridge */
+.sun--noon { left: 29%; top: 22.5%; width: 9.2%;
+  transform: translate(-50%, -50%) translateX(calc((0.75 - clamp(0, calc(var(--p) / 0.45), 1)) * 0.09 * var(--aw))); }
+.s-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.02)); }
+.s-mid   { transform: scale(calc(1 + var(--p) * 0.06)); }
+.s-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.03 * var(--ah))) scale(calc(1 + var(--p) * 0.24)); }
+.s-bridge {
+  --d: clamp(0, calc((var(--p) - 0.04) / 0.5), 1);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
+          mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
+}
+.ptitle { position: absolute; z-index: 5; left: 50%; width: min(90vw, 34rem); text-align: center; }
+.ptitle { top: clamp(96px, 13vh, 140px); --in: clamp(0, calc((var(--p) - 0.5) / 0.25), 1);
+  opacity: var(--in); transform: translateX(-50%) translateY(calc((1 - var(--in)) * 3vh)); }
+.ptitle .fc-overline { display: block; margin-bottom: 12px; }
+.ptitle h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; margin: 0; }
+
+/* Tower Bridge */
+.sun--dusk { left: 21.2%; top: 31.5%; width: 8.7%; --set: clamp(0, calc((var(--p) - 0.06) / 0.56), 1);
+  transform: translate(-50%, -50%) translate(calc((0.06 - var(--set) * 0.11) * var(--aw)), calc(var(--set) * 0.22 * var(--ah))); }
+.tower { --z: clamp(0, calc(var(--p) / 0.8), 1); }
+.t-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--z) * 0.02)); }
+.t-mid   { transform: scale(calc(1 + var(--z) * 0.05)); }
+.t-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--z) * 0.03 * var(--ah))) scale(calc(1 + var(--z) * 0.2)); }
+/* closing block: rises over the lower half of the plate, towers stay visible above it */
+.cover.endcap { margin-top: -56vh; min-height: 56vh; display: flex; flex-direction: column; }
+.cover.endcap::before { height: 14vh; }
+.endcap__cta { flex: 1; display: flex; align-items: center; text-align: center; padding: clamp(40px, 7vh, 80px) 0 clamp(48px, 9vh, 96px); }
+.endcap__cta .wrap { width: 100%; }
+.endcap__cta h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; max-width: 18ch; margin: 0 auto 16px; }
+.endcap__cta p { margin: 0 auto 26px; max-width: 40ch; color: var(--text-body); }
+
+/* a section that slides up over the pinned plate before it, with a soft misty edge */
+.cover { position: relative; z-index: 2; margin-top: -100vh; background: var(--surface-page); }
+.cover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242,241,240,0), rgba(242,241,240,0.85) 60%, var(--surface-page)); }
+
+/* manifesto on paper */
+.manifesto-scene, .manifesto-scene .scene__sticky { background: var(--surface-page); color: var(--text-strong); }
+.manifesto p { color: var(--text-strong); }
+.manifesto .run { color: var(--neutral-600); }
+.manifesto-bg-num { color: rgba(63,55,38,0.05); }
+
+/* phones and reduced motion: plates sit still in the page, nothing pins */
+@media (max-width: 880px), (prefers-reduced-motion: reduce) {
+  .pscene { height: auto; --p: 0 !important; }
+  .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
+  .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
+  .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
+  .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
+  .s-bridge { -webkit-mask-image: none; mask-image: none; }
+  .sun--dusk { --set: 0.55; }
+  .cover, .cover.endcap { margin-top: 0; }
+  .cover::before, .cover.endcap::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .manifesto-scene.cover { margin-top: 0; } }
 </style>
 </head>
 <body>
@@ -816,9 +911,8 @@ img { max-width: 100%; }
 <main id="top">
 
   <!-- ================= Scene 1: Hero ================= -->
-  <section class="scene hero-scene" data-scene id="hero">
+  <section class="scene pscene shasta" data-scene id="hero">
     <div class="scene__sticky">
-      <div class="hero-amp" aria-hidden="true">&amp;</div>
       <div class="hero-content wrap">
         <h1 aria-label="We help companies grow using technology and design.">
           <span class="line"><span>We help companies grow</span></span>
@@ -830,7 +924,6 @@ img { max-width: 100%; }
         </p>
         <div class="hero__cta fade-up">
           <button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button>
-          <a class="btn btn--secondary btn--lg" href="#approach">See how it works</a>
         </div>
         <div class="hero__meta fade-up">
           <a class="hero__rating" href="#reviews" aria-label="Rated 5.0 on Google. Read the reviews.">
@@ -840,12 +933,18 @@ img { max-width: 100%; }
           </a>
         </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true">Scroll</div>
+      <div class="art" aria-hidden="true">
+        <div class="sun"></div>
+        <img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt="">
+        <img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt="">
+        <img class="l-hills" src="assets/scenes/shasta/hills.webp" alt="">
+        <img class="l-pines" src="assets/scenes/shasta/pines.webp" alt="">
+      </div>
     </div>
   </section>
 
   <!-- ================= Scene 2: Manifesto ================= -->
-  <section class="scene manifesto-scene on-dark manifesto" data-scene>
+  <section class="scene manifesto-scene manifesto cover" data-scene>
     <div class="scene__sticky">
       <div class="manifesto-bg-num" aria-hidden="true">&amp;</div>
       <div class="wrap">
@@ -891,15 +990,6 @@ img { max-width: 100%; }
     </div>
   </section>
 
-  <!-- ================= Photo band ================= -->
-  <section class="band" data-band aria-label="Client quote">
-    <div class="band__img"><img src="assets/scenes/sundial.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_3ErUh83UZ4zJFMuFaWAvDBC5Cdl/hf_20261222_174744_31fe131c-c56b-4216-a130-188a47f4c989.5583213c38edde82df1c78d4666c59012a6363fea83a4228b57d3987a7f35aae.png';"></div>
-    <div class="band__inner wrap">
-      <p class="band__quote">&ldquo;He makes the entire process feel comfortable and never makes me feel like I am just another client.&rdquo;</p>
-      <div class="band__source">Nicole, Refine &middot; Google review</div>
-    </div>
-  </section>
-
   <!-- ================= Approach ================= -->
   <section class="section section--beige" id="approach">
     <div class="wrap">
@@ -934,13 +1024,27 @@ img { max-width: 100%; }
   </section>
 
   <!-- ================= Selected work ================= -->
-  <section class="section" id="work">
+  <section class="scene pscene sundial" data-scene id="work">
+    <div class="scene__sticky">
+      <div class="ptitle">
+        <span class="fc-overline">Selected Work</span>
+        <h2>Five recent projects.</h2>
+      </div>
+      <div class="art art--still" aria-hidden="true">
+        <div class="sun sun--noon"></div>
+        <img class="s-far" src="assets/scenes/sundial/far.webp" alt="" loading="lazy">
+        <div class="mid s-mid">
+          <img src="assets/scenes/sundial/river.webp" alt="" loading="lazy">
+          <img class="s-bridge" src="assets/scenes/sundial/bridge.webp" alt="" loading="lazy">
+        </div>
+        <img class="s-trees" src="assets/scenes/sundial/trees.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section cover" id="work-list">
     <div class="wrap">
-      <div class="eyebrow-rule"><span class="fc-overline">Selected Work</span></div>
-      <h2 class="reveal" style="font-size:clamp(2rem,4vw,3rem); max-width:16ch; margin:0 0 8px;">
-        Five recent projects.
-      </h2>
-      <p class="reveal" data-delay="1" style="max-width:52ch; color:var(--text-body); margin:0;">
+      <p class="reveal" style="max-width:52ch; color:var(--text-body); margin:0;">
         Drag the dividers to see the before and after.
       </p>
 
@@ -1088,6 +1192,7 @@ img { max-width: 100%; }
         <span class="fc-overline">In their words</span>
         <div class="rv__stage">
           <blockquote class="rv__item on" data-name="Drew Shirk"><p class="rv__quote">&ldquo;Lucas has taken my business to new levels that I didn’t even think were possible.&rdquo;</p></blockquote>
+          <blockquote class="rv__item" data-name="Nicole"><p class="rv__quote">&ldquo;He makes the entire process feel comfortable and never makes me feel like I am just another client.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="David Duarte"><p class="rv__quote">&ldquo;The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="Jodi Anderson"><p class="rv__quote">&ldquo;Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="Rachel"><p class="rv__quote">&ldquo;Easy to work with because he just gets what’s needed without a ton of explanation.&rdquo;</p></blockquote>
@@ -1096,7 +1201,7 @@ img { max-width: 100%; }
         <div class="rv__src"><span class="rv__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</div>
         <div class="rv__nav">
           <button type="button" id="rvPrev" aria-label="Previous review">&#8592;</button>
-          <span class="rv__count" id="rvCount">1 / 4</span>
+          <span class="rv__count" id="rvCount">1 / 5</span>
           <button type="button" id="rvNext" aria-label="Next review">&#8594;</button>
         </div>
       </div>
@@ -1134,23 +1239,32 @@ img { max-width: 100%; }
   </section>
 
   <!-- ================= Scene 3: CTA ================= -->
-  <section class="scene cta-scene on-dark" data-scene>
+  <section class="scene pscene tower" data-scene>
     <div class="scene__sticky">
-      <div class="cta-word" aria-hidden="true"><img src="assets/brand/FrederickCo-lockup-light-2x.png" alt=""></div>
-      <div class="cta-inner wrap wrap--narrow">
-        <h2>Tell us what's going on in your business.</h2>
-        <p>We'll come back with what's working, what's broken, and how we'd fix it.</p>
-        <div class="cta__row">
-          <button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button>
+      <div class="art art--tower" aria-hidden="true">
+        <div class="sun sun--dusk"></div>
+        <img class="t-far" src="assets/scenes/tower/far.webp" alt="" loading="lazy">
+        <div class="mid t-mid">
+          <img src="assets/scenes/tower/river.webp" alt="" loading="lazy">
+          <img src="assets/scenes/tower/bridge.webp" alt="" loading="lazy">
         </div>
+        <img class="t-trees" src="assets/scenes/tower/trees.webp" alt="" loading="lazy">
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ================= Footer ================= -->
-<footer class="site-footer">
+<!-- ================= Closing: CTA and footer slide up over the Tower Bridge ================= -->
+<div class="cover endcap">
+  <section class="endcap__cta">
+    <div class="wrap">
+      <h2 class="reveal">Tell us what's going on in your business.</h2>
+      <p class="reveal" data-delay="1">We'll come back with what's working, what's broken, and how we'd fix it.</p>
+      <div class="reveal" data-delay="2"><button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button></div>
+    </div>
+  </section>
+  <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
       <div class="site-footer__brand">
@@ -1180,6 +1294,7 @@ img { max-width: 100%; }
     </div>
   </div>
 </footer>
+</div>
 
 <!-- ================= Contact dialog ================= -->
 <div class="dlg-overlay" id="dlgOverlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
