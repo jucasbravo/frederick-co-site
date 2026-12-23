@@ -354,6 +354,14 @@ img { max-width: 100%; }
 }
 .card.is-done:hover { transform: translateY(-3px); }
 
+.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.offer { display: flex; flex-direction: column; text-decoration: none; padding: clamp(26px, 3.5vw, 44px); }
+.offer h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 16px 0 12px; }
+.offer p { margin: 0 0 28px; font-size: var(--text-base); line-height: 1.6; color: var(--text-body); max-width: 44ch; }
+.offer__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+.offer__foot strong { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); color: var(--text-strong); }
+.offer:hover .case__link { border-color: var(--text-strong); gap: 12px; }
+.linkbtn { font: inherit; color: var(--text-strong); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
 .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
 .drift { will-change: transform; }
 .card {
@@ -727,7 +735,7 @@ img { max-width: 100%; }
   .site-nav { display: none; }
   .menu-btn { display: block; }
   .mobile-nav { display: block; }
-  .svc-grid, .price-grid, .proof, .cmp { grid-template-columns: 1fr; }
+  .svc-grid, .offer-grid, .price-grid, .proof, .cmp { grid-template-columns: 1fr; }
   .case { grid-template-columns: 1fr; gap: 28px; }
   .case--flip .case__media { order: 0; }
   .strip .case__frame:nth-child(2) { transform: none; }
@@ -891,8 +899,8 @@ img { max-width: 100%; }
       <img class="site-header__logo" src="assets/brand/FrederickCo-lockup-dark-2x.png" alt="Frederick &amp; Co.">
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#approach">Approach</a>
-      <a href="#services">Services</a>
+      <a href="websites.html">Websites</a>
+      <a href="receptionist.html">AI Receptionist</a>
       <a href="#work">Work</a>
       <a href="#about">About</a>
     </nav>
@@ -905,8 +913,8 @@ img { max-width: 100%; }
   </div>
 </header>
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-  <a href="#approach">Approach</a>
-  <a href="#services">Services</a>
+  <a href="websites.html">Websites</a>
+  <a href="receptionist.html">AI Receptionist</a>
   <a href="#work">Work</a>
   <a href="#about">About</a>
 </nav>
@@ -962,34 +970,25 @@ img { max-width: 100%; }
     <div class="wrap">
       <div class="eyebrow-rule"><span class="fc-overline">What we do</span></div>
       <h2 class="reveal" style="font-size:clamp(2rem,4vw,3rem); max-width:20ch; margin:0;">
-        Design, strategy and the build, in one place.
+        Start with the one you need.
       </h2>
-      <div class="svc-grid">
-        <div class="drift" data-speed="0.03">
-          <div class="card svc-card reveal" data-delay="1">
-            <span class="svc-card__num">01</span>
-            <div style="margin-top:14px;"><svg class="svc-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
-            <h3>Creative Direction</h3>
-            <p>We learn who you are: your space, your style, how your customers feel when they walk in. Then we turn that into a brand that looks and sounds like you.</p>
-          </div>
-        </div>
-        <div class="drift" data-speed="-0.02">
-          <div class="card svc-card reveal" data-delay="2">
-            <span class="svc-card__num">02</span>
-            <div style="margin-top:14px;"><svg class="svc-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div>
-            <h3>Strategy</h3>
-            <p>We look at your whole online presence, including your site, search and content, and plan what to fix first.</p>
-          </div>
-        </div>
-        <div class="drift" data-speed="0.045">
-          <div class="card svc-card reveal" data-delay="3">
-            <span class="svc-card__num">03</span>
-            <div style="margin-top:14px;"><svg class="svc-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></div>
-            <h3>The Build</h3>
-            <p>We build the site, design the assets, write the copy and set up the systems behind them. If something is needed, we make it.</p>
-          </div>
-        </div>
+      <div class="offer-grid">
+        <a class="card offer reveal" data-delay="1" href="websites.html">
+          <span class="svc-card__num">Websites</span>
+          <h3>A website designed and built for you.</h3>
+          <p>We design it, write every page and build it. Live 3 business days after you approve the design.</p>
+          <div class="offer__foot"><strong>From $950</strong><span class="case__link">See websites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </a>
+        <a class="card offer reveal" data-delay="2" href="receptionist.html">
+          <span class="svc-card__num">AI receptionist</span>
+          <h3>Never miss another call.</h3>
+          <p>It answers your calls and texts while you work, answers questions and books the job on your calendar.</p>
+          <div class="offer__foot"><strong>$299 a month</strong><span class="case__link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </a>
       </div>
+      <p class="reveal" style="margin:26px 0 0; max-width:60ch; color:var(--text-body);">
+        Need something else, like a brand, email campaigns or motion graphics? <button type="button" class="linkbtn" data-contact>Tell us what's going on</button> and we'll say if we can help.
+      </p>
     </div>
   </section>
 
@@ -1124,6 +1123,8 @@ img { max-width: 100%; }
             <div>
               <p class="tile__story">Andrew works with his hands all day, so calls went to voicemail and he spent his breaks calling people back. We rebuilt his site so new clients can find him, then set up an assistant that answers questions and books, moves and cancels appointments by phone and text while he works.</p>
               <div class="tile__meta">
+                <a class="case__link" href="receptionist.html">About the receptionist
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
                 <a class="case__link" href="https://andrewshirklmt.com" target="_blank" rel="noopener">View live
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
               </div>
