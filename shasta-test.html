@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Shasta scene test | Frederick &amp; Co.</title>
+<title>Scene test: Shasta to Redding | Frederick &amp; Co.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,6 +37,27 @@ body { overflow-x: hidden; }
 .l-hills { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.11)); }
 .l-pines { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.05 * var(--ah))) scale(calc(1 + var(--p) * 0.38)); }
 
+/* ---------- Sundial Bridge scene ---------- */
+.art--still { transform: translateX(-50%); }
+.sun--noon { left: 29%; top: 22.5%; width: 9.2%; transform: translate(-50%, -50%) translateX(calc(var(--p) * -0.03 * var(--aw))); }
+.s-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.02)); }
+/* river and bridge share one transform so the pier stays planted on the bank */
+.s-mid   { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.06)); will-change: transform; }
+.s-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.03 * var(--ah))) scale(calc(1 + var(--p) * 0.24)); }
+.s-bridge {
+  --d: clamp(0, calc((var(--p) - 0.04) / 0.5), 1);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
+          mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
+}
+.title {
+  position: absolute; z-index: 5; left: 50%; top: clamp(84px, 12vh, 130px); width: min(90vw, 34rem); text-align: center;
+  transform: translateX(-50%) translateY(calc((1 - clamp(0, calc((var(--p) - 0.5) / 0.25), 1)) * 3vh));
+  opacity: clamp(0, calc((var(--p) - 0.5) / 0.25), 1);
+}
+.title span { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #756E5C; margin-bottom: 12px; }
+.title h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--ink); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
+.between { position: relative; z-index: 2; background: var(--paper); }
+
 .copy {
   position: absolute; z-index: 5; left: var(--gutter); top: clamp(92px, 13vh, 140px); max-width: min(92vw, 46rem);
   opacity: clamp(0, calc(1 - (var(--p) - 0.1) / 0.22), 1);
@@ -63,6 +84,8 @@ body { overflow-x: hidden; }
   .scene__sticky { position: relative; }
   .after { margin-top: 0; }
   .after::before { display: none; }
+  .s-bridge { -webkit-mask-image: none; mask-image: none; }
+  .title { opacity: 1; transform: translateX(-50%); }
 }
 </style>
 </head>
@@ -86,25 +109,54 @@ body { overflow-x: hidden; }
   </div>
 </section>
 
+<section class="after between">
+  <h2>Sections from the homepage sit here.</h2>
+  <p>Services and how it works would go between the mountain and the bridge. Keep scrolling to reach Redding.</p>
+</section>
+
+<section class="scene" id="sundial">
+  <div class="scene__sticky">
+    <div class="title">
+      <span>Selected Work</span>
+      <h2>Five recent projects.</h2>
+    </div>
+    <div class="art art--still" aria-hidden="true">
+      <div class="sun sun--noon"></div>
+      <img class="s-far" src="assets/scenes/sundial/far.webp" alt="" loading="lazy">
+      <div class="s-mid">
+        <img src="assets/scenes/sundial/river.webp" alt="" loading="lazy">
+        <img class="s-bridge" src="assets/scenes/sundial/bridge.webp" alt="" loading="lazy">
+      </div>
+      <img class="s-trees" src="assets/scenes/sundial/trees.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
 <section class="after">
-  <h2>The rest of the page picks up here.</h2>
-  <p>This is a test of the Mount Shasta scene only. Scroll back up and down to feel the layers move.</p>
+  <h2>The work tiles pick up here.</h2>
+  <p>This is a test of the two scenes only. Scroll back up and down to feel them.</p>
 </section>
 
 <script>
 (function () {
-  var scene = document.getElementById('scene');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var target = 0, current = 0, raf = null;
+  var scenes = [].slice.call(document.querySelectorAll('.scene')).map(function (el) { return { el: el, target: 0, current: 0 }; });
+  var raf = null;
   function measure() {
-    var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - window.innerHeight;
-    target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
+    var vh = window.innerHeight;
+    scenes.forEach(function (s) {
+      var r = s.el.getBoundingClientRect(), dist = s.el.offsetHeight - vh;
+      s.target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
+    });
   }
   function tick() {
-    current += (target - current) * 0.2;
-    if (Math.abs(target - current) < 0.0005) current = target;
-    scene.style.setProperty('--p', current.toFixed(4));
-    raf = current === target ? null : requestAnimationFrame(tick);
+    var moving = false;
+    scenes.forEach(function (s) {
+      s.current += (s.target - s.current) * 0.2;
+      if (Math.abs(s.target - s.current) < 0.0005) s.current = s.target; else moving = true;
+      s.el.style.setProperty('--p', s.current.toFixed(4));
+    });
+    raf = moving ? requestAnimationFrame(tick) : null;
   }
   function onScroll() { measure(); if (!raf) raf = requestAnimationFrame(tick); }
   window.addEventListener('scroll', onScroll, { passive: true });
