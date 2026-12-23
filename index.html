@@ -865,17 +865,19 @@ img { max-width: 100%; }
 
 /* phones and reduced motion: plates sit still in the page, nothing pins */
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: 0 !important; }
+  .pscene { height: auto; --p: var(--mp, 0) !important; }
   .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
   .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
   .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
   .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
-  .s-bridge { -webkit-mask-image: none; mask-image: none; }
-  .sun--dusk { --set: 0.55; }
   .cover, .cover.endcap { margin-top: 0; }
   .cover::before, .cover.endcap::before { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .manifesto-scene.cover { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-scene.cover { margin-top: 0; }
+  .s-bridge { -webkit-mask-image: none; mask-image: none; }
+  .sun--dusk { --set: 0.55; }
+}
 </style>
 </head>
 <body>
@@ -1512,6 +1514,29 @@ img { max-width: 100%; }
     const open = mobileNav.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', String(open));
   });
+
+
+  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  (function () {
+    var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
+    if (!arts.length) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      if (!small.matches || calm.matches) return;
+      var vh = window.innerHeight;
+      arts.forEach(function (a) {
+        var r = a.getBoundingClientRect();
+        var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        a.closest('.pscene').style.setProperty('--mp', p.toFixed(3));
+      });
+    }
+    function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+  })();
 
   /* Reviews, one at a time */
   (function () {

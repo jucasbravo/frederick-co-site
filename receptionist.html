@@ -218,7 +218,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .form.is-error .form__msg--err { display: block; }
 
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: 0 !important; }
+  .pscene { height: auto; --p: var(--mp, 0) !important; }
   .pscene__sticky { position: relative; height: auto; }
   .sv-copy { position: relative; top: auto; padding-top: 112px; opacity: 1; transform: none; }
   .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 24px; }
@@ -533,6 +533,29 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     document.getElementById('vYear').textContent = '$' + (cC.value * cJ.value * 52).toLocaleString('en-US');
   };
   cC.addEventListener('input', calc); cJ.addEventListener('input', calc); calc();
+
+  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  (function () {
+    var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
+    if (!arts.length) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      if (!small.matches || calm.matches) return;
+      var vh = window.innerHeight;
+      arts.forEach(function (a) {
+        var r = a.getBoundingClientRect();
+        var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        a.closest('.pscene').style.setProperty('--mp', p.toFixed(3));
+      });
+    }
+    function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+  })();
+
   var form = document.getElementById('svForm');
   form.addEventListener('submit', function (e) {
     e.preventDefault(); form.classList.remove('is-error');
