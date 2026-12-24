@@ -480,6 +480,25 @@ img { max-width: 100%; }
 .case__link:hover { border-color: var(--text-strong); gap: 12px; }
 .case__link svg { width: 15px; height: 15px; stroke-width: 1.75; }
 
+/* moving rows of work */
+.mqs { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 36px); }
+.mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.mq__track { display: flex; gap: 24px; width: max-content; animation: mq 80s linear infinite; }
+.mq--rev .mq__track { animation-direction: reverse; animation-duration: 56s; }
+.mq:hover .mq__track, .mq:focus-within .mq__track { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(calc(-50% - 12px)); } }
+.mtile { display: block; flex: none; width: clamp(270px, 30vw, 440px); text-decoration: none; color: inherit; }
+.mtile__img { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--neutral-100); box-shadow: var(--shadow-md); }
+.mtile__img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 700ms var(--ease-out); }
+.mtile:hover .mtile__img img { transform: scale(1.04); }
+.mtile__cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 2px 4px; }
+.mtile__cap h3 { font-size: 1.25rem; margin: 0; }
+.mtile__cap span { font-size: 0.8125rem; color: var(--neutral-600); }
+.mtile__go svg { width: 16px; height: 16px; display: block; color: var(--text-strong); }
+.mtag { position: absolute; z-index: 2; top: 12px; left: 12px; font-family: var(--font-ui); font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px; background: rgba(242,241,240,0.92); color: var(--neutral-950); }
+@media (prefers-reduced-motion: reduce) { .mq { overflow-x: auto; } .mq__track { animation: none; } }
+
 /* work tiles: large staged media with captions beneath */
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(48px, 6vw, 88px) clamp(20px, 3vw, 40px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
@@ -1030,7 +1049,7 @@ img { max-width: 100%; }
     <div class="scene__sticky">
       <div class="ptitle">
         <span class="fc-overline">Selected Work</span>
-        <h2>Five recent projects.</h2>
+        <h2>A few recent projects.</h2>
       </div>
       <div class="art art--still" aria-hidden="true">
         <div class="sun sun--noon"></div>
@@ -1045,147 +1064,108 @@ img { max-width: 100%; }
   </section>
 
   <section class="section cover" id="work-list">
-    <div class="wrap">
-      <p class="reveal" style="max-width:52ch; color:var(--text-body); margin:0;">
-        Drag the dividers to see the before and after.
-      </p>
-
-      <div class="work-grid">
-        <!-- 01 · Refine -->
-        <article class="tile tile--wide reveal">
-          <div class="tile__stage ">
-            <div class="collage">
-            <div class="case__frame ba">
-              <img src="assets/work-web/refine-after.jpg" alt="Refine Redding: new website homepage" loading="lazy">
-              <img class="ba__before" src="assets/work-web/refine-before.jpg" alt="Vita Mobile RN: the previous website" loading="lazy">
-              <span class="ba__label ba__label--b">Before</span>
-              <span class="ba__label ba__label--a">After</span>
-              <div class="ba__divider" aria-hidden="true"></div>
-              <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the site before and after">
-            </div>
-            <div class="collage__card"><img src="assets/work-web/refine-booking.jpg" alt="Refine online booking on a phone, choosing an appointment time" loading="lazy"></div>
-          </div>
-          </div>
-          <div class="tile__cap">
-            <div>
-              <div class="tile__head"><h3>Refine</h3><span class="tile__no">01</span></div>
-              <span class="fc-overline">Medical aesthetics · Rebrand, website and online booking</span>
-            </div>
-            <div>
-              <p class="tile__story">Every appointment used to start with a call, a text or an email to Nicole, then a back-and-forth to find a time. We rebranded Vita Mobile RN as Refine, gave every treatment its own page, and added online booking. Clients now pick a time themselves, and reminders bring them back when they're due.</p>
-              <div class="tile__meta">
-                <a class="case__link" href="work/refine.html">Read the case study
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                <a class="case__link" href="https://refineredding.com" target="_blank" rel="noopener">View live
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-        <!-- 02 · It Must Be Kismet -->
-        <article class="tile  reveal">
-          <div class="tile__stage tile__stage--dark">
-            <div class="case__frame ba">
-              <img src="assets/work-web/kismet-after.jpg" alt="It Must Be Kismet: redesigned site with new identity and architecture" loading="lazy">
-              <img class="ba__before" src="assets/work-web/kismet-before.jpg" alt="It Must Be Kismet: the previous website" loading="lazy">
-              <span class="ba__label ba__label--b">Before</span>
-              <span class="ba__label ba__label--a">After</span>
-              <div class="ba__divider" aria-hidden="true"></div>
-              <input type="range" min="0" max="100" value="50" aria-label="Drag to compare It Must Be Kismet's site before and after the redesign">
-            </div>
-          </div>
-          <div class="tile__cap">
-            <div>
-              <div class="tile__head"><h3>It Must Be Kismet</h3><span class="tile__no">02</span></div>
-              <span class="fc-overline">Medical aesthetics · Identity, website and campaigns</span>
-            </div>
-            <div>
-              <p class="tile__story">Dr. Kismet spent years building a beautiful practice and wanted a website that matched it. We created a new visual identity, rebuilt the site so every treatment has its own page, and ran her Black Friday campaign across email and social.</p>
-              <div class="tile__meta">
-                <a class="case__link" href="work/kismet.html">Read the case study
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                <a class="case__link" href="https://drkismet.com" target="_blank" rel="noopener">View live
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-        <!-- 03 · Andrew Shirk, LMT -->
-        <article class="tile tile--drop reveal" data-delay="1">
-          <div class="tile__stage ">
-            <div class="case__frame"><img src="assets/work-web/andrew.jpg" alt="Andrew Shirk, Certified Massage Therapist: website homepage" loading="lazy"></div>
-          </div>
-          <div class="tile__cap">
-            <div>
-              <div class="tile__head"><h3>Andrew Shirk, LMT</h3><span class="tile__no">03</span></div>
-              <span class="fc-overline">Massage therapy · Website, search and an AI assistant</span>
-            </div>
-            <div>
-              <p class="tile__story">Andrew works with his hands all day, so calls went to voicemail and he spent his breaks calling people back. We rebuilt his site so new clients can find him, then set up an assistant that answers questions and books, moves and cancels appointments by phone and text while he works.</p>
-              <div class="tile__meta">
-                <a class="case__link" href="receptionist.html">About the receptionist
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                <a class="case__link" href="https://andrewshirklmt.com" target="_blank" rel="noopener">View live
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-        <!-- 04 · Apple Jacks T-Shirts -->
-        <article class="tile  reveal">
-          <div class="tile__stage ">
-            <div class="case__frame ba">
-              <img src="assets/work-web/aj-after.jpg" alt="Apple Jacks T-Shirts: redesigned website" loading="lazy">
-              <img class="ba__before" src="assets/work-web/aj-before.jpg" alt="Apple Jacks T-Shirts: original website" loading="lazy">
-              <span class="ba__label ba__label--b">Before</span>
-              <span class="ba__label ba__label--a">After</span>
-              <div class="ba__divider" aria-hidden="true"></div>
-              <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the site before and after the redesign">
-            </div>
-          </div>
-          <div class="tile__cap">
-            <div>
-              <div class="tile__head"><h3>Apple Jacks T-Shirts</h3><span class="tile__no">04</span></div>
-              <span class="fc-overline">Local business · Website and social content</span>
-            </div>
-            <div>
-              <p class="tile__story">A print shop trusted for 35 years had a website from another era, with no contact form, no SEO and no mobile version. We rebuilt the site and took over the social content.</p>
-              <div class="tile__meta">
-                <div class="stat"><span class="stat__value">~80%</span><span class="stat__label">Increase in social engagement</span></div>
-                <a class="case__link" href="https://www.applejackstshirts.com/" target="_blank" rel="noopener">View live
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-        <!-- 05 · Healthy Shasta -->
-        <article class="tile tile--drop reveal" data-delay="1">
-          <div class="tile__stage tile__stage--dark">
-            <div class="strip">
-              <div class="case__frame"><video src="assets/work-web/hs-video.mp4" poster="assets/work-web/hs-video.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Healthy Shasta Giving Tuesday motion graphic"></video></div>
-              <div class="case__frame"><img src="assets/work-web/hs-kit.jpg" alt="Healthy Shasta partner share kit" loading="lazy"></div>
-              <div class="case__frame"><img src="assets/work-web/hs-email.jpg" alt="Healthy Shasta Giving Tuesday email" loading="lazy"></div>
-            </div>
-          </div>
-          <div class="tile__cap">
-            <div>
-              <div class="tile__head"><h3>Healthy Shasta</h3><span class="tile__no">05</span></div>
-              <span class="fc-overline">Community nonprofit · Giving Tuesday campaign</span>
-            </div>
-            <div>
-              <p class="tile__story">Healthy Shasta set out to raise money through North State Giving Tuesday. We made the campaign: motion graphics for social, the emails, a share kit for their partners and a donate page for their site.</p>
-              <div class="tile__meta">
-                <div class="stat"><span class="stat__value">$4,935</span><span class="stat__label">Raised from 41 donors</span></div>
-                <a class="case__link" href="work/healthy-shasta.html">Read the case study
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                <a class="case__link" href="https://www.northstategives.org/organization/Healthy-Shasta-Community-Fund" target="_blank" rel="noopener">Campaign page
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
+    <div class="mqs">
+      <div class="mq">
+        <div class="mq__track">
+          <a class="mtile" href="work/refine.html">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/refine.jpg" alt="The Refine Redding homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Refine</h3><span>Rebrand, website and booking</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="work/kismet.html">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/kismet.jpg" alt="The Kismet Medical + Aesthetics homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>It Must Be Kismet</h3><span>Identity, website and campaigns</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="work/healthy-shasta.html">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/healthy-shasta.jpg" alt="Social posts from the Healthy Shasta campaign" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Healthy Shasta</h3><span>Giving Tuesday campaign</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://andrewshirklmt.com" target="_blank" rel="noopener">
+            <div class="mtile__img"><img src="assets/work-web/sites/andrew.jpg" alt="The Andrew Shirk massage therapy homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Andrew Shirk, LMT</h3><span>Website and AI receptionist</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://pampered-porch.com" target="_blank" rel="noopener">
+            <div class="mtile__img"><img src="assets/work-web/sites/pampered.jpg" alt="The Pampered Porch homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>The Pampered Porch</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://www.affinitymindset.org" target="_blank" rel="noopener">
+            <div class="mtile__img"><img src="assets/work-web/sites/affinity.jpg" alt="The Affinity Mindset homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://www.applejackstshirts.com/" target="_blank" rel="noopener">
+            <div class="mtile__img"><img src="assets/work-web/sites/applejacks.jpg" alt="The Apple Jacks T-Shirts homepage" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Apple Jacks T-Shirts</h3><span>Website and social content</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="work/refine.html" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/refine.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Refine</h3><span>Rebrand, website and booking</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="work/kismet.html" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/kismet.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>It Must Be Kismet</h3><span>Identity, website and campaigns</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="work/healthy-shasta.html" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Case study</span><img src="assets/work-web/sites/healthy-shasta.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Healthy Shasta</h3><span>Giving Tuesday campaign</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://andrewshirklmt.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><img src="assets/work-web/sites/andrew.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Andrew Shirk, LMT</h3><span>Website and AI receptionist</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://pampered-porch.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><img src="assets/work-web/sites/pampered.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>The Pampered Porch</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://www.affinitymindset.org" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><img src="assets/work-web/sites/affinity.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://www.applejackstshirts.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><img src="assets/work-web/sites/applejacks.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Apple Jacks T-Shirts</h3><span>Website and social content</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+        </div>
       </div>
-
+      <div class="mq mq--rev">
+        <div class="mq__track">
+          <a class="mtile" href="https://f150-4-terrains.netlify.app" target="_blank" rel="noopener">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-f150.jpg" alt="F-150 Raptor R scroll concept" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>F-150 &middot; Four Terrains</h3><span>Scroll-driven product film</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://aurum-noir-eclipse-3d.netlify.app" target="_blank" rel="noopener">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-aurum.jpg" alt="A black and gold watch" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Aurum &amp; Noir</h3><span>3D product launch</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://mach-1-mustang.netlify.app" target="_blank" rel="noopener">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-mach1.jpg" alt="A 1971 Mustang Mach 1" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Mach 1</h3><span>Scroll-driven film</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://shasta-rising.netlify.app" target="_blank" rel="noopener">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-shasta.jpg" alt="Mount Shasta at dawn" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Shasta Rising</h3><span>Scroll story</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://f150-4-terrains.netlify.app" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-f150.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>F-150 &middot; Four Terrains</h3><span>Scroll-driven product film</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://aurum-noir-eclipse-3d.netlify.app" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-aurum.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Aurum &amp; Noir</h3><span>3D product launch</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://mach-1-mustang.netlify.app" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-mach1.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Mach 1</h3><span>Scroll-driven film</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+          <a class="mtile" href="https://shasta-rising.netlify.app" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <div class="mtile__img"><span class="mtag">Demo</span><img src="assets/work-web/sites/demo-shasta.jpg" alt="" loading="lazy"></div>
+            <div class="mtile__cap"><div><h3>Shasta Rising</h3><span>Scroll story</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="reveal" style="margin:clamp(28px,4vw,48px) 0 0; color:var(--text-body);">
+        Hover to pause. Each one opens the live site or its case study.
+      </p>
     </div>
   </section>
 
@@ -1554,8 +1534,10 @@ img { max-width: 100%; }
       nameEl.textContent = items[idx].dataset.name;
       countEl.textContent = (idx + 1) + ' / ' + items.length;
     }
-    document.getElementById('rvPrev').addEventListener('click', function () { show(idx - 1); });
-    document.getElementById('rvNext').addEventListener('click', function () { show(idx + 1); });
+    var auto = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(function () { show(idx + 1); }, 7000);
+    var stop = function () { clearInterval(auto); auto = null; };
+    document.getElementById('rvPrev').addEventListener('click', function () { stop(); show(idx - 1); });
+    document.getElementById('rvNext').addEventListener('click', function () { stop(); show(idx + 1); });
   })();
 
   /* Stat count-up (about) */

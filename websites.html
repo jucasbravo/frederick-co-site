@@ -70,11 +70,12 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .cover { position: relative; z-index: 2; margin-top: -100vh; background: var(--neutral-50); }
 .cover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 22vh; pointer-events: none;
   background: linear-gradient(to bottom, rgba(242,241,240,0), rgba(242,241,240,0.85) 60%, var(--neutral-50)); }
-.sv-facts { display: flex; gap: clamp(20px, 4vw, 56px); flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--border-default); }
-.sv-facts div { display: flex; flex-direction: column; gap: 4px; }
-.sv-facts strong { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.1; }
-.sv-facts strong b { font-family: var(--font-ui); font-weight: 400; font-size: 1.1rem; letter-spacing: 4px; line-height: 1.75; }
-.sv-facts span { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-600); }
+.sv-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+.sv-facts div { display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 24px 0; }
+.sv-facts div + div { padding-left: 24px; border-left: 1px solid var(--border-default); }
+.sv-facts strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.1; }
+.sv-facts strong b { font-family: var(--font-ui); font-weight: 400; font-size: 1.15rem; letter-spacing: 4px; line-height: 1.75; }
+.sv-facts span { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-600); line-height: 1.5; }
 
 /* moving rows of sites */
 .mqs { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 36px); }
@@ -200,6 +201,21 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .promises > div, .promises > div + div { padding: 18px 0 0; border-left: 0; }
   .promises > div + div { border-top: 1px solid var(--border-default); margin-top: 18px; }
 }
+
+/* one review at a time, rotating slowly */
+.rvx { max-width: 60rem; margin: 0 auto; text-align: center; }
+.rvx__stage { display: grid; align-items: center; margin-top: 28px; }
+.rvx__item { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out), visibility 0s linear 700ms; }
+.rvx__item.on { opacity: 1; visibility: visible; transform: none; transition-delay: 150ms, 150ms, 0s; }
+.rvx__item p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 3.6vw, 2.9rem); line-height: 1.22; letter-spacing: -0.015em; color: var(--text-strong); margin: 0 0 22px; text-wrap: balance; }
+.rvx__item cite { font-style: normal; font-size: 0.875rem; color: var(--neutral-600); }
+.rvx__item cite b { color: var(--text-strong); font-weight: 600; }
+.rvx__dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+.rvx__dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; cursor: pointer; }
+.rvx__dots button.on { background: var(--text-strong); border-color: var(--text-strong); }
+@media (prefers-reduced-motion: reduce) { .rvx__item { transition: none; transform: none; } }
+
 /* who + reach */
 .who { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-on-dark); }
 .who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
@@ -227,7 +243,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .start p { max-width: 46ch; line-height: 1.65; }
 .form { display: flex; flex-direction: column; gap: 14px; background: rgba(242,241,240,0.06); border: 1px solid var(--border-on-dark); border-radius: 16px; padding: 28px; }
 .form label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-on-dark); margin-bottom: 6px; }
-.form input, .form textarea { width: 100%; font: inherit; font-size: 0.9375rem; color: var(--neutral-950); background: var(--neutral-50); border: 1px solid transparent; border-radius: 8px; padding: 11px 13px; resize: vertical; }
+.form input, .form textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--neutral-950); background: var(--neutral-50); border: 1px solid transparent; border-radius: 8px; padding: 11px 13px; resize: vertical; }
 .form input:focus, .form textarea:focus { outline: 2px solid rgba(242,241,240,0.5); outline-offset: 2px; }
 .form button { cursor: pointer; border: 0; }
 .form__note { font-size: 0.8125rem; margin: 0; }
@@ -250,6 +266,12 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 }
 @media (max-width: 880px) {
   .trio, .gets, .plans, .steps, .quotes, .start, .care { grid-template-columns: 1fr; }
+  .sv-facts { grid-template-columns: 1fr 1fr; }
+  .sv-facts div { padding: 18px 12px 18px 0; }
+  .sv-facts div + div { padding-left: 12px; }
+  .sv-facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .sv-facts div:nth-child(n+3) { border-top: 1px solid var(--border-default); }
+
   .care ul { grid-template-columns: 1fr; }
   .plan__for { min-height: 0; }
   .gets > div { padding-right: 0; }
@@ -458,17 +480,21 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     </div>
   </section>
 
-  <section class="sec" id="reviews">
+  <section class="sec sec--beige" id="reviews">
     <div class="wrap">
-      <div class="sec__head reveal"><span class="overline">From Google reviews</span></div>
-      <div class="quotes reveal">
-        <blockquote><p>&ldquo;The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.&rdquo;</p><cite><b>David Duarte</b> &middot; &#9733;&#9733;&#9733;&#9733;&#9733; Google review</cite></blockquote>
-        <blockquote><p>&ldquo;Lucas took the time to understand my business and saw opportunities for the website that I hadn&rsquo;t even considered.&rdquo;</p><cite><b>Jodi Anderson</b> &middot; &#9733;&#9733;&#9733;&#9733;&#9733; Google review</cite></blockquote>
+      <div class="rvx reveal" id="rvx">
+        <span class="overline">From Google reviews</span>
+        <div class="rvx__stage">
+          <blockquote class="rvx__item on"><p>&ldquo;The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.&rdquo;</p><cite><b>David Duarte</b> &middot; &#9733;&#9733;&#9733;&#9733;&#9733; Google review</cite></blockquote>
+          <blockquote class="rvx__item"><p>&ldquo;Lucas took the time to understand my business and saw opportunities for the website that I hadn&rsquo;t even considered.&rdquo;</p><cite><b>Jodi Anderson</b> &middot; &#9733;&#9733;&#9733;&#9733;&#9733; Google review</cite></blockquote>
+          <blockquote class="rvx__item"><p>&ldquo;He created a beautiful website for me that is professional &amp; extremely well thought out in order to optimize results from online searches.&rdquo;</p><cite><b>Drew Shirk</b> &middot; &#9733;&#9733;&#9733;&#9733;&#9733; Google review</cite></blockquote>
+        </div>
+        <div class="rvx__dots"><button type="button" class="on" aria-label="Show review 1"></button><button type="button" class="" aria-label="Show review 2"></button><button type="button" class="" aria-label="Show review 3"></button></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="about" style="padding-top:0;">
+  <section class="sec" id="about">
     <div class="wrap">
       <div class="aboutx reveal">
         <div class="aboutx__img"><img src="assets/founder-md.jpg" alt="Lucas Williams, founder of Frederick &amp; Co." loading="lazy"></div>
@@ -665,6 +691,20 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
       ask();
     });
     update();
+  })();
+
+
+  /* Reviews: one at a time, changing slowly; hover or a tap on a dot holds it */
+  (function () {
+    var box = document.getElementById('rvx'); if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('.rvx__item')), dots = [].slice.call(box.querySelectorAll('.rvx__dots button'));
+    var i = 0, timer = null, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n) { i = (n + items.length) % items.length; items.forEach(function (el, k) { el.classList.toggle('on', k === i); }); dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+    function play() { if (calm || timer) return; timer = setInterval(function () { show(i + 1); }, 7000); }
+    function hold() { clearInterval(timer); timer = null; }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { hold(); show(k); }); });
+    box.addEventListener('mouseenter', hold); box.addEventListener('mouseleave', play);
+    show(0); play();
   })();
 
   var form = document.getElementById('svForm');
