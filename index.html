@@ -898,6 +898,10 @@ img { max-width: 100%; }
 .cover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; pointer-events: none;
   background: linear-gradient(to bottom, rgba(242,241,240,0), rgba(242,241,240,0.85) 60%, var(--surface-page)); }
 
+/* everything after a cover stays above the pinned plate, even when the cover is shorter than the screen */
+:where(.cover ~ .section) { background: var(--surface-page); }
+.cover ~ .section { position: relative; z-index: 2; }
+
 /* manifesto on paper */
 .manifesto-scene, .manifesto-scene .scene__sticky { background: var(--surface-page); color: var(--text-strong); }
 .manifesto p { color: var(--text-strong); }
@@ -931,12 +935,19 @@ img { max-width: 100%; }
 .cine .shasta .art { --f: 0.53; --rise: clamp(0, calc((var(--p) - 0.08) / 0.27), 1); --zoom: clamp(0, calc((var(--p) - 0.08) / 0.62), 1);
   transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 16vh))) scale(calc(1 + var(--zoom) * 0.3)); }
 .cine .shasta .hero-content { opacity: clamp(0, calc(1 - (var(--p) - 0.02) / 0.11), 1); }
+/* the camera follows the bridge as it draws; the sun is far away, so it drifts along with the view */
 .cine .sundial { --cam: clamp(0, calc((var(--p) - 0.02) / 0.44), 1); }
-.cine .sundial .art { --f: calc(0.3 + var(--cam) * 0.34); }
+.cine .sundial .art { --aw: 150vh; --f: calc(0.3 + var(--cam) * 0.34); }
+.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.07 + var(--cam) * 0.185) * var(--aw))); }
 .cine .s-bridge { --d: var(--cam); }
 .cine .ptitle { --in: clamp(0, calc((var(--p) - 0.34) / 0.16), 1); }
-.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.3 + var(--z) * 0.21); }
-.cine .cover.endcap { margin-top: -20vh; min-height: 0; }
+/* starts close on the first tower, pulls back to both while the sun sets between them, then lifts as the closing block rises */
+.cine .tower { --z: clamp(0, calc(var(--p) / 0.76), 1); --lift: clamp(0, calc((var(--p) - 0.79) / 0.21), 1); }
+.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.32 + var(--z) * 0.19);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.38 - var(--z) * 0.38)); }
+.cine .sun--dusk { --set: var(--z);
+  transform: translate(-50%, -50%) translate(calc((0.045 + var(--set) * 0.255) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
+.cine .cover.endcap { margin-top: -30vh; min-height: 0; }
 .cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
 /* the first plate's phone files are the middle 52% of the full ones, same sharpness, half the pixels */
 @media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
@@ -944,6 +955,8 @@ img { max-width: 100%; }
   .shasta .l-peak { transform-origin: 46% 45%; }
   .shasta .l-ridge, .shasta .l-hills, .shasta .l-pines { transform-origin: 42.3% 100%; }
 }
+
+@media (hover: none) { .hover-only { display: none; } }
 
 /* dec 29 homepage pass */
 .manifesto-scene .wrap { text-align: center; }
@@ -1224,7 +1237,7 @@ img { max-width: 100%; }
     </div>
     <div class="wrap">
       <p class="reveal" style="margin:clamp(28px,4vw,48px) 0 0; color:var(--text-body);">
-        Hover to pause. Each one opens the live site or its case study.
+        <span class="hover-only">Hover to pause. </span>Each one opens the live site or its case study.
       </p>
     </div>
   </section>

@@ -291,6 +291,9 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .answers > div:nth-child(n+3) { border-top: 1px solid var(--border-default); }
   .scenes { grid-template-columns: 1fr; }
 }
+/* everything after a cover stays above the pinned plate, even when the cover is shorter than the screen */
+:where(.cover ~ .sec) { background: var(--neutral-50); }
+.cover ~ .sec { position: relative; z-index: 2; }
 /* upright phones: the pinned scene, framed for a tall screen. --f is the point of the plate the camera is centered on. */
 .cine .pscene { height: 250vh; }
 .cine .pscene__sticky { height: 100vh; }
