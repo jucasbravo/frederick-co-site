@@ -971,6 +971,18 @@ img { max-width: 100%; }
 
 @media (hover: none) { .hover-only { display: none; } }
 
+/* desktop: the same dusk. The sun sets on the left here, so the warmest light sits on that side. --hz is the horizon. */
+@media (min-width: 881px) and (prefers-reduced-motion: no-preference) {
+  .tower { --aw: min(max(100vw, 95vh), 163vh); --ah: calc(var(--aw) * 0.5625); --hz: calc(100% - var(--ah) * 0.5);
+    --dusk: clamp(0, calc((var(--p) - 0.1) / 0.45), 1); }
+  .tower .scene__sticky::before, .tower .scene__sticky::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--dusk); }
+  .tower .scene__sticky::before { background:
+    radial-gradient(70vw 60vh at 24% var(--hz), rgba(222,142,64,0.42), rgba(222,142,64,0)),
+    linear-gradient(to bottom, rgba(236,190,128,0) 8vh, rgba(236,190,128,0.36) calc(var(--hz) - 26vh), rgba(226,160,86,0.62) var(--hz), rgba(226,160,86,0) calc(var(--hz) + 26vh)); }
+  .tower .scene__sticky::after { background: linear-gradient(to bottom, rgba(214,140,66,0) calc(100% - var(--ah) * 0.4), rgba(214,140,66,0.26) calc(100% - var(--ah) * 0.3), rgba(214,140,66,0.12) calc(100% - var(--ah) * 0.08), rgba(214,140,66,0) calc(100% - var(--ah) * 0.03)); }
+  .tower .sun--dusk::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #A9521F; opacity: var(--dusk); }
+}
+
 /* dec 29 homepage pass */
 .manifesto-scene .wrap { text-align: center; }
 .manifesto p#manifestoText { font-style: italic; font-size: clamp(1.7rem, 3.9vw, 3.1rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 980px; margin: 0 auto; text-wrap: balance; }
