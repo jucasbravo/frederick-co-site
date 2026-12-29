@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="../assets/contact.css">
 </head>
 <body>
 
@@ -33,7 +34,8 @@
     <a href="../index.html" aria-label="Frederick &amp; Co. home"><img src="../assets/brand/FrederickCo-lockup-dark-2x.png" alt="Frederick &amp; Co."></a>
     <div class="cs-header__right">
       <a class="cs-back" href="../index.html#work">&larr; All work</a>
-      <a class="btn btn--primary" href="../index.html#contact">Book a call</a>
+      <a class="head-tel" href="tel:+15303784484" data-track="header_call">(530) 378-4484</a>
+      <a class="btn btn--primary" href="#contact" data-track="header">Get in touch</a>
     </div>
   </div>
 </header>
@@ -125,20 +127,46 @@
     </div>
   </section>
 
-  <section class="cs-cta">
+  <section class="contact contact--beige contact--after" id="contact">
     <div class="wrap">
-      <h2>Tell us what's going on in your business.</h2>
-      <p>We'll come back with what's working, what's broken, and how we'd fix it.</p>
-      <a class="btn btn--light btn--lg" href="../index.html#contact">Book a discovery call</a><br>
-      <a class="cs-next" href="../index.html#work">&larr; Back to all work</a>
+      <div class="contact__grid">
+      <div class="contact__intro reveal">
+        <h2>Tell us what's going on in your business.</h2>
+        <p class="contact__lead">We'll come back with what's working, what's broken, and how we'd fix it.</p>
+      </div>
+      <form class="contact__form reveal" id="contactForm" data-page="work-kismet" action="https://formspree.io/f/mbdvbggz" method="POST">
+        <input type="hidden" name="_subject" value="Case study inquiry (Kismet): frederickand.co">
+        <div class="is-half"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="is-half"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fPhone">Phone, if you'd like a text back</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="fAbout">About your business</label><textarea id="fAbout" name="message" rows="3"></textarea></div>
+        <div class="contact__send">
+          <button type="submit" class="btn btn--primary btn--lg">Send</button>
+          <p class="contact__note">You'll hear back from Lucas within one business day.</p>
+        </div>
+        <p class="contact__err" role="alert">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a> and we'll take it from there.</p>
+        <p class="contact__ok" tabindex="-1">Got it. You'll hear back from Lucas within one business day.</p>
+      </form>
+      <div class="contact__reach reveal">
+        <img src="../assets/founder-sm.jpg" alt="" width="64" height="64" loading="lazy">
+        <div><span>Rather talk? Call or text Lucas.</span><a href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
+      </div>
+      </div>
+      <a class="contact__back" href="../index.html#work">&larr; Back to all work</a>
     </div>
   </section>
 </main>
 
+<div class="mbar" id="mbar">
+  <a class="btn btn--primary" href="#contact" data-track="mbar_contact">Get in touch</a>
+  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text</a>
+  <a class="btn btn--ghost" href="tel:+15303784484" data-track="mbar_call">Call</a>
+</div>
+
 <footer class="cs-footer">
   <div class="wrap cs-footer__inner">
     <span>&copy; Frederick &amp; Co. All rights reserved.</span>
-    <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>
+    <span><a href="tel:+15303784484">(530) 378-4484</a> &middot; <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a></span>
   </div>
 </footer>
 
@@ -152,5 +180,6 @@
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>
+<script src="../assets/contact.js"></script>
 </body>
 </html>

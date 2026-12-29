@@ -1,0 +1,61 @@
+/* Frederick & Co. contact section, header phone number and phone bar.
+   Shared by every page so the way to reach Lucas looks and works the same everywhere. */
+.contact { background: var(--neutral-50); color: var(--text-body); padding: clamp(72px, 9vw, 136px) 0; scroll-margin-top: 76px; }
+.contact--beige { background: var(--neutral-200); }
+/* headline and phone number sit together as one group, centered against the form card */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". form" "intro form" "reach form" ".. form"; grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(40px, 7vw, 112px); }
+.contact__intro { grid-area: intro; }
+.contact h2 { font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 13ch; margin: 0 0 20px; }
+.contact__lead { font-size: 1.0625rem; line-height: 1.65; max-width: 42ch; margin: 0; }
+.contact__reach { grid-area: reach; display: flex; align-items: center; gap: 18px; padding-top: 36px; font-size: 0.9375rem; line-height: 1.5; }
+.contact__reach img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--border-strong); }
+.contact__reach span { display: block; }
+.contact__reach a { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; color: var(--text-strong); text-decoration: none; font-variant-numeric: lining-nums; }
+.contact__reach a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.contact__form { grid-area: form; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; align-content: start; padding: clamp(24px, 3vw, 40px); background: var(--neutral-0, #FBFAF9); border: 1px solid var(--border-default); border-radius: 18px; }
+.contact__form > * { grid-column: 1 / -1; }
+.contact__form > .is-half { grid-column: span 1; }
+.contact__form label { display: block; margin: 0 0 7px; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--text-strong); }
+.contact__form input, .contact__form textarea { display: block; width: 100%; margin: 0; padding: 12px 14px; border: 1px solid #978F7A; border-radius: 8px; background: transparent;
+  font-family: var(--font-ui); font-size: 1rem; line-height: 1.5; color: var(--text-strong); transition: border-color 200ms, box-shadow 200ms; -webkit-appearance: none; appearance: none; }
+.contact__form textarea { resize: none; height: 104px; }
+.contact__form input::placeholder { color: #756E5C; opacity: 1; }
+.contact__form input:focus, .contact__form textarea:focus { outline: none; border-color: var(--olive-800); box-shadow: 0 0 0 3px rgba(71,64,38,0.16); }
+.contact__send .btn { width: 100%; }
+.contact__send .btn { cursor: pointer; }
+.contact__send .btn[disabled] { opacity: 0.6; cursor: default; }
+.contact__note { font-size: 0.875rem; line-height: 1.5; margin: 14px 0 0; text-align: center; }
+.contact__err { display: none; font-size: 0.9375rem; color: var(--text-strong); margin: 0; }
+.contact__ok { display: none; margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text-strong); }
+.contact__form.is-error .contact__err { display: block; }
+.contact__form.is-sent > *:not(.contact__ok) { display: none; }
+.contact__form.is-sent .contact__ok { display: block; }
+.contact__form.is-sent .contact__ok:focus { outline: none; }
+.contact__back { display: inline-block; margin-top: clamp(40px, 5vw, 64px); font-size: 0.875rem; }
+
+/* phone number in the header, once there is room for it */
+.head-tel { display: none; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; color: var(--text-strong); text-decoration: none; white-space: nowrap; font-variant-numeric: lining-nums; }
+.head-tel:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+@media (min-width: 1001px) { .head-tel { display: inline-block; margin-right: 10px; } }
+
+/* phones: a bar that keeps the ways to reach Lucas on screen */
+.mbar { display: none; }
+@media (max-width: 880px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "reach"; grid-template-rows: none; row-gap: 32px; }
+  .contact__reach { padding-top: 0; }
+  .mbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(242,241,240,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border-default);
+    transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s linear 300ms; }
+  .mbar.is-on { transform: none; visibility: visible; transition-delay: 0s; }
+  .mbar .btn { flex: 1 1 0; padding: 13px 10px; font-size: 0.9375rem; }
+  .mbar .btn--primary { flex-grow: 2; }
+  .mbar .btn--ghost { background: transparent; color: var(--text-strong); border-color: var(--border-strong); }
+}
+@media (max-width: 480px) {
+  .contact__form > .is-half { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+.contact--after { margin-top: clamp(72px, 10vw, 150px); }
+/* the bar does this job on phones, so the header stays quiet there */
+@media (max-width: 880px) { .site-header .btn, .cs-header .btn { display: none; } }
