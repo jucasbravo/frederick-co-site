@@ -45,6 +45,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Upright phones get the pinned scenes too (html.cine). Decided on load and when the width changes, never on height:
+   the address bar and keyboard change the height mid-scroll and would make the page jump. */
+(function () {
+  var d = document.documentElement, w = 0;
+  function set() {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    d.classList.toggle('cine', w <= 880 && matchMedia('(orientation: portrait)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  set(); window.addEventListener('resize', set);
+})();
+</script>
 <style>
 /* ============================================================
    Frederick & Co. — tokens
@@ -885,27 +898,78 @@ img { max-width: 100%; }
 .cover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; pointer-events: none;
   background: linear-gradient(to bottom, rgba(242,241,240,0), rgba(242,241,240,0.85) 60%, var(--surface-page)); }
 
+/* everything after a cover stays above the pinned plate, even when the cover is shorter than the screen */
+:where(.cover ~ .section) { background: var(--surface-page); }
+.cover ~ .section { position: relative; z-index: 2; }
+
 /* manifesto on paper */
 .manifesto-scene, .manifesto-scene .scene__sticky { background: var(--surface-page); color: var(--text-strong); }
 .manifesto p { color: var(--text-strong); }
 .manifesto .run { color: var(--neutral-600); }
 .manifesto-bg-num { color: rgba(63,55,38,0.05); }
 
-/* phones and reduced motion: plates sit still in the page, nothing pins */
+/* sideways phones and reduced motion: plates sit still in the page, nothing pins */
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: var(--mp, 0) !important; }
-  .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
-  .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
-  .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
-  .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
-  .cover, .cover.endcap { margin-top: 0; }
-  .cover::before, .cover.endcap::before { display: none; }
+  :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
+  :where(html:not(.cine)) .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
+  :where(html:not(.cine)) .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
+  :where(html:not(.cine)) .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
+  :where(html:not(.cine)) .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
+  :where(html:not(.cine)) .cover, :where(html:not(.cine)) .cover.endcap { margin-top: 0; }
+  :where(html:not(.cine)) .cover::before, :where(html:not(.cine)) .cover.endcap::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .manifesto-scene.cover { margin-top: 0; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
 }
+
+/* upright phones: the same pinned scenes, framed for a tall screen.
+   --f is the point of the plate (0 left, 1 right) the camera is centered on. */
+.cine .pscene .scene__sticky, .cine .manifesto-scene .scene__sticky { height: 100vh; }
+.cine .shasta  { height: 300vh; }
+.cine .sundial { height: 330vh; }
+.cine .tower   { height: 300vh; }
+/* the empty sky at the top of each plate tucks behind the section before it, so the sun comes up from behind that edge */
+.cine .sundial, .cine .tower { margin-top: -18vh; }
+.cine .pscene .art { --aw: max(114vh, min(230vw, 130vh)); --f: 0.5; transform-origin: calc(var(--f) * 100%) 100%;
+  transform: translateX(calc(var(--f) * -1 * var(--aw))); }
+.cine .shasta .art { --f: 0.53; --rise: clamp(0, calc((var(--p) - 0.08) / 0.27), 1); --zoom: clamp(0, calc((var(--p) - 0.08) / 0.62), 1);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 16vh))) scale(calc(1 + var(--zoom) * var(--push, 0.3))); }
+@media (min-aspect-ratio: 55/100) { .cine .shasta .art { --push: 0.12; } }
+.cine .shasta .hero-content { opacity: clamp(0, calc(1 - (var(--p) - 0.02) / 0.11), 1); }
+/* the camera follows the bridge as it draws; the sun is far away, so it drifts along with the view */
+.cine .sundial { --cam: clamp(0, calc((var(--p) - 0.02) / 0.44), 1); }
+.cine .sundial .art { --aw: 150vh; --f: calc(0.3 + var(--cam) * 0.34); }
+.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.07 + var(--cam) * 0.185) * var(--aw))); }
+.cine .s-bridge { --d: var(--cam); }
+.cine .ptitle { --in: clamp(0, calc((var(--p) - 0.34) / 0.16), 1); }
+/* starts close on the first tower, pulls back to both while the sun sets between them, then lifts as the closing block rises */
+.cine .tower { --z: clamp(0, calc(var(--p) / 0.8), 1); --lift: clamp(0, calc((var(--p) - 0.85) / 0.15), 1); }
+.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.32 + var(--z) * 0.19);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.38 - var(--z) * 0.38)); }
+.cine .sun--dusk { --set: var(--z);
+  transform: translate(-50%, -50%) translate(calc((0.045 + var(--set) * 0.255) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
+/* dusk: the sky warms as the sun goes down. Paper at the top and bottom so it meets the sections around it. */
+.cine .tower .scene__sticky::before { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
+  background: linear-gradient(to bottom, rgba(236,190,128,0) 6%, rgba(236,190,128,0.34) 34%, rgba(226,160,86,0.62) 58%, rgba(214,140,66,0.72) 68%, rgba(214,140,66,0) 88%);
+  opacity: clamp(0, calc((var(--z) - 0.15) / 0.75), 1); transform: translateY(calc(var(--lift) * -14vh)); }
+/* the same light on the water, and a deeper sun so it still reads against the warm sky */
+.cine .tower .scene__sticky::after { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
+  background: linear-gradient(to bottom, rgba(214,140,66,0) 66%, rgba(214,140,66,0.3) 74%, rgba(214,140,66,0.16) 90%, rgba(214,140,66,0) 97%);
+  opacity: clamp(0, calc((var(--z) - 0.15) / 0.75), 1); transform: translateY(calc(var(--lift) * -14vh)); }
+.cine .sun--dusk::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #A9521F; opacity: clamp(0, calc((var(--z) - 0.15) / 0.6), 1); }
+.cine .pscene.is-far .scene__sticky::before, .cine .pscene.is-far .scene__sticky::after { will-change: auto; }
+.cine .cover.endcap { margin-top: -30vh; min-height: 0; }
+.cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
+/* the first plate's phone files are the middle 52% of the full ones, same sharpness, half the pixels */
+@media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .shasta .art img { left: 28%; width: 52%; }
+  .shasta .l-peak { transform-origin: 46% 45%; }
+  .shasta .l-ridge, .shasta .l-hills, .shasta .l-pines { transform-origin: 42.3% 100%; }
+}
+
+@media (hover: none) { .hover-only { display: none; } }
 
 /* dec 29 homepage pass */
 .manifesto-scene .wrap { text-align: center; }
@@ -983,10 +1047,10 @@ img { max-width: 100%; }
       </div>
       <div class="art" aria-hidden="true">
         <div class="sun"></div>
-        <img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt="">
-        <img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt="">
-        <img class="l-hills" src="assets/scenes/shasta/hills.webp" alt="">
-        <img class="l-pines" src="assets/scenes/shasta/pines.webp" alt="">
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/peak-phone.webp"><img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/ridge-phone.webp"><img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/hills-phone.webp"><img class="l-hills" src="assets/scenes/shasta/hills.webp" alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/pines-phone.webp"><img class="l-pines" src="assets/scenes/shasta/pines.webp" alt=""></picture>
       </div>
     </div>
   </section>
@@ -1186,7 +1250,7 @@ img { max-width: 100%; }
     </div>
     <div class="wrap">
       <p class="reveal" style="margin:clamp(28px,4vw,48px) 0 0; color:var(--text-body);">
-        Hover to pause. Each one opens the live site or its case study.
+        <span class="hover-only">Hover to pause. </span>Each one opens the live site or its case study.
       </p>
     </div>
   </section>
@@ -1347,6 +1411,7 @@ img { max-width: 100%; }
 
   /* Hero entrance */
   const heroScene = document.getElementById('hero');
+  const heroCopy = heroScene.querySelector('.hero-content');
   const heroIn = () => heroScene.classList.add('is-in');
   window.addEventListener('load', () => setTimeout(heroIn, reduced ? 0 : 120));
   setTimeout(heroIn, 900);
@@ -1421,7 +1486,7 @@ img { max-width: 100%; }
     vh = innerHeight;
     docH = document.documentElement.scrollHeight - vh;
     const sy = window.scrollY;
-    metaScenes = scenes.map((el) => ({ el, top: el.getBoundingClientRect().top + sy, dist: el.offsetHeight - vh }));
+    metaScenes = scenes.map((el) => ({ el, top: el.getBoundingClientRect().top + sy, dist: el.offsetHeight - el.firstElementChild.offsetHeight }));
     metaBands = bands.map((el) => {
       const r = el.getBoundingClientRect();
       return { el, top: r.top + sy, h: r.height };
@@ -1443,6 +1508,8 @@ img { max-width: 100%; }
     for (const m of metaScenes) {
       const p = m.dist > 0 ? clamp((current - m.top) / m.dist, 0, 1) : 0;
       m.el.style.setProperty('--p', p.toFixed(4));
+      /* once the hero copy has faded, its buttons shouldn't catch taps */
+      if (m.el === heroScene) heroCopy.style.visibility = p > 0 && getComputedStyle(heroCopy).opacity === '0' ? 'hidden' : '';
       if (m.el === manifestoScene && !reduced) {
         const lit = Math.floor(clamp((p - 0.08) / 0.62, 0, 1) * words.length);
         words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
@@ -1513,7 +1580,7 @@ img { max-width: 100%; }
   });
 
 
-  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  /* Unpinned small screens: nothing pins, but each plate still moves as it passes through the screen */
   (function () {
     var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
@@ -1523,7 +1590,7 @@ img { max-width: 100%; }
     var vw = window.innerWidth, vh = window.innerHeight;
     function update() {
       queued = false;
-      if (!small.matches || calm.matches) return;
+      if (!small.matches || calm.matches || document.documentElement.classList.contains('cine')) return;
       arts.forEach(function (a) {
         var r = a.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
@@ -1538,6 +1605,26 @@ img { max-width: 100%; }
     });
     update();
   })();
+
+  /* Phones: rest the hero plate just under the hero copy, whatever the screen size or text size */
+  var restHero = function () {
+    var copy = document.querySelector('.shasta .hero-content'), art = document.querySelector('.shasta .art');
+    if (!copy || !document.documentElement.classList.contains('cine')) return;
+    var top = art.parentNode.offsetHeight - art.offsetHeight * (1 - 0.12);
+    art.style.setProperty('--rest', Math.max(0, Math.round(copy.offsetTop + copy.offsetHeight + 20 - top)) + 'px');
+  };
+  restHero();
+  window.addEventListener('load', restHero);
+  window.addEventListener('resize', restHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(restHero);
+
+  /* Only the scene on or near the screen keeps its layers in graphics memory */
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-far', !e.isIntersecting); });
+    }, { rootMargin: '100% 0px' });
+    document.querySelectorAll('.pscene').forEach(function (s) { nearIO.observe(s); });
+  }
 
   /* Reviews, one at a time */
   (function () {
