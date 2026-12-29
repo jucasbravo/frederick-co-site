@@ -631,11 +631,13 @@ img { max-width: 100%; }
 /* ============================================================
    About: portrait beside a dark panel, stats row beneath
    ============================================================ */
-.proof { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 16px; align-items: stretch; }
+.proof { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: stretch; }
 .proof__img {
   border-radius: var(--radius-xl); overflow: hidden; background: var(--neutral-300); aspect-ratio: 4/5;
   position: relative;
 }
+/* Wide screens: portrait sits on the right so Lucas looks toward the words, and fills the panel's height */
+@media (min-width: 881px) { .proof__img { order: 2; aspect-ratio: auto; min-height: 600px; } }
 .proof__img img {
   position: absolute; inset: -12% 0; width: 100%; height: 124%;
   object-fit: cover; filter: grayscale(1) contrast(1.05);
@@ -1305,11 +1307,11 @@ img { max-width: 100%; }
           <div>
             <span class="fc-overline">Who you're working with</span>
             <p class="proof__quote">
-              Lucas spent twenty years doing this work at Zappos, Riot Games and Indeed. Now he does it for owners around here.
+              I've spent twenty years making things look good and work well for companies like Zappos and Indeed.
             </p>
           </div>
           <div>
-            <p class="proof__body">He art-directed the Zappos catalog, led creative direction for Riot Games' first global merch store, and built an AI assistant at Indeed that answered questions for about 13,000 employees. He lives in Redding, and he's the person you call and meet.</p>
+            <p class="proof__body">Now I live in Redding and help owners who still do the work themselves. You tell me what's eating up your day, and I find a way to fix it. Seeing the relief on an owner's face is my favorite part.</p>
             <div class="proof__sig">Lucas Williams<span>Founder, Frederick &amp; Co. &middot; Army veteran</span></div>
           </div>
         </div>
