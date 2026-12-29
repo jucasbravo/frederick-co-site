@@ -434,18 +434,9 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   <section class="contact contact--beige" id="contact">
     <div class="wrap">
       <div class="contact__grid">
-      <div class="reveal">
-        <span class="contact__label">Free demo</span>
+      <div class="contact__intro reveal">
         <h2>Get a free demo.</h2>
         <p class="contact__lead">Tell us a little about your business. Lucas will show you a receptionist answering calls and booking appointments, and tell you if it's a fit for you. It takes about 15 minutes.</p>
-        <div class="contact__ways">
-          <div class="contact__way"><span class="contact__label">Call or text</span><a class="contact__tel" href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
-          <div class="contact__way"><span class="contact__label">Email</span><a class="contact__mail" href="mailto:lucas@frederickand.co" data-track="email">lucas@frederickand.co</a></div>
-        </div>
-        <div class="contact__who">
-          <img src="assets/founder-sm.jpg" alt="" width="60" height="60" loading="lazy">
-          <div><strong>Lucas Williams</strong>Lucas builds it and looks after it himself.<span class="contact__stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</span></div>
-        </div>
       </div>
       <form class="contact__form reveal" id="contactForm" data-page="receptionist" action="https://formspree.io/f/mbdvbggz" method="POST">
         <input type="hidden" name="_subject" value="Receptionist page: demo request">
@@ -460,6 +451,10 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         <p class="contact__err" role="alert">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a> and we'll take it from there.</p>
         <p class="contact__ok" tabindex="-1">Got it. You'll hear back from Lucas within one business day.</p>
       </form>
+      <div class="contact__reach reveal">
+        <img src="assets/founder-sm.jpg" alt="" width="64" height="64" loading="lazy">
+        <div><span>Rather talk? Call or text Lucas.</span><a href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
+      </div>
       </div>
     </div>
   </section>
