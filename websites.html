@@ -229,50 +229,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .rvx__dots button.on { background: var(--text-strong); border-color: var(--text-strong); }
 @media (prefers-reduced-motion: reduce) { .rvx__item { transition: none; transform: none; } }
 
-.story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
-.story h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 14px 0 16px; }
-.story p { font-size: 1.0625rem; line-height: 1.65; max-width: 48ch; }
-.locals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-default); }
-.locals li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border-default); }
-.locals b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--text-strong); }
-.locals span { font-size: 0.875rem; color: var(--neutral-600); text-align: right; }
-@media (max-width: 880px) { .story { grid-template-columns: 1fr; } }
-/* who + reach */
-.who { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-on-dark); }
-.who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
-.who div { display: flex; flex-direction: column; gap: 3px; font-size: 0.875rem; }
-.who strong { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--text-on-dark); }
-.who__stars { color: var(--text-on-dark); } .who__stars b { letter-spacing: 3px; font-weight: 400; }
-.reach { margin-top: 20px; font-size: 0.9375rem; }
-.reach a { color: var(--text-on-dark); }
 .plans-note strong { color: var(--text-strong); font-weight: 600; }
-/* phone: a bar that keeps the two ways to reach Lucas on screen */
-.mbar { display: none; }
-@media (max-width: 880px) {
-  .mbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(242,241,240,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border-default);
-    transform: translateY(110%); transition: transform 300ms var(--ease-out); }
-  .mbar.is-on { transform: none; }
-  .mbar .btn { flex: 1; padding: 13px 10px; }
-  .cs-footer { padding-bottom: 96px; }
-  .cs-header .btn { display: none; }
-}
-
-/* form */
-.start { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
-.start h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 14px 0 16px; }
-.start p { max-width: 46ch; line-height: 1.65; }
-.form { display: flex; flex-direction: column; gap: 14px; background: rgba(242,241,240,0.06); border: 1px solid var(--border-on-dark); border-radius: 16px; padding: 28px; }
-.form label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-on-dark); margin-bottom: 6px; }
-.form input, .form textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--neutral-950); background: var(--neutral-50); border: 1px solid transparent; border-radius: 8px; padding: 11px 13px; resize: vertical; }
-.form input:focus, .form textarea:focus { outline: 2px solid rgba(242,241,240,0.5); outline-offset: 2px; }
-.form button { cursor: pointer; border: 0; }
-.form__note { font-size: 0.8125rem; margin: 0; }
-.form__msg { display: none; font-size: 0.9375rem; color: var(--text-on-dark); margin: 0; }
-.form.is-sent > *:not(.form__msg--ok) { display: none; }
-.form.is-sent .form__msg--ok { display: block; }
-.form.is-error .form__msg--err { display: block; }
-
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
   :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
   :where(html:not(.cine)) .pscene__sticky { position: relative; height: auto; }
@@ -286,7 +243,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .mq { overflow-x: auto; } .mq__track { animation: none; }
 }
 @media (max-width: 880px) {
-  .trio, .gets, .plans, .steps, .quotes, .start, .care { grid-template-columns: 1fr; }
+  .trio, .gets, .plans, .steps, .quotes, .care { grid-template-columns: 1fr; }
   .sv-facts { grid-template-columns: 1fr 1fr; }
   .sv-facts div { padding: 18px 12px 18px 0; }
   .sv-facts div + div { padding-left: 12px; }
@@ -309,7 +266,9 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .cine .art { --f: calc(0.58 + var(--rise) * 0.04); }
 .cine .sun { left: 47%; top: 19%; }
 .cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
+.cs-footer__area { flex: 1 0 100%; }
 </style>
+<link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
 
@@ -319,7 +278,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     <div class="cs-header__right">
       <a class="cs-back" href="#sites">Work</a>
       <a class="cs-back" href="#pricing">Pricing</a>
-      <a class="btn btn--primary" href="#start">Get a free site review</a>
+      <a class="head-tel" href="tel:+15303784484" data-track="header_call">(530) 378-4484</a>
+      <a class="btn btn--primary" href="#contact" data-track="header">Get in touch</a>
     </div>
   </div>
 </header>
@@ -332,7 +292,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         <h1>A website designed and built <em>for you.</em></h1>
         <p class="sv-hero__lead">One 30-minute call with you. Then we design it, write every page and build it. Live 3 business days after you approve the design. From $950.</p>
         <div class="sv-hero__cta">
-          <a class="btn btn--primary btn--lg" href="#start">Get a free 10-minute site review</a>
+          <a class="btn btn--primary btn--lg" href="#contact">Get a free site audit</a>
           <a class="btn btn--ghost btn--lg" href="#sites">See the sites</a>
         </div>
       </div>
@@ -464,8 +424,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
       <div class="trio reveal">
         <figure class="cs-figure">
           <div class="cs-frame ba">
-            <img src="assets/work-web/refine-after.jpg" alt="Refine: the new website" loading="lazy">
-            <img class="ba__before" src="assets/work-web/refine-before.jpg" alt="Vita Mobile RN: the previous website" loading="lazy">
+            <img src="assets/work-web/refine-after.jpg" width="1400" height="732" alt="Refine: the new website" loading="lazy">
+            <img class="ba__before" src="assets/work-web/refine-before.jpg" width="1400" height="732" alt="Vita Mobile RN: the previous website" loading="lazy">
             <span class="ba__label ba__label--b">Before</span><span class="ba__label ba__label--a">After</span>
             <div class="ba__divider" aria-hidden="true"></div>
             <input type="range" min="0" max="100" value="50" aria-label="Drag to compare Refine before and after">
@@ -474,8 +434,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         </figure>
         <figure class="cs-figure">
           <div class="cs-frame ba">
-            <img src="assets/work-web/kismet-after.jpg" alt="It Must Be Kismet: the new website" loading="lazy">
-            <img class="ba__before" src="assets/work-web/kismet-before.jpg" alt="It Must Be Kismet: the previous website" loading="lazy">
+            <img src="assets/work-web/kismet-after.jpg" width="1400" height="732" alt="It Must Be Kismet: the new website" loading="lazy">
+            <img class="ba__before" src="assets/work-web/kismet-before.jpg" width="1400" height="732" alt="It Must Be Kismet: the previous website" loading="lazy">
             <span class="ba__label ba__label--b">Before</span><span class="ba__label ba__label--a">After</span>
             <div class="ba__divider" aria-hidden="true"></div>
             <input type="range" min="0" max="100" value="50" aria-label="Drag to compare It Must Be Kismet before and after">
@@ -484,8 +444,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         </figure>
         <figure class="cs-figure">
           <div class="cs-frame ba">
-            <img src="assets/work-web/aj-after.jpg" alt="Apple Jacks T-Shirts: the new website" loading="lazy">
-            <img class="ba__before" src="assets/work-web/aj-before.jpg" alt="Apple Jacks T-Shirts: the previous website" loading="lazy">
+            <img src="assets/work-web/aj-after.jpg" width="1400" height="1054" alt="Apple Jacks T-Shirts: the new website" loading="lazy">
+            <img class="ba__before" src="assets/work-web/aj-before.jpg" width="1400" height="1054" alt="Apple Jacks T-Shirts: the previous website" loading="lazy">
             <span class="ba__label ba__label--b">Before</span><span class="ba__label ba__label--a">After</span>
             <div class="ba__divider" aria-hidden="true"></div>
             <input type="range" min="0" max="100" value="50" aria-label="Drag to compare Apple Jacks T-Shirts before and after">
@@ -509,27 +469,6 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         <div><h3>Built for phones first</h3><p>Most of your visitors are on one. It loads fast and reads well there.</p></div>
         <div><h3>Set up to be found</h3><p>Clear page titles and your business details where Google and AI tools like ChatGPT look for them. That covers SEO and AEO.</p></div>
         <div><h3>It's yours</h3><p>You own your website. Nothing is locked to us.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="redding">
-    <div class="wrap">
-      <div class="story reveal">
-        <div>
-          <span class="overline">Local</span>
-          <h2>Website design in Redding, by someone based here.</h2>
-          <p>Frederick &amp; Co. is based in Redding. We build websites for businesses in Redding, Anderson, Shasta Lake, Red Bluff and the rest of Shasta County, and for clients in Chico and Sacramento.</p>
-          <p>We can meet in person, and you can call or text Lucas directly.</p>
-        </div>
-        <ul class="locals">
-          <li><b>Refine</b><span>Med spa, Redding</span></li>
-          <li><b>Andrew Shirk, LMT</b><span>Massage therapy, Redding</span></li>
-          <li><b>Apple Jacks T-Shirts</b><span>Print shop, Redding</span></li>
-          <li><b>The Pampered Porch</b><span>Porch styling, Redding</span></li>
-          <li><b>It Must Be Kismet</b><span>Medical aesthetics, Loomis</span></li>
-          <li><b>Affinity Mindset</b><span>Psychologist, Sacramento</span></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -576,7 +515,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
           <span class="plan__from">From</span>
           <div class="plan__price">$950</div>
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 5 pages</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Design and copy written for you</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Contact form</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Phone-first and fast</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic search setup</span></li></ul>
-          <a class="btn btn--ghost" href="#start">Get a quote</a>
+          <a class="btn btn--ghost" href="#contact">Get a quote</a>
         </div>
         <div class="plan plan--main">
           <div class="plan__name">Business</div>
@@ -584,7 +523,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
           <span class="plan__from">From</span>
           <div class="plan__price">$2,400</div>
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 15 pages</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every service on its own page</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Online booking on your calendar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Full search setup for Google and AI tools (SEO and AEO)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your old pages pointed to the new ones</span></li></ul>
-          <a class="btn btn--primary" href="#start">Get a quote</a>
+          <a class="btn btn--primary" href="#contact">Get a quote</a>
         </div>
         <div class="plan">
           <div class="plan__name">Custom</div>
@@ -592,7 +531,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
           <span class="plan__from">From</span>
           <div class="plan__price">$5,000</div>
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>30 or more pages</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Payments, memberships or online ordering</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Connections to the tools you run on</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Scroll-driven pages like the demos above</span></li></ul>
-          <a class="btn btn--ghost" href="#start">Get a quote</a>
+          <a class="btn btn--ghost" href="#contact">Get a quote</a>
         </div>
       </div>
       <div class="care reveal">
@@ -633,45 +572,50 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     </div>
   </section>
 
-  <section class="sec sec--dark" id="start">
-    <div class="wrap start">
-      <div>
-        <span class="overline">Start here</span>
-        <h2>Get a free 10-minute review of your site.</h2>
-        <p>Send us your web address. Lucas will look at it and reply with what's working, what isn't, and what he'd change. It's free.</p>
-        <p>No website yet? Tell us about your business and we'll tell you which size fits.</p>
-        <div class="who">
-          <img src="assets/founder-sm.jpg" alt="Lucas Williams" width="72" height="72" loading="lazy">
-          <div>
-            <strong>Lucas Williams</strong>
-            <span>You'll work with Lucas from the first call to launch.</span>
-            <span class="who__stars"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> 5.0 on Google</span>
-          </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact__grid">
+      <div class="reveal">
+        <span class="contact__label">Free site audit</span>
+        <h2>Get a free audit of your site.</h2>
+        <p class="contact__lead">Send us your web address. Lucas will go through your site and reply with what's working, what isn't, and what he'd fix first.</p>
+        <p class="contact__lead">No website yet? Tell us about your business and we'll tell you which size fits.</p>
+        <div class="contact__ways">
+          <div class="contact__way"><span class="contact__label">Call or text</span><a class="contact__tel" href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
+          <div class="contact__way"><span class="contact__label">Email</span><a class="contact__mail" href="mailto:lucas@frederickand.co" data-track="email">lucas@frederickand.co</a></div>
         </div>
-        <p class="reach">Rather talk? <a href="sms:+15303784484" data-track="text">Text</a> or <a href="tel:+15303784484" data-track="call">call (530) 378-4484</a>.</p>
+        <div class="contact__who">
+          <img src="assets/founder-sm.jpg" alt="" width="60" height="60" loading="lazy">
+          <div><strong>Lucas Williams</strong>You'll work with Lucas from the first call to launch.<span class="contact__stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</span></div>
+        </div>
       </div>
-      <form class="form" id="svForm" action="https://formspree.io/f/mbdvbggz" method="POST">
-        <input type="hidden" name="_subject" value="Websites page: site review request">
-        <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
-        <div><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required></div>
-        <div><label for="fSite">Your website, if you have one</label><input id="fSite" name="website" placeholder="yourbusiness.com"></div>
+      <form class="contact__form reveal" id="contactForm" data-page="websites" action="https://formspree.io/f/mbdvbggz" method="POST">
+        <input type="hidden" name="_subject" value="Websites page: free site audit request">
+        <div class="is-half"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="is-half"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fSite">Your website, if you have one</label><input id="fSite" name="website" inputmode="url" autocapitalize="off" placeholder="yourbusiness.com"></div>
         <div><label for="fMsg">Anything you want us to know</label><textarea id="fMsg" name="message" rows="3"></textarea></div>
-        <button type="submit" class="btn btn--light btn--lg">Send it</button>
-        <p class="form__note">You'll hear back from Lucas within one business day.</p>
-        <p class="form__msg form__msg--err">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co" style="color:inherit;">lucas@frederickand.co</a> and we'll take it from there.</p>
-        <p class="form__msg form__msg--ok">Got it. You'll hear back from Lucas within one business day.</p>
+        <div class="contact__send">
+          <button type="submit" class="btn btn--primary btn--lg">Get my free audit</button>
+          <p class="contact__note">You'll hear back from Lucas within one business day.</p>
+        </div>
+        <p class="contact__err" role="alert">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a> and we'll take it from there.</p>
+        <p class="contact__ok" tabindex="-1">Got it. You'll hear back from Lucas within one business day.</p>
       </form>
+      </div>
     </div>
   </section>
 </main>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn--primary" href="#start" data-track="mbar_review">Free site review</a>
-  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text Lucas</a>
+  <a class="btn btn--primary" href="#contact" data-track="mbar_audit">Free site audit</a>
+  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text</a>
+  <a class="btn btn--ghost" href="tel:+15303784484" data-track="mbar_call">Call</a>
 </div>
 
 <footer class="cs-footer">
   <div class="wrap cs-footer__inner">
+    <span class="cs-footer__area">Based in Redding, California. We build websites for businesses in Redding, Anderson, Shasta Lake, Red Bluff, Chico and Sacramento.</span>
     <span>&copy; Frederick &amp; Co. All rights reserved.</span>
     <span><a href="receptionist.html">AI receptionist</a> &middot; <a href="tel:+15303784484">(530) 378-4484</a> &middot; <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a></span>
   </div>
@@ -713,16 +657,6 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     window.addEventListener('resize', onScroll);
     onScroll();
   }
-  var mbar = document.getElementById('mbar'), start = document.getElementById('start');
-  var bar = function () {
-    var past = window.scrollY > window.innerHeight * 0.6, r = start.getBoundingClientRect();
-    mbar.classList.toggle('is-on', past && r.top > window.innerHeight * 0.7);
-  };
-  window.addEventListener('scroll', bar, { passive: true }); bar();
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-track], a[href="#start"]');
-    if (a && window.gtag) gtag('event', 'cta_click', { cta: a.dataset.track || 'start', page: 'websites' });
-  });
 
   /* Phones: rest the hero plate just under the hero copy, whatever the screen size or text size */
   var restHero = function () {
@@ -784,14 +718,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     show(0); play();
   })();
 
-  var form = document.getElementById('svForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); form.classList.remove('is-error');
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; form.classList.add('is-sent'); if (window.gtag) gtag('event', 'generate_lead', { form: 'websites' }); })
-      .catch(function () { form.classList.add('is-error'); });
-  });
 })();
 </script>
+<script src="assets/contact.js"></script>
 </body>
 </html>

@@ -86,11 +86,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cs-text p:last-child { margin-bottom: 0; }
 .cs-stack > * + * { margin-top: 16px; }
 
-.cs-cta { margin-top: clamp(72px, 10vw, 150px); background: var(--neutral-950); color: var(--text-on-dark); text-align: center; padding: clamp(72px, 10vw, 140px) 0; }
-.cs-cta h2 { color: var(--text-on-dark); font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 18ch; margin: 0 auto 20px; }
-.cs-cta p { color: var(--text-on-dark-mut); max-width: 46ch; margin: 0 auto 32px; }
-.cs-next { display: inline-block; margin-top: 30px; font-size: 0.875rem; color: var(--text-on-dark-mut); }
-.cs-next:hover { color: var(--text-on-dark); }
 .cs-footer { background: var(--neutral-950); color: var(--text-on-dark-mut); border-top: 1px solid var(--border-on-dark); padding: 28px 0; font-size: 0.75rem; }
 .cs-footer__inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .cs-footer a { color: var(--text-on-dark-mut); }

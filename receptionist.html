@@ -194,42 +194,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .faq__item[open] summary::after { transform: rotate(45deg); }
 .faq__item p { margin: 0 0 24px; max-width: 60ch; line-height: 1.65; }
 
-/* who + reach */
-.who { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-on-dark); }
-.who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
-.who div { display: flex; flex-direction: column; gap: 3px; font-size: 0.875rem; }
-.who strong { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--text-on-dark); }
-.who__stars { color: var(--text-on-dark); } .who__stars b { letter-spacing: 3px; font-weight: 400; }
-.reach { margin-top: 20px; font-size: 0.9375rem; }
-.reach a { color: var(--text-on-dark); }
 .plans-note strong { color: var(--text-strong); font-weight: 600; }
-/* phone: a bar that keeps the two ways to reach Lucas on screen */
-.mbar { display: none; }
-@media (max-width: 880px) {
-  .mbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(242,241,240,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border-default);
-    transform: translateY(110%); transition: transform 300ms var(--ease-out); }
-  .mbar.is-on { transform: none; }
-  .mbar .btn { flex: 1; padding: 13px 10px; }
-  .cs-footer { padding-bottom: 96px; }
-  .cs-header .btn { display: none; }
-}
-
-/* form */
-.start { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
-.start h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 14px 0 16px; }
-.start p { max-width: 46ch; line-height: 1.65; }
-.form { display: flex; flex-direction: column; gap: 14px; background: rgba(242,241,240,0.06); border: 1px solid var(--border-on-dark); border-radius: 16px; padding: 28px; }
-.form label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-on-dark); margin-bottom: 6px; }
-.form input, .form textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--neutral-950); background: var(--neutral-50); border: 1px solid transparent; border-radius: 8px; padding: 11px 13px; resize: vertical; }
-.form input:focus, .form textarea:focus { outline: 2px solid rgba(242,241,240,0.5); outline-offset: 2px; }
-.form button { cursor: pointer; border: 0; }
-.form__note { font-size: 0.8125rem; margin: 0; }
-.form__msg { display: none; font-size: 0.9375rem; color: var(--text-on-dark); margin: 0; }
-.form.is-sent > *:not(.form__msg--ok) { display: none; }
-.form.is-sent .form__msg--ok { display: block; }
-.form.is-error .form__msg--err { display: block; }
-
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
   :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
   :where(html:not(.cine)) .pscene__sticky { position: relative; height: auto; }
@@ -243,7 +208,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .mq { overflow-x: auto; } .mq__track { animation: none; }
 }
 @media (max-width: 880px) {
-  .trio, .gets, .plans, .steps, .quotes, .start, .care { grid-template-columns: 1fr; }
+  .trio, .gets, .plans, .steps, .quotes, .care { grid-template-columns: 1fr; }
   .care ul { grid-template-columns: 1fr; }
   .plan__for { min-height: 0; }
   .gets > div { padding-right: 0; }
@@ -303,6 +268,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .cine .art { --aw: min(max(114vh, min(230vw, 130vh)), 270vw); --f: calc(0.44 + var(--rise) * 0.07); }
 .cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
 </style>
+<link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
 
@@ -312,7 +278,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     <div class="cs-header__right">
       <a class="cs-back" href="#how">How it works</a>
       <a class="cs-back" href="#pricing">Pricing</a>
-      <a class="btn btn--primary" href="#start">Get a free demo</a>
+      <a class="head-tel" href="tel:+15303784484" data-track="header_call">(530) 378-4484</a>
+      <a class="btn btn--primary" href="#contact" data-track="header">Get in touch</a>
     </div>
   </div>
 </header>
@@ -325,7 +292,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         <h1>Never miss <em>another call.</em></h1>
         <p class="sv-hero__lead">You're on a job and the phone rings. Your AI receptionist picks up, answers their questions and books the work on your calendar. Set up for you in about a week, $299 a month.</p>
         <div class="sv-hero__cta">
-          <a class="btn btn--primary btn--lg" href="#start">Get a free demo</a>
+          <a class="btn btn--primary btn--lg" href="#contact">Get a free demo</a>
           <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
         </div>
       </div>
@@ -448,7 +415,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
           <span class="plan__from">Each month</span>
           <div class="plan__price">$299</div>
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>300 call minutes, then $0.50 a minute</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited texting</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Price, hours and service changes made for you</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A person to text or email</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Month to month, cancel anytime</span></li></ul>
-          <a class="btn btn--primary" href="#start">Get a free demo</a>
+          <a class="btn btn--primary" href="#contact">Get a free demo</a>
         </div>
       </div>
       <p class="plans-note">Already have a website from us, or want one? Ask about both together.</p>
@@ -464,40 +431,44 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     </div>
   </section>
 
-  <section class="sec sec--dark" id="start">
-    <div class="wrap start">
-      <div>
-        <span class="overline">Start here</span>
+  <section class="contact contact--beige" id="contact">
+    <div class="wrap">
+      <div class="contact__grid">
+      <div class="reveal">
+        <span class="contact__label">Free demo</span>
         <h2>Get a free demo.</h2>
-        <p>Tell us a little about your business. Lucas will show you a receptionist answering calls and booking appointments, and tell you if it's a fit for you. It takes about 15 minutes.</p>
-        <div class="who">
-          <img src="assets/founder-sm.jpg" alt="Lucas Williams" width="72" height="72" loading="lazy">
-          <div>
-            <strong>Lucas Williams</strong>
-            <span>Lucas builds it and looks after it himself.</span>
-            <span class="who__stars"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> 5.0 on Google</span>
-          </div>
+        <p class="contact__lead">Tell us a little about your business. Lucas will show you a receptionist answering calls and booking appointments, and tell you if it's a fit for you. It takes about 15 minutes.</p>
+        <div class="contact__ways">
+          <div class="contact__way"><span class="contact__label">Call or text</span><a class="contact__tel" href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
+          <div class="contact__way"><span class="contact__label">Email</span><a class="contact__mail" href="mailto:lucas@frederickand.co" data-track="email">lucas@frederickand.co</a></div>
         </div>
-        <p class="reach">Rather talk? <a href="sms:+15303784484" data-track="text">Text</a> or <a href="tel:+15303784484" data-track="call">call (530) 378-4484</a>.</p>
+        <div class="contact__who">
+          <img src="assets/founder-sm.jpg" alt="" width="60" height="60" loading="lazy">
+          <div><strong>Lucas Williams</strong>Lucas builds it and looks after it himself.<span class="contact__stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</span></div>
+        </div>
       </div>
-      <form class="form" id="svForm" action="https://formspree.io/f/mbdvbggz" method="POST">
+      <form class="contact__form reveal" id="contactForm" data-page="receptionist" action="https://formspree.io/f/mbdvbggz" method="POST">
         <input type="hidden" name="_subject" value="Receptionist page: demo request">
-        <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
-        <div><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required></div>
+        <div class="is-half"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="is-half"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
         <div><label for="fPhone">Phone, if you'd like a text back</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
         <div><label for="fMsg">Your business and what you'd want it to handle</label><textarea id="fMsg" name="message" rows="3"></textarea></div>
-        <button type="submit" class="btn btn--light btn--lg">Request a demo</button>
-        <p class="form__note">You'll hear back from Lucas within one business day.</p>
-        <p class="form__msg form__msg--err">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co" style="color:inherit;">lucas@frederickand.co</a> and we'll take it from there.</p>
-        <p class="form__msg form__msg--ok">Got it. You'll hear back from Lucas within one business day.</p>
+        <div class="contact__send">
+          <button type="submit" class="btn btn--primary btn--lg">Request a demo</button>
+          <p class="contact__note">You'll hear back from Lucas within one business day.</p>
+        </div>
+        <p class="contact__err" role="alert">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a> and we'll take it from there.</p>
+        <p class="contact__ok" tabindex="-1">Got it. You'll hear back from Lucas within one business day.</p>
       </form>
+      </div>
     </div>
   </section>
 </main>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn--primary" href="#start" data-track="mbar_demo">Free demo</a>
-  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text Lucas</a>
+  <a class="btn btn--primary" href="#contact" data-track="mbar_demo">Free demo</a>
+  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text</a>
+  <a class="btn btn--ghost" href="tel:+15303784484" data-track="mbar_call">Call</a>
 </div>
 
 <footer class="cs-footer">
@@ -543,16 +514,6 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     window.addEventListener('resize', onScroll);
     onScroll();
   }
-  var mbar = document.getElementById('mbar'), start = document.getElementById('start');
-  var bar = function () {
-    var past = window.scrollY > window.innerHeight * 0.6, r = start.getBoundingClientRect();
-    mbar.classList.toggle('is-on', past && r.top > window.innerHeight * 0.7);
-  };
-  window.addEventListener('scroll', bar, { passive: true }); bar();
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-track], a[href="#start"]');
-    if (a && window.gtag) gtag('event', 'cta_click', { cta: a.dataset.track || 'start', page: 'receptionist' });
-  });
   var cC = document.getElementById('cCalls'), cJ = document.getElementById('cJob');
   var calc = function () {
     document.getElementById('vCalls').textContent = cC.value;
@@ -607,14 +568,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     update();
   })();
 
-  var form = document.getElementById('svForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); form.classList.remove('is-error');
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; form.classList.add('is-sent'); if (window.gtag) gtag('event', 'generate_lead', { form: 'receptionist' }); })
-      .catch(function () { form.classList.add('is-error'); });
-  });
 })();
 </script>
+<script src="assets/contact.js"></script>
 </body>
 </html>

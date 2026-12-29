@@ -717,53 +717,6 @@ img { max-width: 100%; }
 .site-footer__bottom a { color: var(--text-on-dark-mut); }
 
 /* ============================================================
-   Dialog
-   ============================================================ */
-.dlg-overlay {
-  position: fixed; inset: 0; background: rgba(42,37,25,0.5);
-  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-  display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 100;
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-standard);
-}
-.dlg-overlay.is-open { opacity: 1; pointer-events: auto; }
-.dlg {
-  background: var(--surface-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
-  width: 100%; max-width: 460px; padding: 36px;
-  transform: translateY(12px); opacity: 0;
-  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
-}
-.dlg-overlay.is-open .dlg { transform: translateY(0); opacity: 1; }
-.dlg h3 { margin: 0 0 6px; font-size: var(--text-2xl); }
-.dlg__sub { margin: 0 0 26px; font-size: var(--text-sm); color: var(--text-muted); }
-.dlg__form { display: flex; flex-direction: column; gap: 16px; }
-.field label {
-  display: block; font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 600;
-  letter-spacing: 0.04em; color: var(--text-strong); margin-bottom: 7px;
-}
-.field input, .field textarea {
-  width: 100%; font-family: var(--font-body); font-size: var(--text-sm); color: var(--text-strong);
-  background: var(--surface-page); border: 1px solid var(--border-default);
-  border-radius: var(--radius-md); padding: 11px 13px; resize: vertical;
-  transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
-}
-.field input::placeholder, .field textarea::placeholder { color: var(--text-faint); }
-.field input:focus, .field textarea:focus {
-  outline: none; border-color: var(--olive-800); box-shadow: 0 0 0 3px rgba(71,64,38,0.14);
-}
-.dlg__error {
-  display: none; margin: 0; font-size: var(--text-xs); line-height: 1.5;
-  color: #9B463A; background: rgba(155,70,58,0.07); border: 1px solid rgba(155,70,58,0.25);
-  border-radius: var(--radius-md); padding: 10px 12px;
-}
-.dlg__error.is-visible { display: block; }
-.dlg__done { text-align: center; padding: 12px 0; display: none; }
-.dlg__done svg { width: 40px; height: 40px; color: var(--olive-800); stroke-width: 1.5; }
-.dlg__done h3 { margin-top: 16px; }
-.dlg.is-sent .dlg__form-wrap { display: none; }
-.dlg.is-sent .dlg__done { display: block; }
-
-/* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 880px) {
@@ -894,10 +847,6 @@ img { max-width: 100%; }
 /* closing block: rises over the lower half of the plate, towers stay visible above it */
 .cover.endcap { margin-top: -56vh; min-height: 56vh; display: flex; flex-direction: column; }
 .cover.endcap::before { height: 14vh; }
-.endcap__cta { flex: 1; display: flex; align-items: center; text-align: center; padding: clamp(40px, 7vh, 80px) 0 clamp(48px, 9vh, 96px); }
-.endcap__cta .wrap { width: 100%; }
-.endcap__cta h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; max-width: 18ch; margin: 0 auto 16px; }
-.endcap__cta p { margin: 0 auto 26px; max-width: 40ch; color: var(--text-body); }
 
 /* a section that slides up over the pinned plate before it, with a soft misty edge */
 .cover { position: relative; z-index: 2; margin-top: -100vh; background: var(--surface-page); }
@@ -1002,9 +951,8 @@ img { max-width: 100%; }
   .offer-grid--3 .offer h3 { font-size: 1.6rem; }
 }
 @media (max-width: 1000px) { .offer-grid--3 { grid-template-columns: 1fr; } }
-@media (max-width: 1000px) { @media (max-width: 640px) { .endcap__reach { margin-top: 18px; font-size: var(--text-sm); color: var(--text-body); }
-.endcap__reach a { color: var(--text-strong); }
 </style>
+<link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
 
@@ -1023,7 +971,8 @@ img { max-width: 100%; }
       <a href="#about">About</a>
     </nav>
     <div class="site-header__right">
-      <button type="button" class="btn btn--primary btn--md" data-contact>Book a call</button>
+      <a class="head-tel" href="tel:+15303784484" data-track="header_call">(530) 378-4484</a>
+      <a class="btn btn--primary btn--md" href="#contact" data-track="header">Get in touch</a>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       </button>
@@ -1052,7 +1001,7 @@ img { max-width: 100%; }
           Websites, branding and AI receptionists for owners who still do the work. You work with one person, here in Redding.
         </p>
         <div class="hero__cta fade-up">
-          <button type="button" class="btn btn--primary btn--lg" data-contact>Book a call</button>
+          <a class="btn btn--primary btn--lg" href="#contact" data-track="hero">Get in touch</a>
           <a class="hero__text" href="sms:+15303784484">or text (530) 378-4484</a>
         </div>
         <div class="hero__meta fade-up">
@@ -1105,11 +1054,11 @@ img { max-width: 100%; }
           <p>It answers your calls and texts while you work, answers questions and books the job on your calendar.</p>
           <div class="offer__foot"><span class="case__link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
-        <a class="card offer reveal" data-delay="3" href="#contact" data-contact>
+        <a class="card offer reveal" data-delay="3" href="#contact" data-track="consulting">
           <span class="svc-card__num">Consulting</span>
           <h3>Need help with something else?</h3>
-          <p>Book a free consultation. Tell us what you're working on, and we'll talk through your goals and recommend next steps.</p>
-          <div class="offer__foot"><span class="case__link">Book a consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+          <p>Start with a free consultation. Tell us what you're working on, and we'll talk through your goals and recommend next steps.</p>
+          <div class="offer__foot"><span class="case__link">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
       </div>
     </div>
@@ -1338,12 +1287,36 @@ img { max-width: 100%; }
 
 <!-- ================= Closing: CTA and footer slide up over the Tower Bridge ================= -->
 <div class="cover endcap">
-  <section class="endcap__cta">
+  <section class="contact" id="contact">
     <div class="wrap">
-      <h2 class="reveal">Tell us what's going on in your business.</h2>
-      <p class="reveal" data-delay="1">We'll come back with what's working, what's broken, and how we'd fix it.</p>
-      <div class="reveal" data-delay="2"><button type="button" class="btn btn--primary btn--lg" data-contact>Book a call</button>
-        <div class="endcap__reach">Or call or text <a href="tel:+15303784484">(530) 378-4484</a> &middot; <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a></div></div>
+      <div class="contact__grid">
+      <div class="reveal">
+        <span class="contact__label">Contact</span>
+        <h2>Tell us what's going on in your business.</h2>
+        <p class="contact__lead">We'll come back with what's working, what's broken, and how we'd fix it.</p>
+        <div class="contact__ways">
+          <div class="contact__way"><span class="contact__label">Call or text</span><a class="contact__tel" href="tel:+15303784484" data-track="call">(530) 378-4484</a></div>
+          <div class="contact__way"><span class="contact__label">Email</span><a class="contact__mail" href="mailto:lucas@frederickand.co" data-track="email">lucas@frederickand.co</a></div>
+        </div>
+        <div class="contact__who">
+          <img src="assets/founder-sm.jpg" alt="" width="60" height="60" loading="lazy">
+          <div><strong>Lucas Williams</strong>You'll talk to Lucas, from the first call on.<span class="contact__stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google</span></div>
+        </div>
+      </div>
+      <form class="contact__form reveal" id="contactForm" data-page="home" action="https://formspree.io/f/mbdvbggz" method="POST">
+        <input type="hidden" name="_subject" value="Homepage inquiry: frederickand.co">
+        <div class="is-half"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="is-half"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fPhone">Phone, if you'd like a text back</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="fAbout">About your business</label><textarea id="fAbout" name="message" rows="3"></textarea></div>
+        <div class="contact__send">
+          <button type="submit" class="btn btn--primary btn--lg">Send</button>
+          <p class="contact__note">You'll hear back from Lucas within one business day.</p>
+        </div>
+        <p class="contact__err" role="alert">Something went wrong sending that. Email <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a> and we'll take it from there.</p>
+        <p class="contact__ok" tabindex="-1">Got it. You'll hear back from Lucas within one business day.</p>
+      </form>
+      </div>
     </div>
   </section>
   <footer class="site-footer">
@@ -1366,7 +1339,6 @@ img { max-width: 100%; }
           <h5>Services</h5>
           <a href="websites.html">Websites</a>
           <a href="receptionist.html">AI receptionist</a>
-          <a href="receptionist.html">Run a trade business? Meet the receptionist.</a>
         </div>
       </div>
     </div>
@@ -1378,37 +1350,10 @@ img { max-width: 100%; }
 </footer>
 </div>
 
-<!-- ================= Contact dialog ================= -->
-<div class="dlg-overlay" id="dlgOverlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-  <div class="dlg" id="dlg">
-    <div class="dlg__form-wrap">
-      <h3 id="dlgTitle">Book a call</h3>
-      <p class="dlg__sub">A sentence or two about your business is plenty to get started.</p>
-      <form class="dlg__form" id="contactForm" action="https://formspree.io/f/mbdvbggz" method="POST">
-        <div class="field">
-          <label for="fName">Name</label>
-          <input id="fName" name="name" type="text" placeholder="Your name" required>
-        </div>
-        <div class="field">
-          <label for="fEmail">Email</label>
-          <input id="fEmail" name="email" type="email" placeholder="you@yourcompany.com" required>
-        </div>
-        <div class="field">
-          <label for="fAbout">About your company</label>
-          <textarea id="fAbout" name="message" rows="3" placeholder="I want my company to look as thoughtful as the work behind it."></textarea>
-        </div>
-        <input type="hidden" name="_subject" value="Homepage inquiry: frederickand.co">
-        <p class="dlg__error" id="formError">Something went wrong sending your message. Email us directly at <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>.</p>
-        <button type="submit" class="btn btn--primary btn--md btn--full">Send</button>
-      </form>
-    </div>
-    <div class="dlg__done">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-      <h3>We'll be in touch.</h3>
-      <p class="dlg__sub" style="margin-bottom:24px;">Expect a short, specific reply about what's working, what's broken, and how we'd fix it.</p>
-      <button type="button" class="btn btn--secondary btn--md" data-close>Close</button>
-    </div>
-  </div>
+<div class="mbar" id="mbar">
+  <a class="btn btn--primary" href="#contact" data-track="mbar_contact">Get in touch</a>
+  <a class="btn btn--ghost" href="sms:+15303784484" data-track="mbar_text">Text</a>
+  <a class="btn btn--ghost" href="tel:+15303784484" data-track="mbar_call">Call</a>
 </div>
 
 <script>
@@ -1582,7 +1527,9 @@ img { max-width: 100%; }
       e.preventDefault();
       closeMobile();
       const y = el.getBoundingClientRect().top + window.scrollY - 76;
-      window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+      /* a smooth ride past every pinned scene is dizzying, so long trips jump */
+      const far = Math.abs(y - window.scrollY) > window.innerHeight * 4;
+      window.scrollTo({ top: y, behavior: reduced || far ? 'auto' : 'smooth' });
     });
   });
 
@@ -1692,51 +1639,9 @@ img { max-width: 100%; }
     set(range.value);
   });
 
-  /* Contact dialog */
-  const overlay = document.getElementById('dlgOverlay');
-  const dlg = document.getElementById('dlg');
-  const form = document.getElementById('contactForm');
-  const openDlg = () => {
-    dlg.classList.remove('is-sent');
-    form.reset();
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => document.getElementById('fName').focus(), 300);
-  };
-  const closeDlg = () => {
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-  };
-  document.querySelectorAll('[data-contact]').forEach((b) => b.addEventListener('click', openDlg));
-  if (location.hash === '#contact') { openDlg(); history.replaceState(null, '', location.pathname); }
-  document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeDlg));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeDlg(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDlg(); closeMobile(); } });
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const err = document.getElementById('formError');
-    err.classList.remove('is-visible');
-    btn.disabled = true;
-    const label = btn.textContent;
-    btn.textContent = 'Sending…';
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' },
-      });
-      if (!res.ok) throw new Error('send failed');
-      dlg.classList.add('is-sent');
-      form.reset();
-    } catch (_) {
-      err.classList.add('is-visible');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = label;
-    }
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobile(); });
 })();
 </script>
+<script src="assets/contact.js"></script>
 </body>
 </html>
