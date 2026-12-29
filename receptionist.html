@@ -27,6 +27,19 @@
 <link rel="stylesheet" href="assets/case.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does an AI receptionist do?", "acceptedAnswer": {"@type": "Answer", "text": "It answers your business calls and texts when you can't. It answers questions about your services, prices and hours, and it books, moves and cancels appointments on your calendar. Then it texts you a summary."}}, {"@type": "Question", "name": "Is it only for trades?", "acceptedAnswer": {"@type": "Answer", "text": "No. It suits any business where the owner is busy with customers when the phone rings: plumbers, HVAC, electricians, roofers, auto shops, massage therapists and salons."}}, {"@type": "Question", "name": "Is this an answering service?", "acceptedAnswer": {"@type": "Answer", "text": "It does the job of an answering service for plumbers, HVAC companies and contractors, at a flat monthly price with no per-call billing. A traditional answering service takes a message. This one answers questions about your business and books the job."}}, {"@type": "Question", "name": "Will callers know it isn't a person?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It introduces itself as your assistant. It sounds calm and natural, and nobody waits on hold or presses numbers in a phone menu."}}, {"@type": "Question", "name": "How much does an AI receptionist cost?", "acceptedAnswer": {"@type": "Answer", "text": "$995 to set up and $299 a month. That includes 300 call minutes and unlimited texting. Extra minutes are $0.50 each. It's month to month with no contract."}}, {"@type": "Question", "name": "How does that compare to other options?", "acceptedAnswer": {"@type": "Answer", "text": "Do-it-yourself AI receptionist apps run about $25 to $300 a month, and you set them up and keep them updated yourself. Answering services with live staff run about $175 to $700 a month for a small business and usually bill by the call. This one is a flat $299 a month, and we build it and look after it for you."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "About a week from our first call. You spend 30 minutes telling us how your business works. We build it, then you call it and test it before any customer does."}}, {"@type": "Question", "name": "Do I keep my phone number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your number stays yours. You forward calls to the receptionist when you're busy, after hours, or all the time."}}, {"@type": "Question", "name": "Does it work with my scheduling tool?", "acceptedAnswer": {"@type": "Answer", "text": "It books into the calendar or scheduling tool you already use. Tell us which one and we'll confirm it works before you pay for anything."}}, {"@type": "Question", "name": "What happens with an urgent call?", "acceptedAnswer": {"@type": "Answer", "text": "You decide what counts as urgent. Those calls ring through to your phone. The rest get answered or booked and wait for you."}}, {"@type": "Question", "name": "What if a caller wants a real person?", "acceptedAnswer": {"@type": "Answer", "text": "It takes their name and number, tells them when you'll call back, and texts you right away."}}, {"@type": "Question", "name": "Does it handle text messages too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It answers texts the same way it answers calls, and it can book by text."}}, {"@type": "Question", "name": "Does it do missed call text back?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you want it set up that way. When you miss a call, the caller gets a text asking how it can help, and it can book the job by text. Or it can answer the phone itself. You can use one or both."}}, {"@type": "Question", "name": "Who updates it when my prices or hours change?", "acceptedAnswer": {"@type": "Answer", "text": "We do. Text or email us the change and we update it for you."}}, {"@type": "Question", "name": "What if it isn't working out?", "acceptedAnswer": {"@type": "Answer", "text": "It's month to month. You can cancel anytime."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI receptionist", "serviceType": "AI receptionist and answering service for plumbers, HVAC, electricians and contractors (voice and text)", "url": "https://frederickand.co/receptionist", "provider": {"@type": "ProfessionalService", "name": "Frederick & Co.", "url": "https://frederickand.co/", "telephone": "+1-530-378-4484", "email": "lucas@frederickand.co", "founder": {"@type": "Person", "name": "Lucas Williams"}, "address": {"@type": "PostalAddress", "addressLocality": "Redding", "addressRegion": "CA", "addressCountry": "US"}}, "areaServed": [{"@type": "City", "name": "Redding"}, {"@type": "AdministrativeArea", "name": "Shasta County"}, {"@type": "State", "name": "California"}], "offers": [{"@type": "Offer", "name": "Setup", "price": "995", "priceCurrency": "USD", "description": "One-time setup: we learn your business, build the receptionist and test it on your line."}, {"@type": "Offer", "name": "Monthly", "price": "299", "priceCurrency": "USD", "description": "Per month: 300 call minutes, unlimited texting, and changes made for you. Month to month."}]}</script>
+<script>
+/* Upright phones get the pinned scenes too (html.cine). Decided on load and when the width changes, never on height:
+   the address bar and keyboard change the height mid-scroll and would make the page jump. */
+(function () {
+  var d = document.documentElement, w = 0;
+  function set() {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    d.classList.toggle('cine', w <= 880 && matchMedia('(orientation: portrait)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  set(); window.addEventListener('resize', set);
+})();
+</script>
 <style>
 :root { --neutral-100: #E8E5E1; --shadow-md: 0 8px 24px rgba(42,37,25,0.09); --radius-full: 999px; --font-ui: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; --text-2xs: 0.6875rem; }
 h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-strong); letter-spacing: -0.01em; margin: 0; }
@@ -218,12 +231,12 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .form.is-error .form__msg--err { display: block; }
 
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: var(--mp, 0) !important; }
-  .pscene__sticky { position: relative; height: auto; }
-  .sv-copy { position: relative; top: auto; padding-top: 112px; opacity: 1; transform: none; }
-  .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 24px; }
-  .cover { margin-top: 0; }
-  .cover::before { display: none; }
+  :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
+  :where(html:not(.cine)) .pscene__sticky { position: relative; height: auto; }
+  :where(html:not(.cine)) .sv-copy { position: relative; top: auto; padding-top: 112px; opacity: 1; transform: none; }
+  :where(html:not(.cine)) .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 24px; }
+  :where(html:not(.cine)) .cover { margin-top: 0; }
+  :where(html:not(.cine)) .cover::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s-bridge { animation: none; -webkit-mask-image: none; mask-image: none; }
@@ -278,6 +291,14 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .answers > div:nth-child(n+3) { border-top: 1px solid var(--border-default); }
   .scenes { grid-template-columns: 1fr; }
 }
+/* upright phones: the pinned scene, framed for a tall screen. --f is the point of the plate the camera is centered on. */
+.cine .pscene { height: 250vh; }
+.cine .pscene__sticky { height: 100vh; }
+.cine .art { --aw: max(114vh, min(230vw, 130vh)); --rise: clamp(0, calc((var(--p) - 0.1) / 0.34), 1); transform-origin: calc(var(--f) * 100%) 100%;
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 24vh))) scale(calc(1 + var(--rise) * 0.12)); }
+.cine .sv-copy { opacity: clamp(0, calc(1 - (var(--p) - 0.03) / 0.13), 1); }
+.cine .art { --aw: min(max(114vh, min(230vw, 130vh)), 270vw); --f: calc(0.44 + var(--rise) * 0.07); }
+.cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
 </style>
 </head>
 <body>
@@ -501,14 +522,17 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   var scene = document.getElementById('scene');
   if (scene && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var target = 0, current = 0, raf = null;
+    var copy = scene.querySelector('.sv-copy');
     var tick = function () {
       current += (target - current) * 0.2;
       if (Math.abs(target - current) < 0.0005) current = target;
       scene.style.setProperty('--p', current.toFixed(4));
+      /* once the hero copy has faded, its buttons shouldn't catch taps */
+      copy.style.visibility = getComputedStyle(copy).opacity === '0' ? 'hidden' : '';
       raf = current === target ? null : requestAnimationFrame(tick);
     };
     var onScroll = function () {
-      var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - window.innerHeight;
+      var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - scene.firstElementChild.offsetHeight;
       target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
       if (!raf) raf = requestAnimationFrame(tick);
     };
@@ -534,7 +558,27 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   };
   cC.addEventListener('input', calc); cJ.addEventListener('input', calc); calc();
 
-  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  /* Phones: rest the hero plate just under the hero copy, whatever the screen size or text size */
+  var restHero = function () {
+    var copy = document.querySelector('.sv-copy'), art = document.querySelector('.pscene .art');
+    if (!copy || !document.documentElement.classList.contains('cine')) return;
+    var top = art.parentNode.offsetHeight - art.offsetHeight * (1 - 0.12);
+    art.style.setProperty('--rest', Math.max(0, Math.round(copy.offsetTop + copy.offsetHeight + 20 - top)) + 'px');
+  };
+  restHero();
+  window.addEventListener('load', restHero);
+  window.addEventListener('resize', restHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(restHero);
+
+  /* Only the scene on or near the screen keeps its layers in graphics memory */
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-far', !e.isIntersecting); });
+    }, { rootMargin: '100% 0px' });
+    document.querySelectorAll('.pscene').forEach(function (s) { nearIO.observe(s); });
+  }
+
+  /* Unpinned small screens: nothing pins, but each plate still moves as it passes through the screen */
   (function () {
     var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
@@ -544,7 +588,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     var vw = window.innerWidth, vh = window.innerHeight;
     function update() {
       queued = false;
-      if (!small.matches || calm.matches) return;
+      if (!small.matches || calm.matches || document.documentElement.classList.contains('cine')) return;
       arts.forEach(function (a) {
         var r = a.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);

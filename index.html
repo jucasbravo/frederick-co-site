@@ -45,6 +45,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Upright phones get the pinned scenes too (html.cine). Decided on load and when the width changes, never on height:
+   the address bar and keyboard change the height mid-scroll and would make the page jump. */
+(function () {
+  var d = document.documentElement, w = 0;
+  function set() {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    d.classList.toggle('cine', w <= 880 && matchMedia('(orientation: portrait)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  set(); window.addEventListener('resize', set);
+})();
+</script>
 <style>
 /* ============================================================
    Frederick & Co. — tokens
@@ -891,20 +904,45 @@ img { max-width: 100%; }
 .manifesto .run { color: var(--neutral-600); }
 .manifesto-bg-num { color: rgba(63,55,38,0.05); }
 
-/* phones and reduced motion: plates sit still in the page, nothing pins */
+/* sideways phones and reduced motion: plates sit still in the page, nothing pins */
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: var(--mp, 0) !important; }
-  .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
-  .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
-  .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
-  .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
-  .cover, .cover.endcap { margin-top: 0; }
-  .cover::before, .cover.endcap::before { display: none; }
+  :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
+  :where(html:not(.cine)) .pscene .scene__sticky { position: relative; height: auto; min-height: 0; }
+  :where(html:not(.cine)) .pscene .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 28px; }
+  :where(html:not(.cine)) .shasta .hero-content { position: relative; top: auto; padding-top: 118px; opacity: 1; transform: none; }
+  :where(html:not(.cine)) .ptitle { position: relative; left: auto; top: auto; width: auto; opacity: 1; transform: none; padding: 72px var(--gutter) 0; }
+  :where(html:not(.cine)) .cover, :where(html:not(.cine)) .cover.endcap { margin-top: 0; }
+  :where(html:not(.cine)) .cover::before, :where(html:not(.cine)) .cover.endcap::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .manifesto-scene.cover { margin-top: 0; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
+}
+
+/* upright phones: the same pinned scenes, framed for a tall screen.
+   --f is the point of the plate (0 left, 1 right) the camera is centered on. */
+.cine .pscene .scene__sticky, .cine .manifesto-scene .scene__sticky { height: 100vh; }
+.cine .shasta  { height: 300vh; }
+.cine .sundial { height: 330vh; }
+.cine .tower   { height: 240vh; }
+.cine .pscene .art { --aw: max(114vh, min(230vw, 130vh)); --f: 0.5; transform-origin: calc(var(--f) * 100%) 100%;
+  transform: translateX(calc(var(--f) * -1 * var(--aw))); }
+.cine .shasta .art { --f: 0.53; --rise: clamp(0, calc((var(--p) - 0.08) / 0.27), 1); --zoom: clamp(0, calc((var(--p) - 0.08) / 0.62), 1);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 16vh))) scale(calc(1 + var(--zoom) * 0.3)); }
+.cine .shasta .hero-content { opacity: clamp(0, calc(1 - (var(--p) - 0.02) / 0.11), 1); }
+.cine .sundial { --cam: clamp(0, calc((var(--p) - 0.02) / 0.44), 1); }
+.cine .sundial .art { --f: calc(0.3 + var(--cam) * 0.34); }
+.cine .s-bridge { --d: var(--cam); }
+.cine .ptitle { --in: clamp(0, calc((var(--p) - 0.34) / 0.16), 1); }
+.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.3 + var(--z) * 0.21); }
+.cine .cover.endcap { margin-top: -20vh; min-height: 0; }
+.cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
+/* the first plate's phone files are the middle 52% of the full ones, same sharpness, half the pixels */
+@media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .shasta .art img { left: 28%; width: 52%; }
+  .shasta .l-peak { transform-origin: 46% 45%; }
+  .shasta .l-ridge, .shasta .l-hills, .shasta .l-pines { transform-origin: 42.3% 100%; }
 }
 
 /* dec 29 homepage pass */
@@ -983,10 +1021,10 @@ img { max-width: 100%; }
       </div>
       <div class="art" aria-hidden="true">
         <div class="sun"></div>
-        <img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt="">
-        <img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt="">
-        <img class="l-hills" src="assets/scenes/shasta/hills.webp" alt="">
-        <img class="l-pines" src="assets/scenes/shasta/pines.webp" alt="">
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/peak-phone.webp"><img class="l-peak"  src="assets/scenes/shasta/peak.webp"  alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/ridge-phone.webp"><img class="l-ridge" src="assets/scenes/shasta/ridge.webp" alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/hills-phone.webp"><img class="l-hills" src="assets/scenes/shasta/hills.webp" alt=""></picture>
+        <picture><source media="(max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" srcset="assets/scenes/shasta/pines-phone.webp"><img class="l-pines" src="assets/scenes/shasta/pines.webp" alt=""></picture>
       </div>
     </div>
   </section>
@@ -1347,6 +1385,7 @@ img { max-width: 100%; }
 
   /* Hero entrance */
   const heroScene = document.getElementById('hero');
+  const heroCopy = heroScene.querySelector('.hero-content');
   const heroIn = () => heroScene.classList.add('is-in');
   window.addEventListener('load', () => setTimeout(heroIn, reduced ? 0 : 120));
   setTimeout(heroIn, 900);
@@ -1421,7 +1460,7 @@ img { max-width: 100%; }
     vh = innerHeight;
     docH = document.documentElement.scrollHeight - vh;
     const sy = window.scrollY;
-    metaScenes = scenes.map((el) => ({ el, top: el.getBoundingClientRect().top + sy, dist: el.offsetHeight - vh }));
+    metaScenes = scenes.map((el) => ({ el, top: el.getBoundingClientRect().top + sy, dist: el.offsetHeight - el.firstElementChild.offsetHeight }));
     metaBands = bands.map((el) => {
       const r = el.getBoundingClientRect();
       return { el, top: r.top + sy, h: r.height };
@@ -1443,6 +1482,8 @@ img { max-width: 100%; }
     for (const m of metaScenes) {
       const p = m.dist > 0 ? clamp((current - m.top) / m.dist, 0, 1) : 0;
       m.el.style.setProperty('--p', p.toFixed(4));
+      /* once the hero copy has faded, its buttons shouldn't catch taps */
+      if (m.el === heroScene) heroCopy.style.visibility = p > 0 && getComputedStyle(heroCopy).opacity === '0' ? 'hidden' : '';
       if (m.el === manifestoScene && !reduced) {
         const lit = Math.floor(clamp((p - 0.08) / 0.62, 0, 1) * words.length);
         words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
@@ -1513,7 +1554,7 @@ img { max-width: 100%; }
   });
 
 
-  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  /* Unpinned small screens: nothing pins, but each plate still moves as it passes through the screen */
   (function () {
     var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
@@ -1523,7 +1564,7 @@ img { max-width: 100%; }
     var vw = window.innerWidth, vh = window.innerHeight;
     function update() {
       queued = false;
-      if (!small.matches || calm.matches) return;
+      if (!small.matches || calm.matches || document.documentElement.classList.contains('cine')) return;
       arts.forEach(function (a) {
         var r = a.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
@@ -1538,6 +1579,26 @@ img { max-width: 100%; }
     });
     update();
   })();
+
+  /* Phones: rest the hero plate just under the hero copy, whatever the screen size or text size */
+  var restHero = function () {
+    var copy = document.querySelector('.shasta .hero-content'), art = document.querySelector('.shasta .art');
+    if (!copy || !document.documentElement.classList.contains('cine')) return;
+    var top = art.parentNode.offsetHeight - art.offsetHeight * (1 - 0.12);
+    art.style.setProperty('--rest', Math.max(0, Math.round(copy.offsetTop + copy.offsetHeight + 20 - top)) + 'px');
+  };
+  restHero();
+  window.addEventListener('load', restHero);
+  window.addEventListener('resize', restHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(restHero);
+
+  /* Only the scene on or near the screen keeps its layers in graphics memory */
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-far', !e.isIntersecting); });
+    }, { rootMargin: '100% 0px' });
+    document.querySelectorAll('.pscene').forEach(function (s) { nearIO.observe(s); });
+  }
 
   /* Reviews, one at a time */
   (function () {

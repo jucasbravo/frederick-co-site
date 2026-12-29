@@ -27,6 +27,19 @@
 <link rel="stylesheet" href="assets/case.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What decides the price?", "acceptedAnswer": {"@type": "Answer", "text": "The number of pages and what the site has to do, like booking, payments or connecting to other tools. After a 30-minute call you get one fixed price in writing before any work starts."}}, {"@type": "Question", "name": "How much does a website cost in Redding?", "acceptedAnswer": {"@type": "Answer", "text": "Our websites start at $950 for up to 5 pages, and a Business website with booking starts at $2,400. For comparison, freelancers and small studios usually charge $1,500 to $7,000 for a small business website, and agencies charge more."}}, {"@type": "Question", "name": "Do you do SEO and AEO in Redding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every website we build is set up for Google search (SEO) and for AI answers from tools like ChatGPT (AEO, or answer engine optimization), with each service on its own page. If you want ongoing SEO after launch, ask us about it."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Your site goes live 3 business days after you approve the design. The design stage before that moves at your pace. Larger custom builds take longer, and you'll know the date before we start."}}, {"@type": "Question", "name": "Do I own the site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your website is yours. If you ever move on, it goes with you."}}, {"@type": "Question", "name": "I already have a website. Can you rebuild it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You keep your web address, and we point your old pages to the new ones so people and search engines still find you."}}, {"@type": "Question", "name": "Do I have to write anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. We talk for 30 minutes about your business, then we write every page from that conversation. You read and approve all of it before it goes live."}}, {"@type": "Question", "name": "Are there monthly fees?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want the care plan. It's $129 a month and covers hosting, updates and small changes, with no contract."}}, {"@type": "Question", "name": "How do changes work after launch?", "acceptedAnswer": {"@type": "Answer", "text": "On the care plan you email us what you need changed, like a price, your hours or a new service, and we make the change for you."}}, {"@type": "Question", "name": "Will I show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "We build the site so Google and AI tools can read it: every service on its own page, clear titles, and fast on phones. We don't promise a ranking, because no one controls Google."}}, {"@type": "Question", "name": "What if I don't like the design?", "acceptedAnswer": {"@type": "Answer", "text": "You see the design before we build the rest of the site. If it isn't right for you, we refund your deposit."}}, {"@type": "Question", "name": "Do you work with businesses outside Redding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most of our clients are between Redding and Sacramento, and we work with businesses anywhere."}}, {"@type": "Question", "name": "How does payment work?", "acceptedAnswer": {"@type": "Answer", "text": "Half to start and half when the site launches."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Frederick & Co.", "url": "https://frederickand.co/websites", "image": "https://frederickand.co/assets/work-web/sites/refine.jpg", "telephone": "+1-530-378-4484", "email": "lucas@frederickand.co", "priceRange": "$950 - $5,000+", "founder": {"@type": "Person", "name": "Lucas Williams"}, "areaServed": [{"@type": "City", "name": "Redding"}, {"@type": "AdministrativeArea", "name": "Shasta County"}, {"@type": "City", "name": "Anderson"}, {"@type": "City", "name": "Red Bluff"}, {"@type": "City", "name": "Chico"}, {"@type": "City", "name": "Sacramento"}], "makesOffer": [{"@type": "Offer", "name": "Starter website", "description": "Up to 5 pages, designed and written for you, live 3 business days after you approve the design.", "price": "950", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Business website", "description": "Up to 15 pages, every service on its own page, online booking and full search setup.", "price": "2400", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Custom website", "description": "30 or more pages, payments, integrations or scroll-driven pages.", "price": "5000", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Website care plan", "description": "Hosting, updates and small changes, month to month.", "price": "129", "priceCurrency": "USD"}], "address": {"@type": "PostalAddress", "addressLocality": "Redding", "addressRegion": "CA", "addressCountry": "US"}, "description": "Web design in Redding, CA. Websites for small businesses, designed, written and built for you."}</script>
+<script>
+/* Upright phones get the pinned scenes too (html.cine). Decided on load and when the width changes, never on height:
+   the address bar and keyboard change the height mid-scroll and would make the page jump. */
+(function () {
+  var d = document.documentElement, w = 0;
+  function set() {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    d.classList.toggle('cine', w <= 880 && matchMedia('(orientation: portrait)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  set(); window.addEventListener('resize', set);
+})();
+</script>
 <style>
 :root { --neutral-100: #E8E5E1; --shadow-md: 0 8px 24px rgba(42,37,25,0.09); --radius-full: 999px; --font-ui: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; --text-2xs: 0.6875rem; }
 h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-strong); letter-spacing: -0.01em; margin: 0; }
@@ -261,12 +274,12 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .form.is-error .form__msg--err { display: block; }
 
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; --p: var(--mp, 0) !important; }
-  .pscene__sticky { position: relative; height: auto; }
-  .sv-copy { position: relative; top: auto; padding-top: 112px; opacity: 1; transform: none; }
-  .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 24px; }
-  .cover { margin-top: 0; }
-  .cover::before { display: none; }
+  :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
+  :where(html:not(.cine)) .pscene__sticky { position: relative; height: auto; }
+  :where(html:not(.cine)) .sv-copy { position: relative; top: auto; padding-top: 112px; opacity: 1; transform: none; }
+  :where(html:not(.cine)) .art { position: relative; bottom: auto; --aw: max(100vw, 640px); transform: translateX(-50%); margin-top: 24px; }
+  :where(html:not(.cine)) .cover { margin-top: 0; }
+  :where(html:not(.cine)) .cover::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s-bridge { animation: none; -webkit-mask-image: none; mask-image: none; }
@@ -284,6 +297,15 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   .plan__for { min-height: 0; }
   .gets > div { padding-right: 0; }
 }
+/* upright phones: the pinned scene, framed for a tall screen. --f is the point of the plate the camera is centered on. */
+.cine .pscene { height: 250vh; }
+.cine .pscene__sticky { height: 100vh; }
+.cine .art { --aw: max(114vh, min(230vw, 130vh)); --rise: clamp(0, calc((var(--p) - 0.1) / 0.34), 1); transform-origin: calc(var(--f) * 100%) 100%;
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 24vh))) scale(calc(1 + var(--rise) * 0.12)); }
+.cine .sv-copy { opacity: clamp(0, calc(1 - (var(--p) - 0.03) / 0.13), 1); }
+.cine .art { --f: calc(0.58 + var(--rise) * 0.04); }
+.cine .sun { left: 47%; top: 19%; }
+.cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
 </style>
 </head>
 <body>
@@ -670,14 +692,17 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   var scene = document.getElementById('scene');
   if (scene && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var target = 0, current = 0, raf = null;
+    var copy = scene.querySelector('.sv-copy');
     var tick = function () {
       current += (target - current) * 0.2;
       if (Math.abs(target - current) < 0.0005) current = target;
       scene.style.setProperty('--p', current.toFixed(4));
+      /* once the hero copy has faded, its buttons shouldn't catch taps */
+      copy.style.visibility = getComputedStyle(copy).opacity === '0' ? 'hidden' : '';
       raf = current === target ? null : requestAnimationFrame(tick);
     };
     var onScroll = function () {
-      var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - window.innerHeight;
+      var r = scene.getBoundingClientRect(), dist = scene.offsetHeight - scene.firstElementChild.offsetHeight;
       target = dist > 0 ? Math.min(Math.max(-r.top / dist, 0), 1) : 0;
       if (!raf) raf = requestAnimationFrame(tick);
     };
@@ -696,7 +721,27 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     if (a && window.gtag) gtag('event', 'cta_click', { cta: a.dataset.track || 'start', page: 'websites' });
   });
 
-  /* Phones: nothing pins, but each plate still moves as it passes through the screen */
+  /* Phones: rest the hero plate just under the hero copy, whatever the screen size or text size */
+  var restHero = function () {
+    var copy = document.querySelector('.sv-copy'), art = document.querySelector('.pscene .art');
+    if (!copy || !document.documentElement.classList.contains('cine')) return;
+    var top = art.parentNode.offsetHeight - art.offsetHeight * (1 - 0.13);
+    art.style.setProperty('--rest', Math.max(0, Math.round(copy.offsetTop + copy.offsetHeight + 20 - top)) + 'px');
+  };
+  restHero();
+  window.addEventListener('load', restHero);
+  window.addEventListener('resize', restHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(restHero);
+
+  /* Only the scene on or near the screen keeps its layers in graphics memory */
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-far', !e.isIntersecting); });
+    }, { rootMargin: '100% 0px' });
+    document.querySelectorAll('.pscene').forEach(function (s) { nearIO.observe(s); });
+  }
+
+  /* Unpinned small screens: nothing pins, but each plate still moves as it passes through the screen */
   (function () {
     var small = window.matchMedia('(max-width: 880px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var arts = [].slice.call(document.querySelectorAll('.pscene .art'));
@@ -706,7 +751,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
     var vw = window.innerWidth, vh = window.innerHeight;
     function update() {
       queued = false;
-      if (!small.matches || calm.matches) return;
+      if (!small.matches || calm.matches || document.documentElement.classList.contains('cine')) return;
       arts.forEach(function (a) {
         var r = a.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
