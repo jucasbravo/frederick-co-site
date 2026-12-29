@@ -14,7 +14,7 @@
   gtag('js', new Date());
   gtag('config', 'G-HN14W59X4V');
 </script>
-<meta property="og:title" content="Frederick &amp; Co. — We help companies grow using technology and design.">
+<meta property="og:title" content="Frederick &amp; Co. | We help companies grow using technology and design.">
 <meta property="og:description" content="We help companies grow using technology and design.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frederickand.co/">
@@ -906,6 +906,29 @@ img { max-width: 100%; }
   .s-bridge { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
 }
+
+/* dec 29 homepage pass */
+.hero__cta { align-items: center; }
+.hero__text { font-size: var(--text-sm); color: var(--text-body); text-decoration: underline; text-underline-offset: 0.18em; }
+.hero__text:hover { color: var(--text-strong); }
+.manifesto__by { position: relative; z-index: 1; margin-top: 28px; font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-strong); }
+.manifesto__by > span { display: block; margin-top: 4px; font-size: var(--text-xs); color: var(--neutral-600); }
+@media (min-width: 1001px) {
+  .offer-grid--3 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .offer-grid--3 .offer { padding: 30px; }
+  .offer-grid--3 .offer h3 { font-size: 1.6rem; }
+}
+@media (max-width: 1000px) { .offer-grid--3 { grid-template-columns: 1fr; } }
+.wonder { margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--border-default); }
+.wonder > h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0 0 clamp(24px, 4vw, 40px); }
+.wonder__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 48px) clamp(24px, 3vw, 40px); }
+.wonder__grid h3 { font-size: 1.3125rem; line-height: 1.25; margin: 0 0 10px; }
+.wonder__grid p { margin: 0; font-size: var(--text-base); line-height: 1.6; color: var(--text-body); max-width: 42ch; }
+.wonder__grid a { color: var(--text-strong); }
+@media (max-width: 1000px) { .wonder__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .wonder__grid { grid-template-columns: 1fr; } }
+.endcap__reach { margin-top: 18px; font-size: var(--text-sm); color: var(--text-body); }
+.endcap__reach a { color: var(--text-strong); }
 </style>
 </head>
 <body>
@@ -951,10 +974,11 @@ img { max-width: 100%; }
           <span class="line"><span><em>and design.</em></span></span>
         </h1>
         <p class="hero__lead fade-up">
-          We get to know your business, then design and build what it needs to grow. You work with one partner the whole way.
+          Websites, branding and AI receptionists for owners who still do the work. You work with one person, here in Redding.
         </p>
         <div class="hero__cta fade-up">
-          <button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button>
+          <button type="button" class="btn btn--primary btn--lg" data-contact>Book a call</button>
+          <a class="hero__text" href="sms:+15303784484">or text (530) 378-4484</a>
         </div>
         <div class="hero__meta fade-up">
           <a class="hero__rating" href="#reviews" aria-label="Rated 5.0 on Google. Read the reviews.">
@@ -979,8 +1003,8 @@ img { max-width: 100%; }
     <div class="scene__sticky">
       <div class="manifesto-bg-num" aria-hidden="true">&amp;</div>
       <div class="wrap">
-        <p id="manifestoText">You're good at what you do.
-          <span class="run">We use technology and design to bring in new business and take work off your plate.</span></p>
+        <p id="manifestoText">&ldquo;Lucas has taken my business to new levels that I didn&rsquo;t even think were possible.&rdquo;</p>
+        <div class="manifesto__by">Andrew Shirk, massage therapist in Redding <span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</span></div>
       </div>
     </div>
   </section>
@@ -992,53 +1016,56 @@ img { max-width: 100%; }
       <h2 class="reveal" style="font-size:clamp(2rem,4vw,3rem); max-width:20ch; margin:0;">
         Start with the one you need.
       </h2>
-      <div class="offer-grid">
+      <div class="offer-grid offer-grid--3">
         <a class="card offer reveal" data-delay="1" href="websites.html">
           <span class="svc-card__num">Websites</span>
           <h3>A website designed and built for you.</h3>
           <p>We design it, write every page and build it. Live 3 business days after you approve the design.</p>
-          <div class="offer__foot"><strong>From $950</strong><span class="case__link">See websites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <div class="offer__foot"><span class="case__link">See websites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
         <a class="card offer reveal" data-delay="2" href="receptionist.html">
           <span class="svc-card__num">AI receptionist</span>
           <h3>Never miss another call.</h3>
           <p>It answers your calls and texts while you work, answers questions and books the job on your calendar.</p>
-          <div class="offer__foot"><strong>$299 a month</strong><span class="case__link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+          <div class="offer__foot"><span class="case__link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+        </a>
+        <a class="card offer reveal" data-delay="3" href="#contact" data-contact>
+          <span class="svc-card__num">Consultation</span>
+          <h3>Help with the rest of it.</h3>
+          <p>Brand, online booking, email, social and video. It's the work we do each month for practices like Refine Redding and Dr. Kismet, and it starts with a conversation about what's eating your time.</p>
+          <div class="offer__foot"><span class="case__link">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
       </div>
-      <p class="reveal" style="margin:26px 0 0; max-width:60ch; color:var(--text-body);">
-        Need something else, like a brand, email campaigns or motion graphics? <button type="button" class="linkbtn" data-contact>Tell us what's going on</button> and we'll say if we can help.
-      </p>
     </div>
   </section>
 
   <!-- ================= Approach ================= -->
   <section class="section section--beige" id="approach">
     <div class="wrap">
-      <div class="eyebrow-rule"><span class="fc-overline">How It Works</span></div>
+      <div class="eyebrow-rule"><span class="fc-overline">How it works</span></div>
       <h2 class="reveal" style="font-size:clamp(2rem,4vw,3rem); max-width:16ch; margin-bottom:14px;">
-        One relationship, three phases.
+        A local person who picks up the phone.
       </h2>
       <div style="margin-top:30px;">
         <div class="phase reveal" data-delay="1">
           <div class="phase__no drift" data-speed="0.06">01</div>
           <div>
-            <h3>Discovery &amp; Creative Direction</h3>
-            <p>We get to know your business and review everything you have online. You get a plan covering your brand, your site and the next six months of content.</p>
+            <h3>We talk</h3>
+            <p>In person in Redding, or on a call. You tell us what's eating your time, and we listen for where you're losing work.</p>
           </div>
         </div>
         <div class="phase reveal" data-delay="2">
           <div class="phase__no drift" data-speed="0.06">02</div>
           <div>
-            <h3>The Build</h3>
-            <p>We build the site, the assets and the first round of content, all following that plan. You review it, approve it, and it launches.</p>
+            <h3>We fix what hurts most first</h3>
+            <p>A new site, a phone that gets answered, a booking flow that works. You get one fixed price in writing before any work starts.</p>
           </div>
         </div>
         <div class="phase reveal" data-delay="3">
           <div class="phase__no drift" data-speed="0.06">03</div>
           <div>
-            <h3>After Launch</h3>
-            <p>We watch how things perform, bring you ideas and keep the content coming. You hear from us before you have to ask.</p>
+            <h3>We stay close</h3>
+            <p>Ongoing work is month to month. When something breaks or something new comes up, you text Lucas and hear back the same day.</p>
           </div>
         </div>
       </div>
@@ -1176,17 +1203,16 @@ img { max-width: 100%; }
       <div class="rv reveal">
         <span class="fc-overline">In their words</span>
         <div class="rv__stage">
-          <blockquote class="rv__item on" data-name="Drew Shirk"><p class="rv__quote">&ldquo;Lucas has taken my business to new levels that I didn’t even think were possible.&rdquo;</p></blockquote>
-          <blockquote class="rv__item" data-name="Nicole"><p class="rv__quote">&ldquo;He makes the entire process feel comfortable and never makes me feel like I am just another client.&rdquo;</p></blockquote>
+          <blockquote class="rv__item on" data-name="Nicole"><p class="rv__quote">&ldquo;He makes the entire process feel comfortable and never makes me feel like I am just another client.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="David Duarte"><p class="rv__quote">&ldquo;The work he did on our website and marketing showed major improvement to our traffic in our emails and phone calls.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="Jodi Anderson"><p class="rv__quote">&ldquo;Lucas took the time to understand my business and saw opportunities for the website that I hadn’t even considered.&rdquo;</p></blockquote>
           <blockquote class="rv__item" data-name="Rachel"><p class="rv__quote">&ldquo;Easy to work with because he just gets what’s needed without a ton of explanation.&rdquo;</p></blockquote>
         </div>
-        <div class="rv__name" id="rvName">Drew Shirk</div>
+        <div class="rv__name" id="rvName">Nicole</div>
         <div class="rv__src"><span class="rv__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</div>
         <div class="rv__nav">
           <button type="button" id="rvPrev" aria-label="Previous review">&#8592;</button>
-          <span class="rv__count" id="rvCount">1 / 5</span>
+          <span class="rv__count" id="rvCount">1 / 4</span>
           <button type="button" id="rvNext" aria-label="Next review">&#8594;</button>
         </div>
       </div>
@@ -1204,21 +1230,25 @@ img { max-width: 100%; }
           <div>
             <span class="fc-overline">Who you're working with</span>
             <p class="proof__quote">
-              Twenty years of product and creative work at Zappos, Riot Games and Indeed, now put to work for businesses between Redding and Sacramento.
+              Twenty years of doing this work for Zappos, Riot Games and Indeed. Now for owners around here.
             </p>
           </div>
           <div>
-            <p class="proof__body">
-              That work lifted checkout conversion 33% at Indeed, launched Riot Games' first global merch store, and grew Zappos' product video program from 8,000 videos a year to 58,000.
-            </p>
-            <div class="proof__sig">Lucas Williams<span>Founder, Frederick &amp; Co.</span></div>
+            <p class="proof__body">Lucas led product and creative teams at all three. He lives in Redding, and he is the person you call, text and meet.</p>
+            <div class="proof__sig">Lucas Williams<span>Founder, Frederick &amp; Co. &middot; Army veteran</span></div>
           </div>
         </div>
       </div>
-      <div class="proof__stats">
-        <div class="stat reveal"><span class="stat__value" data-count="10" data-prefix="$" data-suffix="M+">$10M+</span><span class="stat__label">New revenue from one checkout rebuild</span></div>
-        <div class="stat reveal" data-delay="1"><span class="stat__value" data-count="150">150</span><span class="stat__label">People led across product, UX &amp; engineering</span></div>
-        <div class="stat reveal" data-delay="2"><span class="stat__value" data-count="58" data-suffix="K">58K</span><span class="stat__label">Product videos a year at Zappos, up from 8,000</span></div>
+      <div class="wonder">
+        <h2 class="reveal">What you might be wondering.</h2>
+        <div class="wonder__grid">
+          <div class="reveal"><h3>Is this too big an outfit for a business my size?</h3><p>It's one person. Lucas spent twenty years at big companies and now works with owners in Shasta County. You talk to him from the first call on.</p></div>
+          <div class="reveal" data-delay="1"><h3>Will it look like my business?</h3><p>Lucas art-directed the Zappos catalog (2 million copies) and its national TV commercials, and led creative direction for Riot Games' first global merch store, built for 67 million monthly players.</p></div>
+          <div class="reveal" data-delay="2"><h3>Will it bring in business?</h3><p>At Indeed, a checkout he rebuilt lifted conversion 33%. David Duarte wrote in his Google review that the work &ldquo;showed major improvement to our traffic in our emails and phone calls.&rdquo;</p></div>
+          <div class="reveal"><h3>Will it keep running, or will I be babysitting it?</h3><p>At Zappos his team went from about 8,000 product videos a year to 58,000 the next, with the same people. He builds things to run while you work.</p></div>
+          <div class="reveal" data-delay="1"><h3>Is the AI part real?</h3><p>He built an AI assistant at Indeed that answered HR questions for about 13,000 employees. In Redding, the one he built for Andrew Shirk books massage clients while Andrew is with someone.</p></div>
+          <div class="reveal" data-delay="2"><h3>What if I pay and then can't reach anyone?</h3><p>You own your website. Ongoing work is month to month. And you have his number: <a href="tel:+15303784484">(530) 378-4484</a>.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1246,7 +1276,8 @@ img { max-width: 100%; }
     <div class="wrap">
       <h2 class="reveal">Tell us what's going on in your business.</h2>
       <p class="reveal" data-delay="1">We'll come back with what's working, what's broken, and how we'd fix it.</p>
-      <div class="reveal" data-delay="2"><button type="button" class="btn btn--primary btn--lg" data-contact>Book a discovery call</button></div>
+      <div class="reveal" data-delay="2"><button type="button" class="btn btn--primary btn--lg" data-contact>Book a call</button>
+        <div class="endcap__reach">Or call or text <a href="tel:+15303784484">(530) 378-4484</a> &middot; <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a></div></div>
     </div>
   </section>
   <footer class="site-footer">
@@ -1269,6 +1300,7 @@ img { max-width: 100%; }
           <h5>Services</h5>
           <a href="websites.html">Websites</a>
           <a href="receptionist.html">AI receptionist</a>
+          <a href="receptionist.html">Run a trade business? Meet the receptionist.</a>
         </div>
       </div>
     </div>
@@ -1284,7 +1316,7 @@ img { max-width: 100%; }
 <div class="dlg-overlay" id="dlgOverlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
   <div class="dlg" id="dlg">
     <div class="dlg__form-wrap">
-      <h3 id="dlgTitle">Book a discovery call</h3>
+      <h3 id="dlgTitle">Book a call</h3>
       <p class="dlg__sub">A sentence or two about your business is plenty to get started.</p>
       <form class="dlg__form" id="contactForm" action="https://formspree.io/f/mbdvbggz" method="POST">
         <div class="field">
@@ -1299,7 +1331,7 @@ img { max-width: 100%; }
           <label for="fAbout">About your company</label>
           <textarea id="fAbout" name="message" rows="3" placeholder="I want my company to look as thoughtful as the work behind it."></textarea>
         </div>
-        <input type="hidden" name="_subject" value="Discovery call inquiry — frederickand.co">
+        <input type="hidden" name="_subject" value="Homepage inquiry: frederickand.co">
         <p class="dlg__error" id="formError">Something went wrong sending your message. Email us directly at <a href="mailto:lucas@frederickand.co">lucas@frederickand.co</a>.</p>
         <button type="submit" class="btn btn--primary btn--md btn--full">Send</button>
       </form>
