@@ -946,14 +946,14 @@ img { max-width: 100%; }
 .cine .sundial { --cam: clamp(0, calc((var(--p) - 0.12) / 0.38), 1); }
 .cine .sundial .art { --aw: 135vh; --f: calc(0.69 - var(--cam) * 0.07);
   transform: translateX(calc(var(--f) * -1 * var(--aw))) scale(calc(1.2 - var(--cam) * 0.2)); }
-.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.33 - var(--cam) * 0.09) * var(--aw))); }
+.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.38 - var(--cam) * 0.14) * var(--aw))); }
 .cine .ptitle { --in: clamp(0, calc((var(--p) - 0.38) / 0.14), 1); }
-/* starts close on the first tower, pulls back to both while the sun sets between them, then lifts as the closing block rises */
+/* starts close on the right tower, pulls back to both while the sun crosses right to left and sets between them, then lifts as the closing block rises */
 .cine .tower { --z: clamp(0, calc(var(--p) / 0.8), 1); --lift: clamp(0, calc((var(--p) - 0.85) / 0.15), 1); }
-.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.32 + var(--z) * 0.19);
-  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.38 - var(--z) * 0.38)); }
+.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.68 - var(--z) * 0.17);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.22 - var(--z) * 0.22)); }
 .cine .sun--dusk { --set: var(--z);
-  transform: translate(-50%, -50%) translate(calc((0.045 + var(--set) * 0.255) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
+  transform: translate(-50%, -50%) translate(calc((0.53 - var(--set) * 0.29) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
 /* dusk: the sky warms as the sun goes down. Paper at the top and bottom so it meets the sections around it. */
 .cine .tower .scene__sticky::before { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
   background: linear-gradient(to bottom, rgba(236,190,128,0) 6%, rgba(236,190,128,0.34) 34%, rgba(226,160,86,0.62) 58%, rgba(214,140,66,0.72) 68%, rgba(214,140,66,0) 88%);
