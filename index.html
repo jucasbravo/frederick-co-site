@@ -950,6 +950,16 @@ img { max-width: 100%; }
   transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.38 - var(--z) * 0.38)); }
 .cine .sun--dusk { --set: var(--z);
   transform: translate(-50%, -50%) translate(calc((0.045 + var(--set) * 0.255) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
+/* dusk: the sky warms as the sun goes down. Paper at the top and bottom so it meets the sections around it. */
+.cine .tower .scene__sticky::before { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
+  background: linear-gradient(to bottom, rgba(236,190,128,0) 6%, rgba(236,190,128,0.34) 34%, rgba(226,160,86,0.62) 58%, rgba(214,140,66,0.72) 68%, rgba(214,140,66,0) 88%);
+  opacity: clamp(0, calc((var(--z) - 0.15) / 0.75), 1); transform: translateY(calc(var(--lift) * -14vh)); }
+/* the same light on the water, and a deeper sun so it still reads against the warm sky */
+.cine .tower .scene__sticky::after { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
+  background: linear-gradient(to bottom, rgba(214,140,66,0) 66%, rgba(214,140,66,0.3) 74%, rgba(214,140,66,0.16) 90%, rgba(214,140,66,0) 97%);
+  opacity: clamp(0, calc((var(--z) - 0.15) / 0.75), 1); transform: translateY(calc(var(--lift) * -14vh)); }
+.cine .sun--dusk::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #A9521F; opacity: clamp(0, calc((var(--z) - 0.15) / 0.6), 1); }
+.cine .pscene.is-far .scene__sticky::before, .cine .pscene.is-far .scene__sticky::after { will-change: auto; }
 .cine .cover.endcap { margin-top: -30vh; min-height: 0; }
 .cine .pscene.is-far .art, .cine .pscene.is-far .art * { will-change: auto; }
 /* the first plate's phone files are the middle 52% of the full ones, same sharpness, half the pixels */
