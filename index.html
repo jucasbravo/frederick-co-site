@@ -869,11 +869,15 @@ img { max-width: 100%; }
 .s-far   { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * 0.02)); }
 .s-mid   { transform: scale(calc(1 + var(--p) * 0.06)); }
 .s-trees { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * 0.03 * var(--ah))) scale(calc(1 + var(--p) * 0.24)); }
-.s-bridge {
-  --d: clamp(0, calc((var(--p) - 0.04) / 0.5), 1);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
-          mask-image: linear-gradient(to right, #000 calc(var(--d) * 112% - 12%), transparent calc(var(--d) * 112%));
-}
+/* the bridge goes up the way it stands: the pylon rises from the bank, then the cables and deck reach out from it */
+.sundial { --up: clamp(0, calc((var(--p) - 0.03) / 0.2), 1); --out: clamp(0, calc((var(--p) - 0.19) / 0.31), 1); }
+.s-pylon { clip-path: polygon(60% 75%, 60% 67.4%, 62.5% 66.4%, 64% 61%, 67% 50%, 71.5% 34%, 75.8% 17%, 77% 12%, 100% 0, 100% 75%);
+  -webkit-mask-image: linear-gradient(to top, #000 calc(25% + var(--up) * 64%), transparent calc(28% + var(--up) * 64%));
+          mask-image: linear-gradient(to top, #000 calc(25% + var(--up) * 64%), transparent calc(28% + var(--up) * 64%)); }
+/* 296deg runs square to the pylon, so every cable leaves it at the same pace */
+.s-span { clip-path: polygon(0 0, 77% 0, 77% 12%, 75.8% 17%, 71.5% 34%, 67% 50%, 64% 61%, 62.5% 66.4%, 60% 67.4%, 60% 75%, 0 75%);
+  -webkit-mask-image: linear-gradient(296deg, #000 calc(30% + var(--out) * 58%), transparent calc(33% + var(--out) * 58%));
+          mask-image: linear-gradient(296deg, #000 calc(30% + var(--out) * 58%), transparent calc(33% + var(--out) * 58%)); }
 .ptitle { position: absolute; z-index: 5; left: 50%; width: min(90vw, 34rem); text-align: center; }
 .ptitle { top: clamp(96px, 13vh, 140px); --in: clamp(0, calc((var(--p) - 0.5) / 0.25), 1);
   opacity: var(--in); transform: translateX(-50%) translateY(calc((1 - var(--in)) * 3vh)); }
@@ -922,7 +926,7 @@ img { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .manifesto-scene.cover { margin-top: 0; }
-  .s-bridge { -webkit-mask-image: none; mask-image: none; }
+  .s-span, .s-pylon { -webkit-mask-image: none; mask-image: none; }
   .sun--dusk { --set: 0.55; }
 }
 
@@ -930,7 +934,7 @@ img { max-width: 100%; }
    --f is the point of the plate (0 left, 1 right) the camera is centered on. */
 .cine .pscene .scene__sticky, .cine .manifesto-scene .scene__sticky { height: 100vh; }
 .cine .shasta  { height: 300vh; }
-.cine .sundial { height: 330vh; }
+.cine .sundial { height: 360vh; }
 .cine .tower   { height: 300vh; }
 /* the empty sky at the top of each plate tucks behind the section before it, so the sun comes up from behind that edge */
 .cine .sundial, .cine .tower { margin-top: -18vh; }
@@ -940,18 +944,18 @@ img { max-width: 100%; }
   transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc((1 - var(--rise)) * var(--rest, 16vh))) scale(calc(1 + var(--zoom) * var(--push, 0.3))); }
 @media (min-aspect-ratio: 55/100) { .cine .shasta .art { --push: 0.12; } }
 .cine .shasta .hero-content { opacity: clamp(0, calc(1 - (var(--p) - 0.02) / 0.11), 1); }
-/* the camera follows the bridge as it draws; the sun is far away, so it drifts along with the view */
-.cine .sundial { --cam: clamp(0, calc((var(--p) - 0.02) / 0.44), 1); }
-.cine .sundial .art { --aw: 150vh; --f: calc(0.3 + var(--cam) * 0.34); }
-.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.07 + var(--cam) * 0.185) * var(--aw))); }
-.cine .s-bridge { --d: var(--cam); }
-.cine .ptitle { --in: clamp(0, calc((var(--p) - 0.34) / 0.16), 1); }
-/* starts close on the first tower, pulls back to both while the sun sets between them, then lifts as the closing block rises */
+/* starts close on the pylon as it rises, then eases back to make room for the cables and deck */
+.cine .sundial { --cam: clamp(0, calc((var(--p) - 0.12) / 0.38), 1); }
+.cine .sundial .art { --aw: 135vh; --f: calc(0.69 - var(--cam) * 0.07);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) scale(calc(1.2 - var(--cam) * 0.2)); }
+.cine .sun--noon { transform: translate(-50%, -50%) translateX(calc((0.38 - var(--cam) * 0.14) * var(--aw))); }
+.cine .ptitle { --in: clamp(0, calc((var(--p) - 0.38) / 0.14), 1); }
+/* starts close on the right tower, pulls back to both while the sun crosses right to left and sets between them, then lifts as the closing block rises */
 .cine .tower { --z: clamp(0, calc(var(--p) / 0.8), 1); --lift: clamp(0, calc((var(--p) - 0.85) / 0.15), 1); }
-.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.32 + var(--z) * 0.19);
-  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.38 - var(--z) * 0.38)); }
+.cine .tower .art { --aw: min(max(125vh, min(230vw, 130vh)), 255vw); --f: calc(0.68 - var(--z) * 0.17);
+  transform: translateX(calc(var(--f) * -1 * var(--aw))) translateY(calc(var(--lift) * -14vh)) scale(calc(1.22 - var(--z) * 0.22)); }
 .cine .sun--dusk { --set: var(--z);
-  transform: translate(-50%, -50%) translate(calc((0.045 + var(--set) * 0.255) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
+  transform: translate(-50%, -50%) translate(calc((0.53 - var(--set) * 0.29) * var(--aw)), calc(var(--set) * var(--set) * 0.2 * var(--ah))); }
 /* dusk: the sky warms as the sun goes down. Paper at the top and bottom so it meets the sections around it. */
 .cine .tower .scene__sticky::before { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity, transform;
   background: linear-gradient(to bottom, rgba(236,190,128,0) 6%, rgba(236,190,128,0.34) 34%, rgba(226,160,86,0.62) 58%, rgba(214,140,66,0.72) 68%, rgba(214,140,66,0) 88%);
@@ -1156,7 +1160,8 @@ img { max-width: 100%; }
         <img class="s-far" src="assets/scenes/sundial/far.webp" alt="" loading="lazy">
         <div class="mid s-mid">
           <img src="assets/scenes/sundial/river.webp" alt="" loading="lazy">
-          <img class="s-bridge" src="assets/scenes/sundial/bridge.webp" alt="" loading="lazy">
+          <img class="s-span" src="assets/scenes/sundial/bridge.webp" alt="" loading="lazy">
+          <img class="s-pylon" src="assets/scenes/sundial/bridge.webp" alt="" loading="lazy">
         </div>
         <img class="s-trees" src="assets/scenes/sundial/trees.webp" alt="" loading="lazy">
       </div>
