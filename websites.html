@@ -170,7 +170,6 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .care { margin-top: 18px; border: 1px solid var(--border-default); border-radius: 16px; padding: 26px 30px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 28px; align-items: center; }
 .care ul { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
 .care strong { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; color: var(--text-strong); }
-.plans-note { margin-top: 22px; font-size: 0.9375rem; max-width: 60ch; }
 
 /* steps */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 56px); counter-reset: s; }
@@ -195,7 +194,7 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .faq__item[open] summary::after { transform: rotate(45deg); }
 .faq__item p { margin: 0 0 24px; max-width: 60ch; line-height: 1.65; }
 
-/* about + promises */
+/* about + what you can count on */
 .aboutx { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 16px; align-items: stretch; }
 .aboutx__img { border-radius: 18px; overflow: hidden; min-height: 320px; background: var(--neutral-200); }
 .aboutx__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -203,16 +202,19 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .aboutx__panel .overline { color: var(--text-on-dark-mut); }
 .aboutx__panel h2 { color: var(--text-on-dark); font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.2; margin: 18px 0 20px; }
 .aboutx__panel p { max-width: 54ch; line-height: 1.65; margin: 0 0 12px; }
-.promises { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; border-top: 1px solid var(--border-default); }
-.promises > div { padding: 22px 22px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.promises > div + div { padding-left: 22px; border-left: 1px solid var(--border-default); }
-.promises strong { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: var(--text-strong); }
-.promises span { font-size: 0.875rem; line-height: 1.5; }
+.sure { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(64px, 8vw, 112px); }
+.sure h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; }
+.sure__intro p { margin: 0 0 20px; line-height: 1.65; max-width: 38ch; }
+.sure__intro a { font-weight: 600; font-size: 0.9375rem; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.sure__list { margin: 0; border-top: 1px solid var(--border-strong); }
+.sure__list > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px clamp(20px, 3vw, 40px); align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--border-default); }
+.sure__list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.sure dt { font-family: var(--font-display); font-size: 1.4375rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-strong); text-wrap: balance; }
+.sure dd { margin: 0; line-height: 1.6; }
+@media (max-width: 1000px) { .sure__list > div { grid-template-columns: 1fr; padding: 22px 0; } }
 @media (max-width: 880px) {
   .aboutx { grid-template-columns: 1fr; }
-  .promises { grid-template-columns: 1fr; }
-  .promises > div, .promises > div + div { padding: 18px 0 0; border-left: 0; }
-  .promises > div + div { border-top: 1px solid var(--border-default); margin-top: 18px; }
+  .sure { grid-template-columns: 1fr; }
 }
 
 /* one review at a time, rotating slowly */
@@ -229,7 +231,6 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
 .rvx__dots button.on { background: var(--text-strong); border-color: var(--text-strong); }
 @media (prefers-reduced-motion: reduce) { .rvx__item { transition: none; transform: none; } }
 
-.plans-note strong { color: var(--text-strong); font-weight: 600; }
 @media (max-width: 880px), (prefers-reduced-motion: reduce) {
   :where(html:not(.cine)) .pscene { height: auto; --p: var(--mp, 0) !important; }
   :where(html:not(.cine)) .pscene__sticky { position: relative; height: auto; }
@@ -288,8 +289,8 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
   <section class="pscene" id="scene">
     <div class="pscene__sticky">
       <div class="sv-copy wrap">
-        <span class="overline">Web design in Redding, CA</span>
-        <h1>A website designed and built <em>for you.</em></h1>
+        <span class="overline">For businesses from Redding to Sacramento</span>
+        <h1>Website design, built for you <em>in Redding.</em></h1>
         <p class="sv-hero__lead">One 30-minute call with you. Then we design it, write every page and build it. Live 3 business days after you approve the design. From $950.</p>
         <div class="sv-hero__cta">
           <a class="btn btn--primary btn--lg" href="#contact">Get a free site audit</a>
@@ -538,14 +539,18 @@ h3 { font-family: var(--font-display); font-weight: 400; color: var(--text-stron
         <div><span class="overline">Optional care plan</span><br><strong>$129 a month</strong><p style="margin:6px 0 0; font-size:0.9375rem;">Month to month. Cancel anytime.</p></div>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hosting</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Updates and security</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Small changes made for you</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A person to email</span></li></ul>
       </div>
-      <div class="promises reveal">
-        <div><strong>Live in 3 business days</strong><span>Once you approve the design.</span></div>
-        <div><strong>You approve before you pay the rest</strong><span>Half to start. The second half is due at launch, after you've approved the site.</span></div>
-        <div><strong>Love the design, or your deposit back</strong><span>If the design isn't right for you, we refund your deposit.</span></div>
-        <div><strong>You own your website</strong><span>If you ever move on, it goes with you.</span></div>
-        <div><strong>Cancel the care plan anytime</strong><span>Month to month, no contract.</span></div>
+      <div class="sure reveal">
+        <div class="sure__intro">
+          <h3>What you can count on.</h3>
+          <p>Not sure which size fits? Tell us about your business and we'll tell you. If the smaller one will do the job, we'll say so.</p>
+          <a href="#contact" data-track="which_size">Ask which size fits</a>
+        </div>
+        <dl class="sure__list">
+          <div><dt>You approve before you pay the rest</dt><dd>Half to start. The second half is due at launch, after you've approved the site.</dd></div>
+          <div><dt>Love the design, or your deposit back</dt><dd>If the design isn't right for you, we refund your deposit.</dd></div>
+          <div><dt>You own your website</dt><dd>If you ever move on, it goes with you.</dd></div>
+        </dl>
       </div>
-      <p class="plans-note" style="margin-top:8px;">Not sure which size fits? Tell us about your business and we'll tell you. If the smaller one will do the job, we'll say so.</p>
     </div>
   </section>
 
