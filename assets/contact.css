@@ -2,12 +2,12 @@
    Shared by every page so the way to reach Lucas looks and works the same everywhere. */
 .contact { background: var(--neutral-50); color: var(--text-body); padding: clamp(72px, 9vw, 136px) 0; scroll-margin-top: 76px; }
 .contact--beige { background: var(--neutral-200); }
-/* headline and phone number share the left column, the form card fills the right one top to bottom */
-.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "intro form" "reach form"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 7vw, 112px); }
+/* headline and phone number sit together as one group, centered against the form card */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". form" "intro form" "reach form" ".. form"; grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(40px, 7vw, 112px); }
 .contact__intro { grid-area: intro; }
 .contact h2 { font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 13ch; margin: 0 0 20px; }
 .contact__lead { font-size: 1.0625rem; line-height: 1.65; max-width: 42ch; margin: 0; }
-.contact__reach { grid-area: reach; align-self: end; display: flex; align-items: center; gap: 18px; padding-top: 40px; font-size: 0.9375rem; line-height: 1.5; }
+.contact__reach { grid-area: reach; display: flex; align-items: center; gap: 18px; padding-top: 36px; font-size: 0.9375rem; line-height: 1.5; }
 .contact__reach img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--border-strong); }
 .contact__reach span { display: block; }
 .contact__reach a { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; color: var(--text-strong); text-decoration: none; font-variant-numeric: lining-nums; }
@@ -19,7 +19,7 @@
 .contact__form label { display: block; margin: 0 0 7px; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--text-strong); }
 .contact__form input, .contact__form textarea { display: block; width: 100%; margin: 0; padding: 12px 14px; border: 1px solid #978F7A; border-radius: 8px; background: transparent;
   font-family: var(--font-ui); font-size: 1rem; line-height: 1.5; color: var(--text-strong); transition: border-color 200ms, box-shadow 200ms; -webkit-appearance: none; appearance: none; }
-.contact__form textarea { resize: none; height: 124px; }
+.contact__form textarea { resize: none; height: 104px; }
 .contact__form input::placeholder { color: #756E5C; opacity: 1; }
 .contact__form input:focus, .contact__form textarea:focus { outline: none; border-color: var(--olive-800); box-shadow: 0 0 0 3px rgba(71,64,38,0.16); }
 .contact__send .btn { width: 100%; }
