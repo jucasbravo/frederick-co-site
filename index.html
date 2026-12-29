@@ -908,26 +908,19 @@ img { max-width: 100%; }
 }
 
 /* dec 29 homepage pass */
+.manifesto-scene .wrap { text-align: center; }
+.manifesto p#manifestoText { font-style: italic; font-size: clamp(1.7rem, 3.9vw, 3.1rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 980px; margin: 0 auto; text-wrap: balance; }
+.manifesto-scene .rv__name, .manifesto-scene .rv__src { position: relative; z-index: 1; }
 .hero__cta { align-items: center; }
 .hero__text { font-size: var(--text-sm); color: var(--text-body); text-decoration: underline; text-underline-offset: 0.18em; }
 .hero__text:hover { color: var(--text-strong); }
-.manifesto__by { position: relative; z-index: 1; margin-top: 28px; font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-strong); }
-.manifesto__by > span { display: block; margin-top: 4px; font-size: var(--text-xs); color: var(--neutral-600); }
 @media (min-width: 1001px) {
   .offer-grid--3 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .offer-grid--3 .offer { padding: 30px; }
   .offer-grid--3 .offer h3 { font-size: 1.6rem; }
 }
 @media (max-width: 1000px) { .offer-grid--3 { grid-template-columns: 1fr; } }
-.wonder { margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--border-default); }
-.wonder > h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0 0 clamp(24px, 4vw, 40px); }
-.wonder__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 48px) clamp(24px, 3vw, 40px); }
-.wonder__grid h3 { font-size: 1.3125rem; line-height: 1.25; margin: 0 0 10px; }
-.wonder__grid p { margin: 0; font-size: var(--text-base); line-height: 1.6; color: var(--text-body); max-width: 42ch; }
-.wonder__grid a { color: var(--text-strong); }
-@media (max-width: 1000px) { .wonder__grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .wonder__grid { grid-template-columns: 1fr; } }
-.endcap__reach { margin-top: 18px; font-size: var(--text-sm); color: var(--text-body); }
+@media (max-width: 1000px) { @media (max-width: 640px) { .endcap__reach { margin-top: 18px; font-size: var(--text-sm); color: var(--text-body); }
 .endcap__reach a { color: var(--text-strong); }
 </style>
 </head>
@@ -1004,7 +997,8 @@ img { max-width: 100%; }
       <div class="manifesto-bg-num" aria-hidden="true">&amp;</div>
       <div class="wrap">
         <p id="manifestoText">&ldquo;Lucas has taken my business to new levels that I didn&rsquo;t even think were possible.&rdquo;</p>
-        <div class="manifesto__by">Andrew Shirk, massage therapist in Redding <span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</span></div>
+        <div class="rv__name">Andrew Shirk</div>
+        <div class="rv__src"><span class="rv__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</div>
       </div>
     </div>
   </section>
@@ -1030,10 +1024,10 @@ img { max-width: 100%; }
           <div class="offer__foot"><span class="case__link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
         <a class="card offer reveal" data-delay="3" href="#contact" data-contact>
-          <span class="svc-card__num">Consultation</span>
-          <h3>Help with the rest of it.</h3>
-          <p>Brand, online booking, email, social and video. It's the work we do each month for practices like Refine Redding and Dr. Kismet, and it starts with a conversation about what's eating your time.</p>
-          <div class="offer__foot"><span class="case__link">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+          <span class="svc-card__num">Consulting</span>
+          <h3>Need help with something else?</h3>
+          <p>Book a free consultation. Tell us what you're working on, and we'll talk through your goals and recommend next steps.</p>
+          <div class="offer__foot"><span class="case__link">Book a consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
         </a>
       </div>
     </div>
@@ -1058,14 +1052,14 @@ img { max-width: 100%; }
           <div class="phase__no drift" data-speed="0.06">02</div>
           <div>
             <h3>We fix what hurts most first</h3>
-            <p>A new site, a phone that gets answered, a booking flow that works. You get one fixed price in writing before any work starts.</p>
+            <p>That might be a new site, or calls going to voicemail. You get one fixed price in writing before any work starts.</p>
           </div>
         </div>
         <div class="phase reveal" data-delay="3">
           <div class="phase__no drift" data-speed="0.06">03</div>
           <div>
             <h3>We stay close</h3>
-            <p>Ongoing work is month to month. When something breaks or something new comes up, you text Lucas and hear back the same day.</p>
+            <p>Ongoing work is month to month. If something breaks, you text Lucas and hear back the same day.</p>
           </div>
         </div>
       </div>
@@ -1230,24 +1224,13 @@ img { max-width: 100%; }
           <div>
             <span class="fc-overline">Who you're working with</span>
             <p class="proof__quote">
-              Twenty years of doing this work for Zappos, Riot Games and Indeed. Now for owners around here.
+              Lucas spent twenty years doing this work at Zappos, Riot Games and Indeed. Now he does it for owners around here.
             </p>
           </div>
           <div>
-            <p class="proof__body">Lucas led product and creative teams at all three. He lives in Redding, and he is the person you call, text and meet.</p>
+            <p class="proof__body">He art-directed the Zappos catalog, led creative direction for Riot Games' first global merch store, and built an AI assistant at Indeed that answered questions for about 13,000 employees. He lives in Redding, and he's the person you call and meet.</p>
             <div class="proof__sig">Lucas Williams<span>Founder, Frederick &amp; Co. &middot; Army veteran</span></div>
           </div>
-        </div>
-      </div>
-      <div class="wonder">
-        <h2 class="reveal">What you might be wondering.</h2>
-        <div class="wonder__grid">
-          <div class="reveal"><h3>Is this too big an outfit for a business my size?</h3><p>It's one person. Lucas spent twenty years at big companies and now works with owners in Shasta County. You talk to him from the first call on.</p></div>
-          <div class="reveal" data-delay="1"><h3>Will it look like my business?</h3><p>Lucas art-directed the Zappos catalog (2 million copies) and its national TV commercials, and led creative direction for Riot Games' first global merch store, built for 67 million monthly players.</p></div>
-          <div class="reveal" data-delay="2"><h3>Will it bring in business?</h3><p>At Indeed, a checkout he rebuilt lifted conversion 33%. David Duarte wrote in his Google review that the work &ldquo;showed major improvement to our traffic in our emails and phone calls.&rdquo;</p></div>
-          <div class="reveal"><h3>Will it keep running, or will I be babysitting it?</h3><p>At Zappos his team went from about 8,000 product videos a year to 58,000 the next, with the same people. He builds things to run while you work.</p></div>
-          <div class="reveal" data-delay="1"><h3>Is the AI part real?</h3><p>He built an AI assistant at Indeed that answered HR questions for about 13,000 employees. In Redding, the one he built for Andrew Shirk books massage clients while Andrew is with someone.</p></div>
-          <div class="reveal" data-delay="2"><h3>What if I pay and then can't reach anyone?</h3><p>You own your website. Ongoing work is month to month. And you have his number: <a href="tel:+15303784484">(530) 378-4484</a>.</p></div>
         </div>
       </div>
     </div>
