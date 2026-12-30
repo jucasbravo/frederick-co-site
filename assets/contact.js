@@ -4,6 +4,27 @@
   if (!form) return;
   var page = form.dataset.page, section = document.getElementById('contact'), mbar = document.getElementById('mbar');
 
+  /* Websites page: the form fits a project or a site audit. Links with data-topic pick one on the way down. */
+  var topics = [].slice.call(form.querySelectorAll('input[name="topic"]'));
+  function fitTopic() {
+    var on = topics.filter(function (r) { return r.checked; })[0], kind = on.dataset.topic;
+    form.elements._subject.value = on.dataset.subject;
+    form.elements.website.required = kind === 'audit';
+    form.querySelector('button[type="submit"]').textContent = on.dataset.send;
+    form.querySelector('.contact__ok').textContent = on.dataset.ok;
+    form.querySelectorAll('label[data-audit]').forEach(function (l) { l.textContent = l.dataset[kind]; });
+  }
+  if (topics.length) {
+    topics.forEach(function (r) { r.addEventListener('change', fitTopic); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-topic]');
+      if (!a) return;
+      topics.forEach(function (r) { r.checked = r.dataset.topic === a.dataset.topic; });
+      fitTopic();
+    });
+    fitTopic();
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
@@ -16,7 +37,7 @@
         form.querySelector('.contact__ok').focus({ preventScroll: true });
         /* on phones the form is much taller than the thank-you, so bring that back into view */
         if (form.getBoundingClientRect().top < 76) window.scrollTo(0, window.scrollY + form.getBoundingClientRect().top - 120);
-        if (window.gtag) gtag('event', 'generate_lead', { form: page });
+        if (window.gtag) gtag('event', 'generate_lead', topics.length ? { form: page, topic: form.elements.topic.value } : { form: page });
       })
       .catch(function () { form.classList.add('is-error'); })
       .then(function () { btn.disabled = false; btn.textContent = label; });
