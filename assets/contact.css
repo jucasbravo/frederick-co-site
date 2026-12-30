@@ -59,3 +59,12 @@
 .contact--after { margin-top: clamp(72px, 10vw, 150px); }
 /* the bar does this job on phones, so the header stays quiet there */
 @media (max-width: 880px) { .site-header .btn, .cs-header .btn { display: none; } }
+
+/* two reasons to write: a project or an audit (Websites page) */
+.contact__topic { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contact__topic legend { padding: 0; margin: 0 0 7px; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--text-strong); }
+.contact__form .contact__topic label { position: relative; display: block; margin: 0; cursor: pointer; }
+.contact__form .contact__topic input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.contact__topic span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #978F7A; border-radius: 8px; font-size: 0.9375rem; line-height: 1.3; text-align: center; transition: border-color 200ms, background 200ms; }
+.contact__topic input:checked + span { border-color: var(--olive-800); background: var(--olive-800); color: var(--neutral-50); }
+.contact__topic input:focus-visible + span { box-shadow: 0 0 0 3px rgba(71,64,38,0.3); }
