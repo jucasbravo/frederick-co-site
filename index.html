@@ -951,6 +951,34 @@ img { max-width: 100%; }
   .offer-grid--3 .offer h3 { font-size: 1.6rem; }
 }
 @media (max-width: 1000px) { .offer-grid--3 { grid-template-columns: 1fr; } }
+
+/* explainer videos: covers that open the YouTube player in a dialog */
+.xv { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+.xv__intro h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 20px; max-width: 14ch; }
+.xv__intro p { color: var(--text-on-dark-mut); max-width: 44ch; margin: 0 0 16px; }
+.xv__intro .btn { margin-top: 14px; }
+.xv__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; }
+.xv__card { display: block; color: var(--text-on-dark); text-decoration: none; }
+.xv__card:focus-visible, .xv__close:focus-visible { outline: 2px solid var(--neutral-50); outline-offset: 4px; border-radius: 14px; }
+.xv__cover { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--neutral-900); }
+.xv__cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.xv__card:hover img { transform: scale(1.04); }
+.xv__play { position: absolute; left: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(242,241,240,0.94); color: var(--neutral-950); }
+.xv__play svg { width: 16px; height: 16px; margin-left: 2px; }
+.xv__time { position: absolute; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(42,37,25,0.82); color: var(--neutral-50); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.xv__name { display: block; margin-top: 12px; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.25; text-wrap: balance; }
+.xv__dialog { padding: 0; border: 0; background: transparent; width: min(calc(100vw - 32px), calc((100dvh - 112px) * 0.5625)); max-width: none; max-height: none; overflow: visible; }
+.xv__dialog::backdrop { background: rgba(20,17,11,0.88); }
+.xv__frame { aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
+.xv__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.xv__close { display: block; margin: 0 0 8px auto; padding: 8px 4px; background: none; border: 0; color: var(--neutral-50); font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+@media (max-width: 880px) {
+  .xv { grid-template-columns: minmax(0, 1fr); }
+  .xv__list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .xv__list::-webkit-scrollbar { display: none; }
+  .xv__list li { flex: none; width: min(62vw, 260px); scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .xv__cover img { transition: none; } .xv__card:hover img { transform: none; } }
 </style>
 <link rel="stylesheet" href="assets/contact.css">
 </head>
@@ -1143,7 +1171,7 @@ img { max-width: 100%; }
           </a>
           <a class="mtile" href="https://www.affinitymindset.org" target="_blank" rel="noopener">
             <div class="mtile__img"><img src="assets/work-web/sites/affinity.jpg" alt="The Affinity Mindset homepage" loading="lazy"></div>
-            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website and explainer videos</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
           </a>
           <a class="mtile" href="https://www.applejackstshirts.com/" target="_blank" rel="noopener">
             <div class="mtile__img"><img src="assets/work-web/sites/applejacks.jpg" alt="The Apple Jacks T-Shirts homepage" loading="lazy"></div>
@@ -1171,7 +1199,7 @@ img { max-width: 100%; }
           </a>
           <a class="mtile" href="https://www.affinitymindset.org" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <div class="mtile__img"><img src="assets/work-web/sites/affinity.jpg" alt="" loading="lazy"></div>
-            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+            <div class="mtile__cap"><div><h3>Affinity Mindset</h3><span>Website and explainer videos</span></div><span class="mtile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
           </a>
           <a class="mtile" href="https://www.applejackstshirts.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <div class="mtile__img"><img src="assets/work-web/sites/applejacks.jpg" alt="" loading="lazy"></div>
@@ -1221,6 +1249,51 @@ img { max-width: 100%; }
         <span class="hover-only">Hover to pause. </span>Each one opens the live site or its case study.
       </p>
     </div>
+  </section>
+
+  <!-- ================= Explainer videos ================= -->
+  <section class="section section--dark" id="videos">
+    <div class="wrap">
+      <div class="xv">
+        <div class="xv__intro on-dark reveal">
+          <span class="fc-overline">Explainer videos</span>
+          <h2>Hard questions, answered in about a minute.</h2>
+          <p>Dr. Caron Nogen is a psychologist in Sacramento who offers ketamine-assisted psychotherapy. People come to that with real worries, and a page of text only gets you so far.</p>
+          <p>So we turned the questions into short animated videos, told in Dr. Nogen&rsquo;s own voice, with a cast of illustrated characters and one very patient dog.</p>
+          <a class="btn btn--md btn--ghost-dark" href="#contact" data-track="explainer_contact">Ask about videos for your business</a>
+        </div>
+        <ul class="xv__list">
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/Vzc-_Ap4sSM" target="_blank" rel="noopener" data-video="Vzc-_Ap4sSM" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/still-be-me.webp" width="720" height="900" alt="A woman floats above her armchair at night, tied by a string to a small dog" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">0:44</span></span>
+            <span class="xv__name">Will I still be me?</span>
+          </a></li>
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/PjzN4eALdDE" target="_blank" rel="noopener" data-video="PjzN4eALdDE" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/session.webp" width="720" height="900" alt="A woman and her dog look out of an open window at the hills" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">1:04</span></span>
+            <span class="xv__name">What actually happens in a session?</span>
+          </a></li>
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/n98oBe8N5c8" target="_blank" rel="noopener" data-video="n98oBe8N5c8" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/addictive.webp" width="720" height="900" alt="A head in profile with a glowing tree growing inside it" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">0:50</span></span>
+            <span class="xv__name">Is ketamine addictive?</span>
+          </a></li>
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/EXIIX4-8sRQ" target="_blank" rel="noopener" data-video="EXIIX4-8sRQ" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/same-thoughts.webp" width="720" height="900" alt="A man climbs out of a rut in a field while his dog waits" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">0:38</span></span>
+            <span class="xv__name">Stuck in the same thoughts?</span>
+          </a></li>
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/GpNjdNUayII" target="_blank" rel="noopener" data-video="GpNjdNUayII" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/paying-for.webp" width="720" height="900" alt="A therapist welcomes a man and a small dog into the room" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">0:28</span></span>
+            <span class="xv__name">What am I paying for?</span>
+          </a></li>
+          <li><a class="xv__card" href="https://www.youtube.com/shorts/nOeVFs-Y9nw" target="_blank" rel="noopener" data-video="nOeVFs-Y9nw" data-track="explainer_video">
+            <span class="xv__cover"><img src="assets/work-web/explainers/someone-you-love.webp" width="720" height="900" alt="A dog rests its head on a knee while a hand strokes its fur" loading="lazy"><span class="xv__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="xv__time">0:38</span></span>
+            <span class="xv__name">Worried about someone you love?</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <dialog class="xv__dialog" id="xvDialog" aria-label="Explainer video">
+      <button type="button" class="xv__close">Close</button>
+      <div class="xv__frame"></div>
+    </dialog>
   </section>
 
   <!-- ================= Reviews ================= -->
@@ -1624,6 +1697,27 @@ img { max-width: 100%; }
       });
     }, { threshold: 0.6 });
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Explainer videos: play in a dialog; without it the link opens YouTube */
+  (function () {
+    const dlg = document.getElementById('xvDialog');
+    if (!dlg || !dlg.showModal) return;
+    const frame = dlg.querySelector('.xv__frame');
+    document.querySelectorAll('[data-video]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&playsinline=1&rel=0';
+      f.title = a.querySelector('.xv__name').textContent;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(f);
+      dlg.showModal();
+    }));
+    dlg.querySelector('.xv__close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => frame.replaceChildren());
   })();
 
   /* Before / after sliders */
